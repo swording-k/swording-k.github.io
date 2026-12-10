@@ -44,8 +44,8 @@ const tagMap = {
 }
 const coverMap = {
   'ai-education-and-value': '/blog/assets/ai-education-and-value.jpg',
-  'generalist-product-talk': '/blog/assets/generalist-product-talk-cover.png',
-  'high-agency-dan-koe': '/blog/assets/high-agency-dan-koe.png',
+  'generalist-product-talk': '/blog/assets/generalist-product-talk/cover.png',
+  'high-agency-dan-koe': '/blog/assets/high-agency-dan-koe/cover.png',
   'chatgpt-plus-warning': '/blog/assets/chatgpt-plus-warning.png',
   'wealth-freedom-young-people': '/blog/assets/wealth-freedom-young-people/cover.jpg',
   'api-key-theft-llmjacking': '/blog/assets/api-key-theft-llmjacking/cover.png',
