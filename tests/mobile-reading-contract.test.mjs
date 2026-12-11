@@ -54,8 +54,9 @@ test('GitHub Pages never initiates a cross-origin visit request from an embedded
     const main = await load('../js/main.js');
     const footprint = main.slice(main.indexOf('function initFootprint()'), main.indexOf('function init() {'));
     assert.match(footprint, /window\.location\.hostname/);
-    assert.match(footprint, /fetch\("\/api\/visit"/);
-    assert.doesNotMatch(main, /baojian-personalweb\.vercel\.app\/api\/visit/);
+    assert.match(footprint, /https:\/\/api\.killian\.com\.cn\/api\/visit/);
+    assert.match(footprint, /"\/api\/visit"/);
+    assert.doesNotMatch(main, /\.vercel\.app\/api\/visit/);
 });
 
 test('mobile publishing uses distinct script versions and the dated resume', async () => {
@@ -66,7 +67,7 @@ test('mobile publishing uses distinct script versions and the dated resume', asy
     const resumeHash = createHash('sha256').update(publishedResume).digest('hex');
 
     assert.match(html, /href="files\/resume-yangkun-ai-product-engineer\.pdf\?v=20261029"/);
-    assert.match(html, /js\/main\.js\?v=native-reading-1/);
+    assert.match(html, /js\/main\.js\?v=api-domain-1/);
     assert.match(html, /js\/portfolio-book\.js\?v=native-reading-2/);
     assert.match(html, /css\/portfolio-book\.css\?v=native-reading-2/);
     assert.match(html, /css\/sword-hall-home\.css\?v=native-reading-1/);
