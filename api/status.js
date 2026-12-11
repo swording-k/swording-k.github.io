@@ -1,6 +1,9 @@
 module.exports = async (req, res) => {
     const allow = [
+        "https://killian.com.cn",
+        "https://www.killian.com.cn",
         "https://baojian-personalweb.vercel.app",
+        "https://swording-k-github-io.vercel.app",
         "https://swording-k.github.io",
     ];
     const origin = req.headers.origin;
