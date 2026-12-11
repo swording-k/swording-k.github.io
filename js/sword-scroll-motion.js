@@ -1,19 +1,60 @@
 /* =========================================================================
- * Module B (Upgraded): Whole-Site Narrative Scroll Flow + Sword Trail TOC
- * True visual chapter progression:
- *   Hero 剑阁 -> 01 能力矩阵 -> 02 重点作品 -> 生活切片 -> 03 联系
- * Built with GSAP + ScrollTrigger without competing with Hero entrance or
- * the 3D portfolio book / 3-weapon armory transforms.
+ * Module B (v3): Editorial Scroll Choreography, Staged Illumination &
+ * Tactile Spring Press Rebound + 6-Chapter Sword Trail TOC
+ *   Hero 剑阁 -> 01 能力矩阵 -> 02 对外承接 -> 03 重点作品 -> 生活切片 -> 04 联系
  * ========================================================================= */
 
 import { mountSwordSailingToc } from "./leibox/sailing-toc/SwordSailingToc.js";
 
 const reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function animateScrollFlow(gsap, ScrollTrigger) {
-    const credentialTimers = [];
+function bindTactileInteractions() {
+    const pressSelector = ".spring-press, .button, .engagement-cta, .engagement-column, .contact-link, .social-link-card";
+    let activePressed = null;
 
-    // 1. Continuous scrubbed chapter-bridge axis lines drawing as each chapter opens
+    const release = () => {
+        if (activePressed) {
+            activePressed.classList.remove("is-pressed");
+            activePressed = null;
+        }
+    };
+
+    document.addEventListener(
+        "pointerdown",
+        (event) => {
+            if (reducedMedia.matches || event.button > 0) return;
+            const target = event.target instanceof Element ? event.target.closest(pressSelector) : null;
+            if (!target) return;
+            release();
+            activePressed = target;
+            target.classList.add("is-pressed");
+        },
+        { passive: true }
+    );
+
+    document.addEventListener("pointerup", release, { passive: true });
+    document.addEventListener("pointercancel", release, { passive: true });
+    window.addEventListener("blur", release, { passive: true });
+
+    // Whole engagement ledger column triggers smooth navigation to #contact
+    document.querySelectorAll(".engagement-column").forEach((col) => {
+        col.addEventListener("click", (event) => {
+            if (event.target instanceof Element && event.target.closest("a, button")) return;
+            const contact = document.getElementById("contact");
+            if (!contact) return;
+            const navHeight = document.getElementById("nav")?.offsetHeight || 76;
+            window.scrollTo({
+                top: Math.max(0, contact.offsetTop - navHeight + 2),
+                behavior: reducedMedia.matches ? "auto" : "smooth"
+            });
+        });
+    });
+}
+
+function animateScrollFlow(gsap, ScrollTrigger) {
+    const timers = [];
+
+    // 1. Scrubbed chapter-bridge axis hairlines drawing smoothly on scroll
     document.querySelectorAll(".section-bridge-line").forEach((line) => {
         gsap.fromTo(
             line,
@@ -24,34 +65,15 @@ function animateScrollFlow(gsap, ScrollTrigger) {
                 ease: "none",
                 scrollTrigger: {
                     trigger: line,
-                    start: "top 94%",
-                    end: "top 48%",
-                    scrub: 0.55
+                    start: "top 95%",
+                    end: "top 52%",
+                    scrub: 0.5
                 }
             }
         );
     });
 
-    // 2. Hero -> Capability Matrix smooth depth transition
-    const aboutContainer = document.querySelector("#about > .container");
-    if (aboutContainer) {
-        gsap.fromTo(
-            aboutContainer,
-            { y: 36 },
-            {
-                y: 0,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: "#about",
-                    start: "top 96%",
-                    end: "top 42%",
-                    scrub: 0.6
-                }
-            }
-        );
-    }
-
-    // 3. Editorial typographic chapter headers (kicker -> title clip-rise -> intro)
+    // 2. Editorial chapter headers (kicker slide -> serif title rise -> intro settle)
     document.querySelectorAll(".section-shell .section-header").forEach((header) => {
         const kicker = header.querySelector(".section-kicker");
         const title = header.querySelector(".section-title");
@@ -60,7 +82,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: header,
-                start: "top 95%",
+                start: "top 94%",
                 once: true
             }
         });
@@ -68,43 +90,43 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         if (kicker) {
             tl.fromTo(
                 kicker,
-                { x: -18, autoAlpha: 0 },
-                { x: 0, autoAlpha: 1, duration: 0.52, ease: "power2.out" },
+                { x: -16, autoAlpha: 0 },
+                { x: 0, autoAlpha: 1, duration: 0.48, ease: "power2.out" },
                 0
             );
         }
         if (title) {
             tl.fromTo(
                 title,
-                { y: 30, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.74, ease: "power3.out" },
-                0.08
+                { y: 26, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.72, ease: "power3.out" },
+                0.06
             );
         }
         if (intro) {
             tl.fromTo(
                 intro,
-                { y: 20, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.64, ease: "power2.out" },
-                0.18
+                { y: 18, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" },
+                0.16
             );
         }
     });
 
-    // 4. Capability Matrix: Profile panel entrance + staggered 4 capability cards + subtle column parallax
+    // 3. Capability Matrix (#about): portrait plate settle + sequential index illumination (01 -> 04)
     const profilePanel = document.querySelector(".profile-panel");
     if (profilePanel) {
         gsap.fromTo(
             profilePanel,
-            { y: 34, autoAlpha: 0 },
+            { y: 28, autoAlpha: 0 },
             {
                 y: 0,
                 autoAlpha: 1,
-                duration: 0.84,
+                duration: 0.78,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: ".profile-grid",
-                    start: "top 95%",
+                    start: "top 94%",
                     once: true
                 }
             }
@@ -115,114 +137,140 @@ function animateScrollFlow(gsap, ScrollTrigger) {
     if (capCards.length) {
         gsap.fromTo(
             capCards,
-            { y: 40, autoAlpha: 0 },
+            { y: 22, autoAlpha: 0 },
             {
                 y: 0,
                 autoAlpha: 1,
-                duration: 0.78,
-                stagger: 0.1,
+                duration: 0.66,
+                stagger: 0.09,
                 ease: "power3.out",
+                onStart: () => {
+                    capCards.forEach((card, idx) => {
+                        timers.push(window.setTimeout(() => card.classList.add("is-lit"), idx * 120));
+                    });
+                },
                 scrollTrigger: {
                     trigger: ".capability-grid",
-                    start: "top 95%",
+                    start: "top 94%",
                     once: true
                 }
             }
         );
-
-        // Subtle opposite-column depth parallax while scrolling through capability matrix (desktop only)
-        if (window.matchMedia("(min-width: 1081px)").matches) {
-            const evenCards = capCards.filter((_, i) => i % 2 === 1);
-            gsap.fromTo(
-                evenCards,
-                { yPercent: 4 },
-                {
-                    yPercent: -3,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: ".capability-grid",
-                        start: "top bottom",
-                        end: "bottom top",
-                        scrub: 0.8
-                    }
-                }
-            );
-        }
     }
 
-    // 5. Restrained Engagement / Service Strip entrance (Capability -> Service culmination)
-    const serviceStrip = document.querySelector(".service-strip");
-    if (serviceStrip) {
-        const serviceCards = [...serviceStrip.querySelectorAll(".service-card")];
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: serviceStrip,
-                start: "top 97%",
-                once: true
-            }
-        });
-        tl.fromTo(
-            serviceStrip,
-            { y: 32, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.74, ease: "power3.out" },
-            0
-        );
-        if (serviceCards.length) {
-            tl.fromTo(
-                serviceCards,
-                { y: 18, autoAlpha: 0 },
-                { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.12, ease: "power2.out" },
-                0.14
-            );
-        }
-    }
-
-    // 6. Credentials strip progressive illumination
+    // 4. Credentials strip progressive tier dot illumination
     const credItems = [...document.querySelectorAll(".credential-item")];
     if (credItems.length) {
         gsap.fromTo(
             credItems,
-            { y: 16, autoAlpha: 0 },
+            { y: 14, autoAlpha: 0 },
             {
                 y: 0,
                 autoAlpha: 1,
-                duration: 0.54,
-                stagger: 0.08,
+                duration: 0.5,
+                stagger: 0.075,
                 ease: "power2.out",
                 onStart: () => {
                     credItems.forEach((item, idx) => {
-                        credentialTimers.push(window.setTimeout(() => item.classList.add("is-lit"), idx * 85));
+                        timers.push(window.setTimeout(() => item.classList.add("is-lit"), idx * 85));
                     });
                 },
                 scrollTrigger: {
                     trigger: ".credentials-strip",
-                    start: "top 98%",
+                    start: "top 97%",
                     once: true
                 }
             }
         );
     }
 
-    // 7. Projects section smooth chapter entry (leaves 3D book canvas transforms untouched)
+    // 5. Independent Engagement Editorial Ledger (#engagement):
+    //    Hairlines draw in (top -> mid spine -> bottom), then 01 & 02 columns illuminate sequentially
+    const engagementSection = document.querySelector("#engagement");
+    const engagementLedger = document.querySelector(".engagement-ledger");
+    if (engagementSection && engagementLedger) {
+        const topRule = engagementLedger.querySelector(".ledger-rule--top");
+        const midRule = engagementLedger.querySelector(".ledger-rule--mid");
+        const botRule = engagementLedger.querySelector(".ledger-rule--bottom");
+        const columns = [...engagementLedger.querySelectorAll(".engagement-column")];
+        const cta = engagementSection.querySelector(".engagement-cta");
+
+        if (cta) {
+            gsap.fromTo(
+                cta,
+                { y: 12, autoAlpha: 0 },
+                {
+                    y: 0,
+                    autoAlpha: 1,
+                    duration: 0.54,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: engagementSection,
+                        start: "top 98%",
+                        once: true
+                    }
+                }
+            );
+        }
+
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: engagementLedger,
+                start: "top 99%",
+                once: true
+            }
+        });
+
+        if (topRule) {
+            tl.fromTo(topRule, { scaleX: 0 }, { scaleX: 1, duration: 0.68, ease: "power3.out" }, 0);
+        }
+        if (midRule) {
+            tl.fromTo(midRule, { scaleY: 0 }, { scaleY: 1, duration: 0.64, ease: "power3.out" }, 0.1);
+        }
+        if (botRule) {
+            tl.fromTo(botRule, { scaleX: 0 }, { scaleX: 1, duration: 0.68, ease: "power3.out" }, 0.16);
+        }
+        if (columns.length) {
+            tl.fromTo(
+                columns,
+                { y: 18, autoAlpha: 0 },
+                {
+                    y: 0,
+                    autoAlpha: 1,
+                    duration: 0.6,
+                    stagger: 0.12,
+                    ease: "power3.out",
+                    onStart: () => {
+                        columns.forEach((col, idx) => {
+                            timers.push(window.setTimeout(() => col.classList.add("is-lit"), 100 + idx * 160));
+                        });
+                    }
+                },
+                0.08
+            );
+        }
+    }
+
+    // 6. Projects chapter gentle depth entry (keeps 3D book transforms untouched)
     const projectsContainer = document.querySelector("#projects > .container");
     if (projectsContainer) {
         gsap.fromTo(
             projectsContainer,
-            { y: 26 },
+            { y: 24 },
             {
                 y: 0,
                 ease: "none",
                 scrollTrigger: {
                     trigger: "#projects",
                     start: "top 95%",
-                    end: "top 45%",
-                    scrub: 0.6
+                    end: "top 46%",
+                    scrub: 0.55
                 }
             }
         );
     }
 
-    // 8. Life Section split horizontal depth glide
+    // 7. Life Section split editorial glide
     const lifePanel = document.querySelector(".life-panel");
     if (lifePanel) {
         const lifeCopy = lifePanel.querySelector(".life-copy");
@@ -230,34 +278,34 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: lifePanel,
-                start: "top 95%",
+                start: "top 94%",
                 once: true
             }
         });
         if (lifeCopy) {
-            tl.fromTo(lifeCopy, { x: -20, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.72, ease: "power3.out" }, 0);
+            tl.fromTo(lifeCopy, { x: -18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.68, ease: "power3.out" }, 0);
         }
         if (lifeCards.length) {
             tl.fromTo(
                 lifeCards,
-                { x: 24, autoAlpha: 0 },
-                { x: 0, autoAlpha: 1, duration: 0.64, stagger: 0.12, ease: "power3.out" },
+                { x: 20, autoAlpha: 0 },
+                { x: 0, autoAlpha: 1, duration: 0.6, stagger: 0.11, ease: "power3.out" },
                 0.1
             );
         }
     }
 
-    // 9. Contact finale social cascade
+    // 8. Contact finale social cascade
     const socialCards = [...document.querySelectorAll(".social-link-card")];
     if (socialCards.length) {
         gsap.fromTo(
             socialCards,
-            { y: 18, autoAlpha: 0 },
+            { y: 16, autoAlpha: 0 },
             {
                 y: 0,
                 autoAlpha: 1,
-                duration: 0.52,
-                stagger: 0.055,
+                duration: 0.48,
+                stagger: 0.05,
                 ease: "power2.out",
                 scrollTrigger: {
                     trigger: ".social-link-grid",
@@ -271,7 +319,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
     const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
         cancelAnimationFrame(refreshFrame);
-        credentialTimers.forEach((timer) => clearTimeout(timer));
+        timers.forEach((timer) => clearTimeout(timer));
     };
 }
 
@@ -280,11 +328,17 @@ function initScrollFlow() {
     const { gsap, ScrollTrigger } = window;
     let context = null;
 
+    function markStaticLit() {
+        document.querySelectorAll(".capability-card, .engagement-column, .credential-item").forEach((el) => {
+            el.classList.add("is-lit");
+        });
+    }
+
     function syncMotion() {
         if (reducedMedia.matches || mobileReading || !gsap || !ScrollTrigger) {
             context?.revert();
             context = null;
-            document.querySelectorAll(".credential-item").forEach((el) => el.classList.add("is-lit"));
+            markStaticLit();
             return;
         }
 
@@ -299,9 +353,12 @@ function initScrollFlow() {
 }
 
 function bootScrollMotion() {
+    bindTactileInteractions();
+
     mountSwordSailingToc([
         { selector: "#hero", label: "剑阁 · 序" },
         { selector: "#about", label: "能力矩阵" },
+        { selector: "#engagement", label: "对外承接" },
         { selector: "#projects", label: "重点作品" },
         { selector: "#life", label: "生活切片" },
         { selector: "#contact", label: "联系" }

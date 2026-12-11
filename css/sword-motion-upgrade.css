@@ -1,24 +1,59 @@
 /* =========================================================================
- * Kunwu Sword Motion, Editorial Typography & Layout Upgrade
- * Preserves dark + gold (--gold) / cyan (--cyan) aesthetic with Swiss restraint.
+ * Kunwu Editorial Redesign (v3) — Anti-AI-Slop Architecture & Living Motion
+ * Physical mineral grain, razor hairlines, asymmetric magazine proportions,
+ * editorial engagement ledger, refined hero plinth, and tactile micro-craft.
  * ========================================================================= */
 
 /* -------------------------------------------------------------------------
- * 1. Typography Hierarchy Elevation (Cold Editorial Serif + Space Grotesk + Mono)
+ * 1. Typography & Editorial Tokens
  * ------------------------------------------------------------------------- */
 :root {
     --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
     --font-heading: "Space Grotesk", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     --font-body: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    --hairline: rgba(226, 208, 173, 0.16);
+    --hairline-soft: rgba(226, 208, 173, 0.1);
+    --hairline-strong: rgba(226, 208, 173, 0.34);
+    --ink-scrim: rgba(7, 9, 13, 0.42);
+    --ink-scrim-hover: rgba(199, 165, 109, 0.06);
+    --editorial-bone: #f5f0e6;
+    --editorial-copy: rgba(232, 226, 215, 0.82);
+    --editorial-muted: rgba(210, 202, 189, 0.58);
 }
 
+/* -------------------------------------------------------------------------
+ * 2. Physical Mineral / Film Grain Overlay (Unifies Stone & Typography)
+ * ------------------------------------------------------------------------- */
+.site-grain-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    pointer-events: none;
+    contain: strict;
+    opacity: 0.042;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+@media print {
+    .site-grain-layer {
+        display: none !important;
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Typography Hierarchy Elevation
+ * ------------------------------------------------------------------------- */
 .section-kicker,
 .eyebrow,
 .hero-edition span,
 .hero-signal-row span,
-.card-index,
-.service-index,
+.card-en,
+.engagement-en,
+.engagement-cta-kicker,
+.profile-kicker,
 .nav-link {
     font-family: var(--font-mono);
 }
@@ -27,27 +62,28 @@
 .eyebrow {
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    color: rgba(199, 165, 109, 0.78);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(206, 174, 118, 0.84);
 }
 
 .section-title {
     font-family: var(--font-display);
-    font-size: clamp(38px, 5.2vw, 66px);
+    font-size: clamp(38px, 5vw, 66px);
     font-weight: 700;
     line-height: 1.04;
     letter-spacing: -0.015em;
-    color: #f5f0e6;
+    color: var(--editorial-bone);
 }
 
 .section-intro {
-    max-width: 620px;
+    max-width: 600px;
     font-family: var(--font-body);
     font-size: 15.5px;
     font-weight: 400;
-    line-height: 1.82;
+    line-height: 1.84;
     letter-spacing: 0.01em;
-    color: rgba(218, 211, 200, 0.76);
+    color: var(--editorial-copy);
 }
 
 .hero-roman {
@@ -56,54 +92,225 @@
     letter-spacing: 0.08em;
 }
 
-.profile-panel h3,
-.capability-card h3,
-.service-card h3 {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: #f5f0e6;
-}
-
-.capability-card h3 {
-    font-size: 19px;
-    line-height: 1.3;
-    margin-bottom: 10px;
-}
-
-.capability-card p,
-.profile-panel p {
-    font-size: 14px;
-    line-height: 1.78;
-    color: rgba(208, 200, 188, 0.76);
-}
-
-.card-index {
-    display: inline-block;
-    margin-bottom: 22px;
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    color: rgba(143, 210, 227, 0.82);
-}
-
 .nav-link {
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.11em;
+}
+
+/* Architectural Button Restraint (Sharper than generic 999px SaaS pills) */
+.hero-actions .button,
+.life-actions .button,
+.project-actions .button {
+    border-radius: 3px;
+}
+
+.hero-actions .button-primary {
+    border: 1px solid rgba(232, 204, 152, 0.52);
+    background: linear-gradient(135deg, #c9a76e, #dfc292);
+    color: #0b0d12;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+    letter-spacing: 0.04em;
+}
+
+.hero-actions .button-ghost {
+    border: 1px solid var(--hairline-strong);
+    background: rgba(8, 10, 14, 0.42);
+    color: var(--editorial-bone);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-actions .button-ghost:hover {
+    border-color: rgba(143, 210, 227, 0.58);
+    background: rgba(143, 210, 227, 0.08);
 }
 
 /* -------------------------------------------------------------------------
- * 2. Narrative Page Flow Order (Hero -> Capability -> Projects -> Life -> Contact)
+ * 4. Narrative Page Flow Order
+ * Hero -> Capability Matrix -> Engagement -> Selected Work -> Life -> Contact
  * ------------------------------------------------------------------------- */
 main > .hero { order: 1; }
 main > .about { order: 2; }
-main > .projects { order: 3; }
-main > .life-section { order: 4; }
-main > .contact { order: 5; }
+main > .engagement { order: 3; }
+main > .projects { order: 4; }
+main > .life-section { order: 5; }
+main > .contact { order: 6; }
 
 /* -------------------------------------------------------------------------
- * 3. Top Navigation Sound Toggle
+ * 5. Hero Focus Reconstruction & Exhibit Plinth Decluttering
+ * ------------------------------------------------------------------------- */
+html.sword-hall-home .hero-signal-row {
+    gap: 0;
+    align-items: center;
+    padding: 4px 0;
+}
+
+html.sword-hall-home .hero-signal-row span {
+    min-height: auto;
+    padding: 0;
+    color: rgba(226, 218, 204, 0.72);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+html.sword-hall-home .hero-signal-row span + span::before {
+    content: "/";
+    margin: 0 12px;
+    color: rgba(199, 165, 109, 0.42);
+}
+
+html.sword-hall-home .hero-artifact {
+    min-height: 676px;
+}
+
+html.sword-hall-home .hero-artifact .blade-stage {
+    top: 8px;
+    width: min(94%, 510px);
+    height: 500px;
+}
+
+html.sword-hall-home .hero-artifact .weapon-armory {
+    inset: 0 0 124px;
+}
+
+html.sword-hall-home .hero-artifact .kunwu-sword-photo {
+    height: 100%;
+    transform: none;
+}
+
+html.sword-hall-home .hero-artifact .blade-hint {
+    bottom: 108px;
+    padding: 3px 10px;
+    border: 0;
+    background: transparent;
+    color: rgba(218, 196, 152, 0.72);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+html.sword-hall-home .hero-artifact .armory-readout {
+    right: 4%;
+    bottom: 4px;
+    left: 4%;
+    gap: 4px 12px;
+    padding: 12px 14px 10px;
+    border-top: 1px solid rgba(226, 208, 173, 0.24);
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.72), rgba(6, 8, 12, 0.44));
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+html.sword-hall-home .hero-artifact .armory-readout span {
+    color: rgba(218, 184, 122, 0.92);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+}
+
+html.sword-hall-home .hero-artifact .armory-readout strong {
+    color: #f7f2e8;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+html.sword-hall-home .hero-artifact .armory-readout p {
+    color: rgba(235, 229, 218, 0.84);
+    font-size: 11.5px;
+    line-height: 1.58;
+}
+
+/* Streamlined Museum Exhibit Placard (replaces cluttered console table) */
+html.sword-hall-home .hero-artifact .console-topbar,
+html.sword-hall-home .hero-artifact .console-body,
+html.sword-hall-home .hero-artifact .stage-caption {
+    width: min(92%, 470px);
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+html.sword-hall-home .hero-artifact .console-topbar {
+    margin-top: 522px;
+    padding-top: 11px;
+    padding-bottom: 10px;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline-soft);
+    background: rgba(6, 8, 12, 0.56) !important;
+}
+
+html.sword-hall-home .hero-artifact .console-topbar strong {
+    color: rgba(245, 240, 230, 0.94);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+}
+
+html.sword-hall-home .hero-artifact .console-topbar span,
+html.sword-hall-home .hero-artifact .console-topbar span:nth-child(2) {
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: rgba(143, 210, 227, 0.88) !important;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+}
+
+html.sword-hall-home .hero-artifact .artifact-spec {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    background: rgba(6, 8, 12, 0.44) !important;
+}
+
+html.sword-hall-home .hero-artifact .artifact-spec .console-row {
+    grid-template-columns: 62px 1fr;
+    padding: 9px 0;
+    border-bottom: 0;
+    align-items: baseline;
+}
+
+html.sword-hall-home .hero-artifact .artifact-spec .console-row span {
+    color: rgba(199, 165, 109, 0.84);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+html.sword-hall-home .hero-artifact .artifact-spec .console-row strong {
+    color: rgba(245, 240, 230, 0.94);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+html.sword-hall-home .hero-artifact .stage-caption {
+    padding-top: 11px;
+    padding-bottom: 12px;
+    border-top: 1px solid var(--hairline-soft);
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(6, 8, 12, 0.56) !important;
+}
+
+html.sword-hall-home .hero-artifact .stage-caption span {
+    color: rgba(199, 165, 109, 0.8);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+html.sword-hall-home .hero-artifact .stage-caption strong {
+    color: rgba(245, 240, 230, 0.92);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+/* -------------------------------------------------------------------------
+ * 6. Top Navigation Sound Toggle (Sharper Architectural Pill)
  * ------------------------------------------------------------------------- */
 .nav-right {
     display: inline-flex;
@@ -117,25 +324,26 @@ main > .contact { order: 5; }
     gap: 7px;
     min-height: 32px;
     padding: 0 11px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 999px;
-    background: rgba(12, 15, 22, 0.62);
-    color: var(--text-muted, #8f877b);
+    border: 1px solid var(--hairline);
+    border-radius: 3px;
+    background: rgba(8, 10, 15, 0.62);
+    color: rgba(210, 202, 189, 0.72);
     font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+    transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .sound-toggle:hover {
-    border-color: rgba(199, 165, 109, 0.45);
-    color: var(--text, #f2ede3);
+    border-color: rgba(199, 165, 109, 0.52);
+    color: var(--editorial-bone);
 }
 
 .sound-toggle.is-active {
-    border-color: rgba(143, 210, 227, 0.52);
+    border-color: rgba(143, 210, 227, 0.56);
     background: rgba(143, 210, 227, 0.09);
     color: var(--cyan, #8fd2e3);
 }
@@ -150,7 +358,7 @@ main > .contact { order: 5; }
 .sound-bars i {
     display: block;
     width: 1.8px;
-    border-radius: 999px;
+    border-radius: 1px;
     background: currentColor;
     transition: height 0.2s ease, opacity 0.2s ease;
 }
@@ -187,7 +395,7 @@ main > .contact { order: 5; }
 }
 
 /* -------------------------------------------------------------------------
- * 4. Refined Architectural Lancet Sword Cursor + Compact Micro Hover Tag
+ * 7. Semantic Lancet Sword Cursor + Dynamic Follow Hover Label
  * ------------------------------------------------------------------------- */
 @media (hover: hover) and (pointer: fine) {
     html.sword-cursor-active:not(:has(dialog[open])),
@@ -230,7 +438,18 @@ html:has(dialog[open]) .sword-cursor-root {
     margin: -1px 0 0 -9px;
     transform-origin: 9px 1px;
     will-change: transform;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+    transition: filter 0.2s ease;
+}
+
+.sword-cursor-root[data-state="book-call"] .sword-cursor-blade,
+.sword-cursor-root[data-state="weapon"] .sword-cursor-blade {
+    filter: drop-shadow(0 0 8px rgba(199, 165, 109, 0.45));
+}
+
+.sword-cursor-root[data-state="book"] .sword-cursor-blade,
+.sword-cursor-root[data-state="blog"] .sword-cursor-blade {
+    filter: drop-shadow(0 0 8px rgba(143, 210, 227, 0.42));
 }
 
 .sword-cursor-pill {
@@ -239,24 +458,24 @@ html:has(dialog[open]) .sword-cursor-root {
     left: 0;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px 7px;
-    border-radius: 3px;
-    border: 1px solid rgba(199, 165, 109, 0.28);
-    background: rgba(8, 10, 15, 0.88);
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 2px;
+    border: 1px solid rgba(226, 208, 173, 0.34);
+    background: rgba(7, 9, 13, 0.92);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
-    color: rgba(242, 237, 227, 0.92);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+    color: #f5f0e6;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 9.5px;
     font-weight: 500;
     letter-spacing: 0.14em;
     line-height: 1.2;
     white-space: nowrap;
     opacity: 0;
     will-change: transform, opacity;
-    transition: opacity 0.14s ease, border-color 0.18s ease;
+    transition: opacity 0.16s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .sword-cursor-pill[data-flip="true"] {
@@ -270,20 +489,32 @@ html:has(dialog[open]) .sword-cursor-root {
 .sword-cursor-dot {
     width: 4px;
     height: 4px;
-    border-radius: 1px;
+    border-radius: 0;
     transform: rotate(45deg);
     background: var(--cyan, #8fd2e3);
+    transition: background 0.18s ease, transform 0.18s ease;
 }
 
 .sword-cursor-root[data-state="weapon"] .sword-cursor-dot,
+.sword-cursor-root[data-state="book-call"] .sword-cursor-dot,
 .sword-cursor-root[data-state="copy"] .sword-cursor-dot,
 .sword-cursor-root[data-state="qr"] .sword-cursor-dot {
-    background: var(--gold, #c7a56d);
+    background: #d8b574;
+}
+
+.sword-cursor-root[data-state="blog"] .sword-cursor-dot {
+    background: #f5f0e6;
+}
+
+.sword-cursor-root[data-state="book-call"] .sword-cursor-pill,
+.sword-cursor-root[data-state="weapon"] .sword-cursor-pill {
+    border-color: rgba(216, 181, 116, 0.56);
+    background: rgba(14, 12, 9, 0.94);
 }
 
 .sword-cursor-root[data-state="book"] .sword-cursor-pill,
 .sword-cursor-root[data-state="ink"] .sword-cursor-pill {
-    border-color: rgba(143, 210, 227, 0.34);
+    border-color: rgba(143, 210, 227, 0.44);
 }
 
 .sword-cursor-burst {
@@ -293,7 +524,7 @@ html:has(dialog[open]) .sword-cursor-root {
     width: 14px;
     height: 14px;
     margin: -7px 0 0 -7px;
-    border: 1px solid rgba(199, 165, 109, 0.72);
+    border: 1px solid rgba(216, 181, 116, 0.78);
     transform: rotate(45deg) scale(0.4);
     opacity: 0;
     pointer-events: none;
@@ -305,12 +536,12 @@ html:has(dialog[open]) .sword-cursor-root {
 
 @keyframes sword-click-burst {
     0% {
-        opacity: 0.85;
+        opacity: 0.9;
         transform: rotate(45deg) scale(0.35);
     }
     100% {
         opacity: 0;
-        transform: rotate(45deg) scale(1.65);
+        transform: rotate(45deg) scale(1.7);
     }
 }
 
@@ -321,16 +552,16 @@ html:has(dialog[open]) .sword-cursor-root {
 }
 
 /* -------------------------------------------------------------------------
- * 5. Chapter Bridge Axis Line
+ * 8. Chapter Bridge Axis Line
  * ------------------------------------------------------------------------- */
 .section-bridge-line {
     width: 100%;
     height: 1px;
-    margin: 0 0 42px;
+    margin: 0 0 44px;
     background: linear-gradient(
         90deg,
-        rgba(199, 165, 109, 0.5) 0%,
-        rgba(143, 210, 227, 0.42) 38%,
+        rgba(206, 174, 118, 0.58) 0%,
+        rgba(143, 210, 227, 0.38) 34%,
         rgba(255, 255, 255, 0.08) 76%,
         transparent 100%
     );
@@ -339,29 +570,55 @@ html:has(dialog[open]) .sword-cursor-root {
 }
 
 /* -------------------------------------------------------------------------
- * 6. Capability Matrix Layout Fix + Real-IMG Life Carousel
+ * 9. Tactile Spring Click Rebound (Physical Micro-Craft)
  * ------------------------------------------------------------------------- */
+.spring-press,
+.button,
+.contact-link,
+.social-link-card {
+    transition-property: transform, border-color, background-color, color, box-shadow;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.spring-press.is-pressed,
+.button:active,
+.contact-link:active,
+.social-link-card:active {
+    transform: scale(0.976) !important;
+    transition-duration: 0.09s !important;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 10. Asymmetric Editorial Capability Matrix (#about) — Zero AI Glass Boxes
+ * ------------------------------------------------------------------------- */
+.about {
+    background: none !important;
+}
+
 .profile-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.34fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr);
+    gap: 40px;
     align-items: start;
 }
 
+/* Left Portrait Plate: Crisp hairline photography frame, zero puffy glass card */
 .profile-panel {
     min-width: 0;
     position: sticky;
-    top: calc(var(--nav-height) + 24px);
+    top: calc(var(--nav-height) + 28px);
     display: grid;
-    gap: 18px;
-    padding: 18px;
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-.profile-panel h3 {
-    font-size: 18px;
-    margin: 0 0 6px;
+    gap: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible;
 }
 
 .life-carousel {
@@ -372,11 +629,12 @@ html:has(dialog[open]) .sword-cursor-root {
 .life-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 12px;
+    aspect-ratio: 4 / 3.45;
+    border-radius: 2px;
     overflow: hidden;
-    background: #0d1119;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0a0d13;
+    border: 1px solid rgba(226, 208, 173, 0.22);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.44);
     isolation: isolate;
 }
 
@@ -386,7 +644,7 @@ html:has(dialog[open]) .sword-cursor-root {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 28%;
+    object-position: center 26%;
     display: block;
     user-select: none;
     -webkit-user-drag: none;
@@ -407,7 +665,7 @@ html:has(dialog[open]) .sword-cursor-root {
     inset: 0;
     z-index: 3;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 58%, rgba(5, 7, 11, 0.56) 100%);
+    background: linear-gradient(180deg, transparent 54%, rgba(5, 7, 11, 0.66) 100%);
 }
 
 .life-hit-area {
@@ -429,195 +687,248 @@ html:has(dialog[open]) .sword-cursor-root {
     width: 32px;
     height: 32px;
     padding: 0;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(8, 10, 16, 0.68);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: rgba(242, 237, 227, 0.9);
+    border-radius: 2px;
+    border: 1px solid rgba(226, 208, 173, 0.26);
+    background: rgba(7, 9, 13, 0.74);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: rgba(245, 240, 230, 0.92);
     cursor: pointer;
-    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.life-nav--prev {
-    right: 50px;
-}
-
-.life-nav--next {
-    right: 12px;
-}
+.life-nav--prev { right: 48px; }
+.life-nav--next { right: 12px; }
 
 .life-nav:hover {
-    border-color: rgba(199, 165, 109, 0.56);
-    background: rgba(16, 20, 30, 0.88);
-    color: var(--gold, #c7a56d);
+    border-color: rgba(216, 181, 116, 0.65);
+    background: rgba(16, 18, 24, 0.92);
+    color: #e4c282;
+}
+
+.life-nav:active {
+    transform: scale(0.92);
 }
 
 .life-counter {
     position: absolute;
     left: 12px;
-    bottom: 14px;
+    bottom: 13px;
     z-index: 5;
-    padding: 3px 8px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(8, 10, 16, 0.64);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    padding: 4px 8px;
+    border-radius: 2px;
+    border: 1px solid rgba(226, 208, 173, 0.2);
+    background: rgba(7, 9, 13, 0.72);
     font-family: var(--font-mono);
     font-size: 10px;
-    letter-spacing: 0.12em;
-    color: rgba(242, 237, 227, 0.84);
+    letter-spacing: 0.14em;
+    color: rgba(245, 240, 230, 0.9);
     pointer-events: none;
 }
 
+.profile-caption {
+    padding: 18px 2px 6px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.profile-kicker {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(199, 165, 109, 0.72);
+}
+
+.profile-panel h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--editorial-bone);
+    margin: 0 0 6px;
+}
+
+.profile-panel p {
+    font-size: 13.8px;
+    line-height: 1.72;
+    color: var(--editorial-copy);
+}
+
+/* Right Asymmetric 12-Column Hairline Editorial Matrix (7:5 / 5:7 Rhythm) */
 .capability-grid {
     min-width: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.66), rgba(6, 8, 12, 0.52));
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 
 .capability-card {
+    position: relative;
     min-width: 0;
-    min-height: 232px;
+    min-height: 252px;
     display: flex;
     flex-direction: column;
-    padding: 24px 24px 22px;
-    border-radius: 16px;
+    padding: 28px 30px 24px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: hidden;
+    transition: background-color 0.35s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.capability-card .chip-row {
+.capability-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #d8b574, rgba(143, 210, 227, 0.75), transparent 85%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.capability-card:nth-child(1) {
+    grid-column: span 7;
+}
+
+.capability-card:nth-child(2) {
+    grid-column: span 5;
+    border-left: 1px solid var(--hairline-soft) !important;
+}
+
+.capability-card:nth-child(3) {
+    grid-column: span 5;
+    border-top: 1px solid var(--hairline-soft) !important;
+}
+
+.capability-card:nth-child(4) {
+    grid-column: span 7;
+    border-top: 1px solid var(--hairline-soft) !important;
+    border-left: 1px solid var(--hairline-soft) !important;
+}
+
+.capability-card:hover {
+    background: var(--ink-scrim-hover) !important;
+    transform: none !important;
+}
+
+.capability-card:hover::before,
+.capability-card.is-lit::before {
+    transform: scaleX(1);
+}
+
+.capability-card.is-lit::before {
+    opacity: 0.45;
+}
+
+.capability-card:hover::before {
+    opacity: 1;
+}
+
+.capability-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.card-index {
+    display: inline-block;
+    margin: 0 !important;
+    font-family: var(--font-display) !important;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: rgba(206, 174, 118, 0.34);
+    transition: color 0.42s ease;
+}
+
+.capability-card.is-lit .card-index {
+    color: rgba(214, 180, 120, 0.74);
+}
+
+.capability-card:hover .card-index {
+    color: #e6c688;
+}
+
+.card-en {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(143, 210, 227, 0.68);
+    transition: color 0.3s ease;
+}
+
+.capability-card:hover .card-en {
+    color: rgba(143, 210, 227, 0.96);
+}
+
+.capability-card h3 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--editorial-bone);
+    margin: 0 0 11px;
+}
+
+.capability-card--lead h3 {
+    font-size: 21px;
+}
+
+.capability-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--editorial-copy);
+    max-width: 44ch;
+}
+
+/* Slash-separated Editorial Spec Line (Replaces rounded pill spam) */
+.capability-spec {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 0;
     margin-top: auto;
     padding-top: 18px;
-}
-
-/* -------------------------------------------------------------------------
- * 7. Restrained Engagement / Service Component (Replaces Dashboard)
- * ------------------------------------------------------------------------- */
-.service-strip {
-    margin-top: 26px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background:
-        linear-gradient(180deg, rgba(16, 20, 29, 0.74), rgba(9, 11, 17, 0.82));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    overflow: hidden;
-}
-
-.service-strip-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 20px;
-    padding: 16px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.service-strip-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(199, 165, 109, 0.86);
-}
-
-.service-status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--cyan, #8fd2e3);
-    box-shadow: 0 0 8px rgba(143, 210, 227, 0.65);
-}
-
-.service-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
-    border-radius: 6px;
-    border: 1px solid rgba(199, 165, 109, 0.36);
-    background: rgba(199, 165, 109, 0.08);
-    color: #f3eadb;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
     font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    letter-spacing: 0.05em;
+    color: rgba(206, 174, 118, 0.84);
 }
 
-.service-cta:hover {
-    border-color: rgba(143, 210, 227, 0.58);
-    background: rgba(143, 210, 227, 0.12);
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
-.service-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.service-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 24px 26px 22px;
-    min-width: 0;
-}
-
-.service-card + .service-card {
-    border-left: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.service-index {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(143, 210, 227, 0.78);
-}
-
-.service-card h3 {
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.3;
-}
-
-.service-card p {
-    margin: 0;
-    font-size: 13.8px;
-    line-height: 1.75;
-    color: rgba(208, 200, 188, 0.74);
-}
-
-.service-tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 14px;
-    margin-top: auto;
-    padding-top: 8px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    color: rgba(199, 165, 109, 0.82);
-}
-
-.service-tags span + span::before {
-    content: "·";
-    margin-right: 14px;
+.capability-spec span + span::before {
+    content: "/";
+    margin: 0 10px;
     color: rgba(255, 255, 255, 0.22);
 }
 
+/* Credentials Strip Refinement */
+.credentials-strip {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 .credential-item {
-    transition: border-color 0.35s ease, transform 0.35s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .credential-item.is-lit .cred-dot {
@@ -625,53 +936,455 @@ html:has(dialog[open]) .sword-cursor-root {
 }
 
 /* -------------------------------------------------------------------------
- * 8. Responsive Breakpoints (1080px / 768px / 600px / 390px)
+ * 11. Independent Engagement Chapter (#engagement) — Editorial Ledger
+ * Completely replaces the clunky dark-navy rounded SaaS panel!
+ * ------------------------------------------------------------------------- */
+.engagement {
+    padding: 88px 0 64px;
+}
+
+.engagement-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 36px;
+    margin-bottom: 38px;
+}
+
+.engagement-header-row .section-header {
+    margin-bottom: 0;
+}
+
+.engagement-cta {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 14px 22px;
+    border-radius: 2px;
+    border: 1px solid rgba(206, 174, 118, 0.36);
+    background: rgba(7, 9, 13, 0.5);
+    color: var(--editorial-bone);
+    text-decoration: none;
+    min-width: 174px;
+    transition: border-color 0.28s ease, background 0.28s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.engagement-cta:hover {
+    border-color: rgba(226, 194, 134, 0.72);
+    background: rgba(199, 165, 109, 0.09);
+}
+
+.engagement-cta-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(143, 210, 227, 0.86);
+}
+
+.engagement-cta-kicker::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cyan, #8fd2e3);
+    box-shadow: 0 0 8px rgba(143, 210, 227, 0.75);
+}
+
+.engagement-cta-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--editorial-bone);
+}
+
+.engagement-cta-arrow {
+    color: #d8b574;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.engagement-cta:hover .engagement-cta-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* Full-width Transparent Editorial Ledger (Hairlines only, zero heavy box) */
+.engagement-ledger {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.68) 0%, rgba(6, 8, 12, 0.54) 100%);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.ledger-rule {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.ledger-rule--top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(216, 181, 116, 0.56), rgba(226, 208, 173, 0.2) 55%, rgba(226, 208, 173, 0.08) 100%);
+    transform-origin: left center;
+}
+
+.ledger-rule--bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(226, 208, 173, 0.14), rgba(216, 181, 116, 0.42) 50%, rgba(143, 210, 227, 0.28) 100%);
+    transform-origin: left center;
+}
+
+.ledger-rule--mid {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(226, 208, 173, 0.26), rgba(226, 208, 173, 0.1) 70%, rgba(226, 208, 173, 0.22));
+    transform-origin: top center;
+}
+
+.engagement-column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 40px 44px 36px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background-color 0.38s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Subtle metallic light-sweep across column on hover */
+.engagement-column::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+        118deg,
+        transparent 18%,
+        rgba(216, 181, 116, 0.085) 48%,
+        rgba(143, 210, 227, 0.05) 60%,
+        transparent 80%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.engagement-column::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #d8b574, rgba(143, 210, 227, 0.75) 62%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.engagement-column:hover {
+    background: rgba(199, 165, 109, 0.045);
+}
+
+.engagement-column:hover::before {
+    transform: translateX(110%);
+}
+
+.engagement-column:hover::after {
+    transform: scaleX(1);
+}
+
+.engagement-column > * {
+    position: relative;
+    z-index: 1;
+}
+
+.engagement-col-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.engagement-num {
+    font-family: var(--font-display);
+    font-size: clamp(54px, 5.2vw, 76px);
+    font-weight: 600;
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+    color: rgba(206, 174, 118, 0.28);
+    transition: color 0.46s ease, transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.engagement-column.is-lit .engagement-num {
+    color: rgba(214, 180, 120, 0.66);
+}
+
+.engagement-column:hover .engagement-num {
+    color: #e6c688;
+    transform: translateX(3px);
+}
+
+.engagement-en {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(143, 210, 227, 0.78);
+    text-align: right;
+}
+
+.engagement-column h3 {
+    margin: 0 0 14px;
+    font-family: var(--font-heading);
+    font-size: clamp(21px, 2.1vw, 25px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--editorial-bone);
+}
+
+.engagement-column p {
+    margin: 0;
+    font-size: 14.8px;
+    line-height: 1.84;
+    color: var(--editorial-copy);
+    max-width: 46ch;
+}
+
+.engagement-col-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 20px;
+    margin-top: auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 32px;
+}
+
+.engagement-scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: rgba(206, 174, 118, 0.84);
+}
+
+.engagement-scope span + span::before {
+    content: "/";
+    margin: 0 10px;
+    color: rgba(255, 255, 255, 0.22);
+}
+
+.engagement-col-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: rgba(245, 240, 230, 0.82);
+    text-decoration: none;
+    transition: color 0.24s ease, transform 0.24s ease;
+}
+
+.engagement-column:hover .engagement-col-link,
+.engagement-col-link:hover {
+    color: #e6c688;
+    transform: translateX(3px);
+}
+
+/* -------------------------------------------------------------------------
+ * 12. Whole-Site Architectural Cohesion (Life Panel & Contact Panel)
+ * De-bloating rounded 26px/18px SaaS glass feel to match the editorial system
+ * ------------------------------------------------------------------------- */
+.life-panel,
+.contact-panel {
+    border-radius: 4px !important;
+    border: 1px solid var(--hairline) !important;
+    background: linear-gradient(180deg, rgba(8, 10, 14, 0.62), rgba(6, 8, 12, 0.44)) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36) !important;
+}
+
+.life-tags {
+    gap: 0 !important;
+    margin-top: 22px;
+}
+
+.life-tags span {
+    min-height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: rgba(206, 174, 118, 0.84) !important;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+}
+
+.life-tags span + span::before {
+    content: "/";
+    margin: 0 12px;
+    color: rgba(255, 255, 255, 0.22);
+}
+
+.life-entry-card,
+.contact-link,
+.social-link-card {
+    border-radius: 3px !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 13. Responsive Breakpoints (1080px / 768px / 600px / 390px)
  * ------------------------------------------------------------------------- */
 @media (max-width: 1080px) {
     .profile-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 28px;
     }
     .profile-panel {
         position: static;
+        max-width: 560px;
     }
-    .capability-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .capability-card:nth-child(1),
+    .capability-card:nth-child(2),
+    .capability-card:nth-child(3),
+    .capability-card:nth-child(4) {
+        grid-column: span 6;
+    }
+    .capability-card:nth-child(3) {
+        border-left: 0 !important;
+    }
+    .engagement-column {
+        padding: 32px 28px 28px;
     }
 }
 
-@media (max-width: 720px) {
-    .service-grid {
+@media (max-width: 768px) {
+    .engagement {
+        padding: 64px 0 48px;
+    }
+    .engagement-header-row {
+        align-items: flex-start;
+        margin-bottom: 28px;
+    }
+    .engagement-ledger {
         grid-template-columns: 1fr;
     }
-    .service-card + .service-card {
-        border-left: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
+    .ledger-rule--mid {
+        display: none;
     }
-    .service-strip-head {
-        padding: 14px 18px;
+    .engagement-column {
+        padding: 28px 22px 26px;
     }
-    .service-card {
-        padding: 20px 18px;
+    .engagement-column + .engagement-column {
+        border-top: 1px solid var(--hairline-soft);
+    }
+    .engagement-col-meta {
+        margin-bottom: 18px;
+    }
+    .engagement-col-foot {
+        margin-top: 22px;
+        padding-top: 18px;
+    }
+    html.sword-hall-home .hero-artifact {
+        min-height: 0;
+    }
+    html.sword-hall-home .hero-artifact .blade-stage {
+        top: 0;
+        height: 416px;
+    }
+    html.sword-hall-home .hero-artifact .console-topbar {
+        margin-top: 16px;
     }
 }
 
 @media (max-width: 600px) {
     .capability-grid {
         grid-template-columns: 1fr;
-        gap: 14px;
+    }
+    .capability-card:nth-child(1),
+    .capability-card:nth-child(2),
+    .capability-card:nth-child(3),
+    .capability-card:nth-child(4) {
+        grid-column: 1 / -1;
+        border-left: 0 !important;
+    }
+    .capability-card + .capability-card {
+        border-top: 1px solid var(--hairline-soft) !important;
     }
     .capability-card {
         min-height: 0;
-        padding: 20px 18px;
+        padding: 24px 18px 22px !important;
+    }
+    .capability-head {
+        margin-bottom: 16px;
+    }
+    .card-index {
+        font-size: 30px;
     }
     .profile-panel {
-        padding: 14px;
+        max-width: none;
+    }
+    html.sword-hall-home .hero-edition {
+        justify-content: flex-start;
+        text-align: left;
+    }
+    html.sword-hall-home .hero-edition span {
+        width: auto;
+        justify-content: flex-start;
+        text-align: left;
+    }
+    html.sword-hall-home .hero-signal-row span + span::before {
+        margin: 0 8px;
+    }
+    .engagement-cta {
+        width: 100%;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .sound-toggle.is-active .sound-bars i {
         animation: none !important;
+    }
+    .engagement-column::before,
+    .engagement-column::after,
+    .capability-card::before {
+        transition: none !important;
+    }
+    .spring-press.is-pressed,
+    .button:active,
+    .contact-link:active,
+    .social-link-card:active {
+        transform: none !important;
     }
 }

@@ -1,15 +1,14 @@
 /* =========================================================================
- * Restrained LeiBox BorderBeam Accents (<= 3 active, offscreen IO paused)
- * Preserves dark-gold (--gold) & cold-cyan (--cyan) visual restraint.
+ * Restrained LeiBox BorderBeam Accents (<= 2 active, offscreen IO paused)
+ * Preserves dark-gold (--gold) & cold-cyan (--cyan) editorial restraint.
  * ========================================================================= */
 
 import { mountBorderBeam, getActiveBeamCount } from "./leibox/border-beam/BorderBeam.js";
 
 function initBorderBeams() {
     const targets = [
-        { selector: ".hero-actions .button-primary", variant: "kunwu", size: "sm", duration: 5.0, strength: 0.78 },
-        { selector: ".service-strip", variant: "kunwu", size: "md", duration: 7.4, strength: 0.66 },
-        { selector: ".contact-panel", variant: "cyan", size: "md", duration: 7.8, strength: 0.62 }
+        { selector: ".hero-actions .button-primary", variant: "kunwu", size: "sm", duration: 5.2, strength: 0.72 },
+        { selector: ".engagement-cta", variant: "kunwu", size: "sm", duration: 6.4, strength: 0.62 }
     ];
 
     for (const cfg of targets) {

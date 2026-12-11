@@ -1,11 +1,40 @@
 /* =========================================================================
- * Module A (Refined): Architectural Lancet Sword Cursor + Micro Hover Tag
- * Minimalist horological / architectural blade aesthetic; desktop fine-pointer only.
+ * Module A (v3): Semantic Lancet Sword Cursor + Dynamic Follow Hover Label
+ * Morphs cleanly across weapons, essays, cases, booking calls, life photos,
+ * QR codes, and external links; gracefully disabled on touch & reduced-motion.
  * ========================================================================= */
 
 const fineHoverMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 const copyLinkSelector = 'a[href^="tel:"], a[href^="mailto:"]';
+
+const STATE_BASE_TILT = {
+    default: -32,
+    weapon: -18,
+    "book-call": -24,
+    book: -26,
+    blog: -26,
+    ink: -22,
+    visit: -20,
+    qr: -30,
+    copy: -30,
+    capability: -28,
+    open: -26
+};
+
+const STATE_BASE_SCALE = {
+    default: 1,
+    weapon: 1.08,
+    "book-call": 1.06,
+    book: 1.05,
+    blog: 1.04,
+    ink: 1.05,
+    visit: 1.04,
+    qr: 1.04,
+    copy: 1.04,
+    capability: 1.03,
+    open: 1.04
+};
 
 function isAllowed() {
     return (
@@ -27,7 +56,7 @@ function resolveSemanticState(target) {
     }
 
     if (target.closest(".weapon-armory, .blade-stage, .armory-weapon")) {
-        return { state: "weapon", label: "SWITCH" };
+        return { state: "weapon", label: "DRAG / SWITCH" };
     }
     if (target.closest("#life-carousel, .life-carousel")) {
         return { state: "ink", label: "NEXT PHOTO" };
@@ -38,22 +67,28 @@ function resolveSemanticState(target) {
     if (target.closest(copyLinkSelector)) {
         return { state: "copy", label: "COPY" };
     }
+    if (target.closest('a[href*="/blog"], .blog-card')) {
+        return { state: "blog", label: "READ ESSAY" };
+    }
+    if (target.closest(".engagement-cta, .engagement-column, .engagement-col-link")) {
+        return { state: "book-call", label: "BOOK CALL ↗" };
+    }
     if (
         target.closest(
             ".epic-library, .epic-desk, .epic-book, .epic-book-wrap, .epic-book-canvas, .featured-project, .project-card, [data-read], .epic-chapter"
         )
     ) {
-        return { state: "book", label: "READ" };
-    }
-    if (target.closest(".service-cta, .service-card")) {
-        return { state: "open", label: "INQUIRE" };
+        return { state: "book", label: "OPEN CASE ↗" };
     }
     if (
         target.closest(
-            '.contact-link[target="_blank"], .social-link-card[href], .life-entry-card[href]'
+            'a[target="_blank"], .contact-link[target="_blank"], .social-link-card[href], .life-entry-card[href]'
         )
     ) {
-        return { state: "visit", label: "VISIT" };
+        return { state: "visit", label: "VISIT ↗" };
+    }
+    if (target.closest(".capability-card")) {
+        return { state: "capability", label: "" };
     }
     if (
         target.closest(
@@ -80,12 +115,15 @@ function initSwordCursor() {
     let pointerY = -120;
     let curX = -120;
     let curY = -120;
+    let pillX = -120;
+    let pillY = -120;
     let lastX = -120;
     let lastY = -120;
     let tilt = -32;
     let targetTilt = -32;
     let scale = 1;
     let targetScale = 1;
+    let pressed = false;
     let visible = false;
     let rafId = 0;
     let flashTimer = 0;
@@ -103,6 +141,14 @@ function initSwordCursor() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    function restTilt() {
+        return STATE_BASE_TILT[currentState] ?? -32;
+    }
+
+    function restScale() {
+        return pressed ? 0.86 : (STATE_BASE_SCALE[currentState] ?? 1);
+    }
+
     function applyLabel(state, label) {
         if (!root || !pillEl || !pillTextEl) return;
         currentState = state;
@@ -110,6 +156,7 @@ function initSwordCursor() {
         root.dataset.state = state;
         root.dataset.hasLabel = String(Boolean(label));
         pillTextEl.textContent = label;
+        targetScale = restScale();
     }
 
     function drawTrail(now) {
@@ -134,8 +181,8 @@ function initSwordCursor() {
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(p1.x, p1.y);
             ctx.strokeStyle =
-                currentState === "weapon" || currentState === "copy"
-                    ? `rgba(199, 165, 109, ${alpha.toFixed(3)})`
+                currentState === "weapon" || currentState === "book-call" || currentState === "copy"
+                    ? `rgba(214, 180, 120, ${alpha.toFixed(3)})`
                     : `rgba(218, 228, 236, ${alpha.toFixed(3)})`;
             ctx.lineWidth = Math.max(0.45, ratio * 1.15 * life);
             ctx.lineCap = "round";
@@ -149,21 +196,23 @@ function initSwordCursor() {
 
         curX += (pointerX - curX) * 0.56;
         curY += (pointerY - curY) * 0.56;
-        tilt += (targetTilt - tilt) * 0.2;
-        scale += (targetScale - scale) * 0.28;
-        targetTilt += (-32 - targetTilt) * 0.1;
+        pillX += (pointerX - pillX) * 0.34;
+        pillY += (pointerY - pillY) * 0.34;
+        tilt += (targetTilt - tilt) * 0.22;
+        scale += (targetScale - scale) * 0.26;
+        targetTilt += (restTilt() - targetTilt) * 0.12;
 
         if (bladeEl) {
             bladeEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
         }
 
         if (pillEl) {
-            const flipLeft = curX > window.innerWidth - 150;
-            const flipUp = curY > window.innerHeight - 64;
-            const offsetX = flipLeft ? -14 : 16;
-            const offsetY = flipUp ? -26 : 18;
+            const flipLeft = pillX > window.innerWidth - 170;
+            const flipUp = pillY > window.innerHeight - 64;
+            const offsetX = flipLeft ? -14 : 18;
+            const offsetY = flipUp ? -28 : 18;
             pillEl.dataset.flip = String(flipLeft);
-            pillEl.style.transform = `translate3d(${(curX + offsetX).toFixed(1)}px, ${(curY + offsetY).toFixed(1)}px, 0)`;
+            pillEl.style.transform = `translate3d(${(pillX + offsetX).toFixed(1)}px, ${(pillY + offsetY).toFixed(1)}px, 0)`;
         }
 
         drawTrail(now);
@@ -171,6 +220,8 @@ function initSwordCursor() {
         const moving =
             Math.abs(pointerX - curX) > 0.12 ||
             Math.abs(pointerY - curY) > 0.12 ||
+            Math.abs(pointerX - pillX) > 0.18 ||
+            Math.abs(pointerY - pillY) > 0.18 ||
             Math.abs(targetTilt - tilt) > 0.12 ||
             Math.abs(targetScale - scale) > 0.004 ||
             trail.length > 0;
@@ -199,8 +250,8 @@ function initSwordCursor() {
 
         if (!visible) {
             visible = true;
-            curX = pointerX;
-            curY = pointerY;
+            curX = pillX = pointerX;
+            curY = pillY = pointerY;
             lastX = pointerX;
             lastY = pointerY;
             root.dataset.visible = "true";
@@ -213,7 +264,7 @@ function initSwordCursor() {
 
         if (speed > 3) {
             const sway = Math.max(-14, Math.min(14, dx * 0.55 + dy * 0.16));
-            targetTilt = -32 + sway;
+            targetTilt = restTilt() + sway;
             trail.push({ x: pointerX, y: pointerY, t: performance.now() });
             if (trail.length > 8) trail.shift();
         }
@@ -235,8 +286,9 @@ function initSwordCursor() {
         if (!mounted || event.pointerType === "touch") return;
         const target = event.target instanceof Element ? event.target : null;
         if (target?.closest("dialog[open]")) return;
-        targetScale = 0.88;
-        targetTilt = -40;
+        pressed = true;
+        targetScale = restScale();
+        targetTilt = restTilt() - 10;
 
         if (burstEl) {
             burstEl.style.left = `${event.clientX.toFixed(1)}px`;
@@ -269,19 +321,24 @@ function initSwordCursor() {
 
     function onPointerUp() {
         if (!mounted) return;
-        targetScale = 1;
+        pressed = false;
+        targetScale = restScale();
         kick();
     }
 
     function onPointerLeave() {
         if (!mounted) return;
         visible = false;
+        pressed = false;
         pointerTarget = null;
         copyGeneration++;
         clearTimeout(flashTimer);
         flashTimer = 0;
         trail.length = 0;
-        if (root) root.dataset.visible = "false";
+        if (root) {
+            root.dataset.visible = "false";
+            root.dataset.hasLabel = "false";
+        }
         document.documentElement.classList.remove("sword-cursor-active");
         if (ctx) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     }
@@ -306,17 +363,11 @@ function initSwordCursor() {
         // Swiss horological Dauphine lancet blade — faceted cold steel + hairline gold guard
         bladeEl.innerHTML = `
             <svg viewBox="0 0 20 30" width="18" height="27" fill="none">
-                <!-- Left bevel (polished cold steel) -->
                 <polygon points="10,0.8 10,21.2 7.7,19.4" fill="#eef2f6"/>
-                <!-- Right bevel (brushed gunmetal) -->
                 <polygon points="10,0.8 12.3,19.4 10,21.2" fill="#8b97a6"/>
-                <!-- Razor centerline highlight -->
                 <line x1="10" y1="1.6" x2="10" y2="20.6" stroke="#ffffff" stroke-width="0.45" opacity="0.65"/>
-                <!-- Architectural hairline crossguard (champagne gold) -->
                 <line x1="5.6" y1="21.4" x2="14.4" y2="21.4" stroke="#c7a56d" stroke-width="1.15" stroke-linecap="square"/>
-                <!-- Slender grip -->
                 <line x1="10" y1="22.1" x2="10" y2="27.8" stroke="#c7a56d" stroke-width="1.15" stroke-linecap="square"/>
-                <!-- Fine diamond counterweight -->
                 <polygon points="10,27.5 11.1,28.6 10,29.7 8.9,28.6" fill="#d8bb8d"/>
             </svg>
         `;

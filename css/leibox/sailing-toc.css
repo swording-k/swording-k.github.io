@@ -11,7 +11,7 @@
 .sword-toc {
     position: fixed;
     top: 50%;
-    right: max(8px, calc((100vw - 1180px) / 2 - 126px));
+    right: max(10px, calc((100vw - 1180px) / 2 - 116px));
     z-index: 860;
     transform: translateY(-50%);
     display: none;
@@ -34,15 +34,15 @@
 .sword-toc-shell {
     position: relative;
     display: grid;
-    grid-template-columns: 32px 74px;
+    grid-template-columns: 28px 70px;
     align-items: start;
-    padding: 12px 10px 12px 4px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(8, 10, 16, 0.62);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+    padding: 12px 8px 12px 4px;
+    border-radius: 3px;
+    border: 1px solid rgba(226, 208, 173, 0.14);
+    background: rgba(7, 9, 13, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
 }
 
 .sword-toc-heading {
@@ -58,16 +58,16 @@
 
 .sword-toc-track {
     position: relative;
-    width: 32px;
-    height: 210px;
+    width: 28px;
+    height: 236px;
     pointer-events: none;
 }
 
 .sword-toc-rail {
     position: absolute;
     inset: 0;
-    width: 32px;
-    height: 210px;
+    width: 28px;
+    height: 236px;
     overflow: visible;
     pointer-events: none;
 }
@@ -133,8 +133,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 210px;
-    padding: 14px 0;
+    height: 236px;
+    padding: 12px 0;
 }
 
 .sword-toc-link {

@@ -53,7 +53,7 @@ export function mountSwordSailingToc(chapterSpecs = []) {
     const getOrdered = () => [...resolved].sort((a, b) => a.el.offsetTop - b.el.offsetTop);
     let chapters = getOrdered();
 
-    const RAIL_HEIGHT = 210;
+    const RAIL_HEIGHT = 236;
     const RAIL_TOP = 10;
     const RAIL_BOTTOM = RAIL_HEIGHT - 10;
 

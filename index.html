@@ -25,13 +25,14 @@
     <link rel="stylesheet" href="css/sword-hall-home.css?v=native-reading-1">
     <link rel="stylesheet" href="css/hero-startup.css?v=1">
     <link rel="stylesheet" href="css/leibox/border-beam.css?v=1">
-    <link rel="stylesheet" href="css/leibox/sailing-toc.css?v=1">
-    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=2">
+    <link rel="stylesheet" href="css/leibox/sailing-toc.css?v=2">
+    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=4">
     <noscript><style>.projects.epic-book-pending :is(.project-ledger,.featured-project,.showcase-rail){display:block!important}.projects.epic-book-pending .epic-book-boot{display:none!important}</style></noscript>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="site-grain-layer" aria-hidden="true"></div>
 
     <div class="global-sword-stage" aria-hidden="true">
         <div class="sword-ghost-layer" aria-hidden="true">
@@ -61,8 +62,9 @@
             </a>
             <ul class="nav-links" aria-label="主导航">
                 <li><a href="#about" class="nav-link">能力</a></li>
-                <li><a href="#projects" class="nav-link">作品</a></li>
-                <li><a href="/blog/" class="nav-link">博客</a></li>
+                <li><a href="#engagement" class="nav-link" data-cursor-label="BOOK CALL ↗" data-cursor-state="book-call">承接</a></li>
+                <li><a href="#projects" class="nav-link" data-cursor-label="OPEN CASE ↗" data-cursor-state="book">作品</a></li>
+                <li><a href="/blog/" class="nav-link" data-cursor-label="READ ESSAY" data-cursor-state="blog">博客</a></li>
                 <li><a href="#contact" class="nav-link">联系</a></li>
             </ul>
             <div class="nav-right">
@@ -82,6 +84,7 @@
     <div class="mobile-menu" id="mobileMenu">
         <ul class="mobile-menu-links">
             <li><a href="#about" class="mobile-menu-link">能力</a></li>
+            <li><a href="#engagement" class="mobile-menu-link">承接</a></li>
             <li><a href="#projects" class="mobile-menu-link">作品</a></li>
             <li><a href="/blog/" class="mobile-menu-link">博客</a></li>
             <li><a href="#contact" class="mobile-menu-link">联系</a></li>
@@ -122,8 +125,8 @@
                         AI 产品 builder<span>从 AI 创意到产品落地，正在产品领域快速成长。</span>
                     </p>
                     <div class="hero-actions reveal">
-                        <a class="button button-primary magnetic" href="#projects">查看作品</a>
-                        <a class="button button-ghost magnetic" href="/blog/">阅读博客</a>
+                        <a class="button button-primary magnetic spring-press" href="#projects" data-cursor-label="OPEN CASE ↗" data-cursor-state="book">查看作品</a>
+                        <a class="button button-ghost magnetic spring-press" href="/blog/" data-cursor-label="READ ESSAY" data-cursor-state="blog">阅读博客</a>
                     </div>
                     <div class="hero-metrics hero-dossier reveal" aria-label="个人关键信息">
                         <div>
@@ -170,39 +173,18 @@
                         <div class="blade-hint">drag · click · ← →</div>
                     </div>
                     <div class="console-topbar artifact-label">
-                        <strong>kunwu.blade</strong>
-                        <span>product stage</span>
+                        <strong>EXHIBIT // KUNWU</strong>
+                        <span>03 BLADES · INTERACTIVE</span>
                     </div>
-                    <div class="console-body">
+                    <div class="console-body artifact-spec">
                         <div class="console-row">
-                            <span>role</span>
-                            <strong>AI 产品 / AI 应用工程师</strong>
-                        </div>
-                        <div class="console-row">
-                            <span>stack</span>
-                            <div class="stage-tags" aria-label="技术栈">
-                                <span>AI Product</span>
-                                <span>FinTech</span>
-                                <span>iOS Development</span>
-                                <span>SwiftUI</span>
-                                <span>Python</span>
-                                <span>LLM API</span>
-                                <span>Web</span>
-                            </div>
-                        </div>
-                        <div class="console-row">
-                            <span>workflow</span>
-                            <strong>Vibe Coding · 原型 · 迭代 · 上线</strong>
+                            <span>focus</span>
+                            <strong>AI Product / iOS / Agent / 0→1</strong>
                         </div>
                     </div>
                     <div class="stage-caption">
                         <span>Now crafting</span>
                         <strong>把 AI 想法打磨成可用、好用、能上线的产品体验。</strong>
-                    </div>
-                    <div class="stage-timeline" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
                     </div>
                 </aside>
             </div>
@@ -227,123 +209,159 @@
                 <div class="profile-grid">
                     <article class="profile-panel reveal">
                         <div id="life-carousel" class="life-carousel" aria-label="生活照轮播：点击左右按钮切换照片，墨水从点击处晕开"></div>
-                        <div>
+                        <div class="profile-caption">
+                            <span class="profile-kicker">Portrait / Field Notes</span>
                             <h3>杨锟 / Killian Yang</h3>
                             <p>中南大学计算机学院信息安全本科。专注 AI 产品方向。</p>
                         </div>
                     </article>
 
                     <div class="capability-grid">
-                        <article class="capability-card reveal">
-                            <span class="card-index">A01</span>
+                        <article class="capability-card capability-card--lead reveal spring-press">
+                            <div class="capability-head">
+                                <span class="card-index">01</span>
+                                <span class="card-en">Product Judgment</span>
+                            </div>
                             <h3>AI 产品判断</h3>
                             <p>需求调研、竞品分析、PRD、原型设计，能够把模糊想法拆成可执行的功能路径。</p>
-                            <div class="chip-row">
+                            <div class="capability-spec" aria-label="核心能力关键词">
                                 <span>PRD</span>
                                 <span>原型设计</span>
                                 <span>用户场景</span>
                             </div>
                         </article>
-                        <article class="capability-card reveal">
-                            <span class="card-index">A02</span>
+                        <article class="capability-card capability-card--compact reveal spring-press">
+                            <div class="capability-head">
+                                <span class="card-index">02</span>
+                                <span class="card-en">Engineering Build</span>
+                            </div>
                             <h3>应用工程实现</h3>
                             <p>熟悉 SwiftUI、Python、网页开发和大模型 API 集成，能独立推进轻量产品从 0 到 1，也能完成 agent 的设计与开发。</p>
-                            <div class="chip-row">
+                            <div class="capability-spec" aria-label="核心能力关键词">
                                 <span>SwiftUI</span>
                                 <span>Python</span>
                                 <span>LLM API</span>
                             </div>
                         </article>
-                        <article class="capability-card reveal">
-                            <span class="card-index">A03</span>
+                        <article class="capability-card capability-card--compact reveal spring-press">
+                            <div class="capability-head">
+                                <span class="card-index">03</span>
+                                <span class="card-en">Growth &amp; Content</span>
+                            </div>
                             <h3>运营与内容输出</h3>
                             <p>能独立产出产品文档、公众号推文、新人教学材料与宣发内容，把产品讲清楚、让用户用起来，并运用宣发在个人社媒账号扩大产品触达。</p>
-                            <div class="chip-row">
+                            <div class="capability-spec" aria-label="核心能力关键词">
                                 <span>产品文档</span>
                                 <span>公众号推文</span>
                                 <span>用户教育</span>
                             </div>
                         </article>
-                        <article class="capability-card reveal">
-                            <span class="card-index">A04</span>
+                        <article class="capability-card capability-card--lead reveal spring-press">
+                            <div class="capability-head">
+                                <span class="card-index">04</span>
+                                <span class="card-en">Fast Synthesis</span>
+                            </div>
                             <h3>快速学习与复盘</h3>
                             <p>在金融、互联网等不同领域都能快速吃透业务知识，并迁移到产品判断中；同时把探索过程沉淀为团队可复用的技术分析与知识资产。</p>
-                            <div class="chip-row">
+                            <div class="capability-spec" aria-label="核心能力关键词">
                                 <span>快速学习</span>
                                 <span>知识库</span>
                                 <span>复盘</span>
                             </div>
                         </article>
                     </div>
-
-
                 </div>
 
-                <aside class="service-strip reveal" aria-label="对外承接方向与合作预约">
-                    <div class="service-strip-head">
-                        <span class="service-strip-meta">
-                            <span class="service-status-dot" aria-hidden="true"></span>
-                            <span>Engagement · 对外承接方向</span>
-                        </span>
-                        <a class="service-cta" href="#contact" data-cursor-label="INQUIRE">预约交流 ↗</a>
+                <div class="credentials-strip reveal" aria-label="能力凭证">
+                    <span class="credentials-kicker">Credentials</span>
+                    <div class="credentials-line">
+                        <div class="credential-item">
+                            <span class="cred-dot dot-national" aria-hidden="true"></span>
+                            <span class="cred-name">国家励志奖学金</span>
+                            <time>2024</time>
+                        </div>
+                        <div class="credential-item">
+                            <span class="cred-dot dot-international" aria-hidden="true"></span>
+                            <span class="cred-name">美国大学生数学建模竞赛 H 奖</span>
+                            <time>2025</time>
+                        </div>
+                        <div class="credential-item">
+                            <span class="cred-dot dot-provincial" aria-hidden="true"></span>
+                            <span class="cred-name">深圳杯数学建模优秀论文奖</span>
+                            <time>2025</time>
+                        </div>
+                        <div class="credential-item">
+                            <span class="cred-dot dot-school" aria-hidden="true"></span>
+                            <span class="cred-name">中南大学数学建模校赛一等奖</span>
+                            <time>2025</time>
+                        </div>
                     </div>
-                    <div class="service-grid">
-                        <article class="service-card">
-                            <span class="service-index">01 / AI Enablement &amp; Deployment</span>
-                            <h3>AI 实战辅导与业务部署</h3>
-                            <p>辅导各年龄段学员选用提效工具，搭建个人 AI 工作流。深入企业团队，从梳理业务流程到部署 AI&nbsp;Native 系统。</p>
-                            <div class="service-tags">
+                </div>
+            </div>
+        </section>
+
+        <section class="engagement section-shell" id="engagement" aria-labelledby="engagementTitle">
+            <div class="container">
+                <div class="section-bridge-line" aria-hidden="true"></div>
+                <div class="engagement-header-row">
+                    <div class="section-header reveal">
+                        <span class="section-kicker">02 / Engagement</span>
+                        <h2 class="section-title" id="engagementTitle">对外承接方向</h2>
+                        <p class="section-intro">深入真实个人与企业场景，直接把 AI 工具与工程能力落进日常工作流和可上线产品。</p>
+                    </div>
+                    <a class="engagement-cta spring-press" href="#contact" data-cursor-label="BOOK CALL ↗" data-cursor-state="book-call">
+                        <span class="engagement-cta-kicker">Available · 2026</span>
+                        <span class="engagement-cta-label">预约交流 <span class="engagement-cta-arrow" aria-hidden="true">↗</span></span>
+                    </a>
+                </div>
+
+                <div class="engagement-ledger" role="list" aria-label="对外承接业务列表">
+                    <span class="ledger-rule ledger-rule--top" aria-hidden="true"></span>
+                    <span class="ledger-rule ledger-rule--mid" aria-hidden="true"></span>
+                    <span class="ledger-rule ledger-rule--bottom" aria-hidden="true"></span>
+
+                    <article class="engagement-column spring-press" role="listitem" data-cursor-label="BOOK CALL ↗" data-cursor-state="book-call">
+                        <div class="engagement-col-meta">
+                            <span class="engagement-num" aria-hidden="true">01</span>
+                            <span class="engagement-en">AI Enablement &amp; Deployment</span>
+                        </div>
+                        <h3>AI 实战辅导与业务部署</h3>
+                        <p>辅导各年龄段学员选用提效工具、搭建个人 AI 工作流；深入企业团队，从梳理业务流程到部署 AI&nbsp;Native 系统。</p>
+                        <div class="engagement-col-foot">
+                            <div class="engagement-scope" aria-label="服务范围">
                                 <span>个人辅导</span>
                                 <span>团队工作坊</span>
                                 <span>业务部署</span>
                             </div>
-                        </article>
-                        <article class="service-card">
-                            <span class="service-index">02 / Product &amp; Full-Stack Build</span>
-                            <h3>AI 产品原型与全栈应用开发定制</h3>
-                            <p>从需求拆解、PRD 与交互原型，到 Web / iOS / Agent 全栈应用定制与上线交付，快速跑通从 0 到 1。</p>
-                            <div class="service-tags">
+                            <a class="engagement-col-link" href="#contact" data-cursor-label="BOOK CALL ↗" data-cursor-state="book-call">预约交流 <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="engagement-column spring-press" role="listitem" data-cursor-label="BOOK CALL ↗" data-cursor-state="book-call">
+                        <div class="engagement-col-meta">
+                            <span class="engagement-num" aria-hidden="true">02</span>
+                            <span class="engagement-en">Product &amp; Full-Stack Build</span>
+                        </div>
+                        <h3>AI 产品原型与全栈应用开发定制</h3>
+                        <p>从需求拆解、PRD 与交互原型，到 Web / iOS / Agent 全栈应用定制与上线交付，快速跑通从 0 到 1。</p>
+                        <div class="engagement-col-foot">
+                            <div class="engagement-scope" aria-label="服务范围">
                                 <span>产品原型</span>
                                 <span>Web / iOS / Agent</span>
                                 <span>0→1 交付</span>
                             </div>
-                        </article>
-                    </div>
-                </aside>
-
-                <div class="credentials-strip reveal" aria-label="能力凭证">
-            <span class="credentials-kicker">Credentials</span>
-            <div class="credentials-line">
-                <div class="credential-item">
-                    <span class="cred-dot dot-national" aria-hidden="true"></span>
-                    <span class="cred-name">国家励志奖学金</span>
-                    <time>2024</time>
-                </div>
-                <div class="credential-item">
-                    <span class="cred-dot dot-international" aria-hidden="true"></span>
-                    <span class="cred-name">美国大学生数学建模竞赛 H 奖</span>
-                    <time>2025</time>
-                </div>
-                <div class="credential-item">
-                    <span class="cred-dot dot-provincial" aria-hidden="true"></span>
-                    <span class="cred-name">深圳杯数学建模优秀论文奖</span>
-                    <time>2025</time>
-                </div>
-                <div class="credential-item">
-                    <span class="cred-dot dot-school" aria-hidden="true"></span>
-                    <span class="cred-name">中南大学数学建模校赛一等奖</span>
-                    <time>2025</time>
+                            <a class="engagement-col-link" href="#contact" data-cursor-label="BOOK CALL ↗" data-cursor-state="book-call">预约交流 <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
                 </div>
             </div>
-                </div>
-            </div>
-</section>
+        </section>
 
-    <section class="projects section-shell epic-book-pending" id="projects">
+        <section class="projects section-shell epic-book-pending" id="projects">
             <div class="container">
                 <div class="section-bridge-line" aria-hidden="true"></div>
                 <div class="section-header reveal">
-                    <span class="section-kicker">02 / Selected Work</span>
+                    <span class="section-kicker">03 / Selected Work</span>
                     <h2 class="section-title">重点作品</h2>
                 </div>
 
@@ -691,31 +709,32 @@
                             </div>
                         </article>
 
-                        <article class="project-card blog-card reveal" data-book-category="工具与内容">
+                        <article class="project-card blog-card reveal" data-book-category="工具与内容" data-cursor-label="READ ESSAY" data-cursor-state="blog">
                             <span class="project-number" aria-hidden="true">09</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/blog-project-icon.svg" alt="个人博客项目图标">
                                 <div>
-                                    <span class="project-label">NotionNext · 内容资产</span>
+                                    <span class="project-label">独立静态博客 · killian.com.cn/blog</span>
                                     <h3>个人博客</h3>
                                 </div>
                             </div>
-                            <p>一个写给 AI 产品同行的博客：把做产品时的判断、踩坑和复盘写成能读完的文章，而不是只躺在收藏夹里。</p>
+                            <p>部署在独立域名 killian.com.cn/blog/ 的个人静态博客：把做 AI 产品时的判断、踩坑和复盘写成可长期沉淀的长文。</p>
                             <div class="project-copy-stack">
-                                <p><strong>内容方向：</strong>AI 时代个人 IP、产品判断、应用开发复盘、作品集建设与学习笔记；在 Notion 里写作，站点由 NotionNext 生成。</p>
-                                <p><strong>当前首篇：</strong>《AI 时代个人 IP 的三层结构：自媒体账号、个人主页与知识库》。</p>
+                                <p><strong>架构与体验：</strong>采用 Markdown 本地静态构建，随个人主站一体化部署于 <code>killian.com.cn/blog/</code>，支持原生 RSS（<code>/blog/rss.xml</code>）订阅与克制专注的独立长文阅读体验。</p>
+                                <p><strong>内容方向：</strong>AI 时代个人 IP、产品判断、Agent 架构拆解、应用开发复盘与长期学习笔记。</p>
                             </div>
                             <div class="project-notes">
-                                <span>Notion 写作</span>
-                                <span>NotionNext 展示</span>
-                                <span>长期内容沉淀</span>
+                                <span>独立域名</span>
+                                <span>Markdown 静态构建</span>
+                                <span>RSS 订阅</span>
                             </div>
                             <div class="qr-block project-qr">
-                                <img loading="lazy" decoding="async" src="images/qrcode-blog-site.png" alt="个人博客二维码" data-lightbox-image data-lightbox-title="个人博客">
-                                <span>扫码进入<br>个人博客</span>
+                                <img loading="lazy" decoding="async" src="images/qrcode-blog-site.png" alt="个人博客二维码" data-lightbox-image data-lightbox-title="个人博客 · killian.com.cn/blog/">
+                                <span>扫码进入<br>killian.com.cn/blog/</span>
                             </div>
                             <div class="project-actions compact">
-                                <a class="button button-primary magnetic" href="https://baojian-notionnext-blog.vercel.app" target="_blank" rel="noreferrer">进入博客</a>
+                                <a class="button button-primary magnetic" href="https://killian.com.cn/blog/" target="_blank" rel="noreferrer" data-cursor-label="READ ESSAY" data-cursor-state="blog">进入博客</a>
+                                <a class="button button-ghost magnetic" href="/blog/rss.xml" target="_blank" rel="noreferrer" data-cursor-label="READ ESSAY" data-cursor-state="blog">RSS 订阅</a>
                             </div>
                         </article>
 
@@ -792,7 +811,7 @@
             <div class="container">
                 <div class="contact-panel reveal">
                     <div>
-                        <span class="section-kicker">03 / Contact</span>
+                        <span class="section-kicker">04 / Contact</span>
                         <h2 class="section-title">一起把 AI 想法做成产品。</h2>
                         <p>欢迎联系我聊 AI 产品与应用开发。也可以通过抖音了解更多日常动态。</p>
                     </div>
@@ -987,9 +1006,9 @@
     <script type="module" src="js/portfolio-book.js?v=native-reading-2" onerror="var p=document.getElementById('projects');if(p){p.classList.remove('epic-book-pending','epic-book-loading')}"></script>
     <script type="module" src="js/sword-wake.js?v=2"></script>
     <script type="module" src="js/life-carousel.js?v=4"></script>
-    <script type="module" src="js/sword-audio.js?v=2"></script>
-    <script type="module" src="js/sword-cursor.js?v=2"></script>
-    <script type="module" src="js/sword-ai-native.js?v=1"></script>
-    <script type="module" src="js/sword-scroll-motion.js?v=2"></script>
+    <script type="module" src="js/sword-audio.js?v=3"></script>
+    <script type="module" src="js/sword-cursor.js?v=3"></script>
+    <script type="module" src="js/sword-ai-native.js?v=2"></script>
+    <script type="module" src="js/sword-scroll-motion.js?v=4"></script></script>
 </body>
 </html>
