@@ -23,6 +23,48 @@ const MAX_TEXT_LEN = 280;
 const MAX_STORED_COMMENTS = 100;
 const MAX_RETURNED_COMMENTS = 50;
 
+const CLAP_LUA = [
+    "local delta = tonumber(ARGV[1])",
+    "local limit = tonumber(ARGV[2])",
+    "local window = tonumber(ARGV[3])",
+    "local used = tonumber(redis.call('GET', KEYS[1]) or '0')",
+    "if used + delta > limit then",
+    "  local rem = limit - used",
+    "  if rem < 0 then rem = 0 end",
+    "  return {0, rem}",
+    "end",
+    "redis.call('INCRBY', KEYS[1], delta)",
+    "local ttl = redis.call('TTL', KEYS[1])",
+    "if ttl < 0 then",
+    "  redis.call('EXPIRE', KEYS[1], window)",
+    "end",
+    "local claps = redis.call('INCRBY', KEYS[2], delta)",
+    "return {1, claps}",
+].join("\n");
+
+const FINISH_LUA = [
+    "local ok = redis.call('SET', KEYS[1], '1', 'NX', 'EX', tonumber(ARGV[1]))",
+    "if ok then",
+    "  local readers = redis.call('INCR', KEYS[2])",
+    "  return {1, readers}",
+    "end",
+    "local readers = tonumber(redis.call('GET', KEYS[2]) or '0')",
+    "return {0, readers}",
+].join("\n");
+
+const COMMENT_LUA = [
+    "local window = tonumber(ARGV[1])",
+    "local ok = redis.call('SET', KEYS[1], '1', 'NX', 'EX', window)",
+    "if not ok then",
+    "  local ttl = redis.call('TTL', KEYS[1])",
+    "  if ttl < 1 then ttl = window end",
+    "  return {0, ttl}",
+    "end",
+    "redis.call('LPUSH', KEYS[2], ARGV[2])",
+    "redis.call('LTRIM', KEYS[2], 0, tonumber(ARGV[3]))",
+    "return {1, 0}",
+].join("\n");
+
 function isAllowedOrigin(origin) {
     if (typeof origin !== "string" || !origin) return false;
     if (ALLOWED_ORIGINS.has(origin)) return true;
@@ -233,41 +275,49 @@ function createHandler(deps = {}) {
                 }
 
                 const rlKey = `blog:rl:clap:${slug}:${ipHash}`;
-                const currentUsed = Math.max(0, Number(await kvCommand(["GET", rlKey])) || 0);
-                if (currentUsed + delta > CLAP_HOUR_LIMIT) {
+                const clapsKey = `blog:claps:${slug}`;
+                const evalRes = await kvCommand([
+                    "EVAL",
+                    CLAP_LUA,
+                    "2",
+                    rlKey,
+                    clapsKey,
+                    String(delta),
+                    String(CLAP_HOUR_LIMIT),
+                    String(CLAP_WINDOW_SEC),
+                ]);
+                if (!Array.isArray(evalRes) || evalRes.length < 2) {
+                    throw new Error("unexpected_eval_result");
+                }
+                const allowed = Number(evalRes[0]) === 1;
+                const val = Math.max(0, Number(evalRes[1]) || 0);
+                if (!allowed) {
                     return res.status(429).json({
                         ok: false,
                         error: "rate_limited",
                         limit: CLAP_HOUR_LIMIT,
-                        remaining: Math.max(0, CLAP_HOUR_LIMIT - currentUsed),
+                        remaining: val,
                     });
                 }
-
-                const nextUsed = Math.max(0, Number(await kvCommand(["INCRBY", rlKey, delta])) || 0);
-                if (currentUsed === 0 || nextUsed === delta) {
-                    await kvCommand(["EXPIRE", rlKey, CLAP_WINDOW_SEC]);
-                }
-                if (nextUsed > CLAP_HOUR_LIMIT) {
-                    await kvCommand(["DECRBY", rlKey, delta]);
-                    return res.status(429).json({
-                        ok: false,
-                        error: "rate_limited",
-                        limit: CLAP_HOUR_LIMIT,
-                        remaining: 0,
-                    });
-                }
-
-                const claps = Math.max(0, Number(await kvCommand(["INCRBY", `blog:claps:${slug}`, delta])) || 0);
-                return res.status(200).json({ ok: true, claps, persisted: true });
+                return res.status(200).json({ ok: true, claps: val, persisted: true });
             }
 
             if (action === "finish") {
                 const dedupKey = `blog:rl:finish:${slug}:${ipHash}`;
-                const acquired = await kvCommand(["SET", dedupKey, "1", "NX", "EX", FINISH_DEDUP_SEC]);
-                const counted = acquired === "OK";
-                const readers = counted
-                    ? Math.max(0, Number(await kvCommand(["INCR", `blog:readers:${slug}`])) || 0)
-                    : Math.max(0, Number(await kvCommand(["GET", `blog:readers:${slug}`])) || 0);
+                const readersKey = `blog:readers:${slug}`;
+                const evalRes = await kvCommand([
+                    "EVAL",
+                    FINISH_LUA,
+                    "2",
+                    dedupKey,
+                    readersKey,
+                    String(FINISH_DEDUP_SEC),
+                ]);
+                if (!Array.isArray(evalRes) || evalRes.length < 2) {
+                    throw new Error("unexpected_eval_result");
+                }
+                const counted = Number(evalRes[0]) === 1;
+                const readers = Math.max(0, Number(evalRes[1]) || 0);
                 return res.status(200).json({ ok: true, readers, counted, persisted: true });
             }
 
@@ -290,14 +340,6 @@ function createHandler(deps = {}) {
                     return res.status(400).json({ ok: false, error: "invalid_tag" });
                 }
 
-                const rlKey = `blog:rl:comment:${ipHash}`;
-                const acquired = await kvCommand(["SET", rlKey, "1", "NX", "EX", COMMENT_WINDOW_SEC]);
-                if (acquired !== "OK") {
-                    const ttl = Number(await kvCommand(["TTL", rlKey]));
-                    const wait = Number.isFinite(ttl) && ttl > 0 ? ttl : COMMENT_WINDOW_SEC;
-                    return res.status(429).json({ ok: false, error: "rate_limited", wait });
-                }
-
                 const now = nowFn();
                 const item = {
                     id: now.toString(36) + Math.random().toString(36).slice(2, 7),
@@ -307,9 +349,27 @@ function createHandler(deps = {}) {
                     tag,
                 };
 
+                const rlKey = `blog:rl:comment:${ipHash}`;
                 const listKey = `blog:comments:${slug}`;
-                await kvCommand(["LPUSH", listKey, JSON.stringify(item)]);
-                await kvCommand(["LTRIM", listKey, 0, MAX_STORED_COMMENTS - 1]);
+                const evalRes = await kvCommand([
+                    "EVAL",
+                    COMMENT_LUA,
+                    "2",
+                    rlKey,
+                    listKey,
+                    String(COMMENT_WINDOW_SEC),
+                    JSON.stringify(item),
+                    String(MAX_STORED_COMMENTS - 1),
+                ]);
+                if (!Array.isArray(evalRes) || evalRes.length < 2) {
+                    throw new Error("unexpected_eval_result");
+                }
+                const allowed = Number(evalRes[0]) === 1;
+                if (!allowed) {
+                    const waitVal = Number(evalRes[1]);
+                    const wait = Number.isFinite(waitVal) && waitVal > 0 ? waitVal : COMMENT_WINDOW_SEC;
+                    return res.status(429).json({ ok: false, error: "rate_limited", wait });
+                }
 
                 return res.status(201).json({ ok: true, item, persisted: true });
             }
@@ -334,6 +394,9 @@ handler._internal = {
     MAX_TEXT_LEN,
     MAX_STORED_COMMENTS,
     MAX_RETURNED_COMMENTS,
+    CLAP_LUA,
+    FINISH_LUA,
+    COMMENT_LUA,
     isAllowedOrigin,
     isValidSlug,
     getKvConfig,
