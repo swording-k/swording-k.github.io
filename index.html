@@ -24,6 +24,9 @@
     <link rel="stylesheet" href="css/portfolio-book.css?v=native-reading-2">
     <link rel="stylesheet" href="css/sword-hall-home.css?v=native-reading-1">
     <link rel="stylesheet" href="css/hero-startup.css?v=1">
+    <link rel="stylesheet" href="css/leibox/border-beam.css?v=1">
+    <link rel="stylesheet" href="css/leibox/sailing-toc.css?v=1">
+    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=1">
     <noscript><style>.projects.epic-book-pending :is(.project-ledger,.featured-project,.showcase-rail){display:block!important}.projects.epic-book-pending .epic-book-boot{display:none!important}</style></noscript>
 </head>
 <body>
@@ -62,11 +65,17 @@
                 <li><a href="#about" class="nav-link">能力</a></li>
                 <li><a href="#contact" class="nav-link">联系</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-right">
+                <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启界面轻音效" data-sound-state="off">
+                    <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sound-toggle-label">Sound</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -208,10 +217,54 @@
 
         <section class="about section-shell" id="about">
             <div class="container">
+                <div class="section-bridge-line" aria-hidden="true"></div>
                 <div class="section-header reveal">
                     <span class="section-kicker">01 / Capability Matrix</span>
                     <h2 class="section-title">能力矩阵</h2>
                     <p class="section-intro">我更关注从问题定义到产品落地的完整链路：能拆需求，也能写代码；能快速验证，也能沉淀方法。</p>
+                </div>
+
+                <div class="ai-native-banner" data-thinking-orb-stage data-orb-state="thinking">
+                    <div class="ai-orb-column">
+                        <div class="ai-orb-frame ai-orb-interactive" title="划过粒子球或点击切换 AI 内核状态">
+                            <div class="ai-orb-host" id="aiThinkingOrb"></div>
+                        </div>
+                        <span class="ai-orb-meta">
+                            <span class="ai-orb-meta-dot" aria-hidden="true"></span>
+                            <span id="orbStateBadge">THINKING</span>
+                        </span>
+                    </div>
+                    <div class="ai-native-content">
+                        <div class="ai-native-head">
+                            <p class="ai-native-title">AI NATIVE CORE · 180-PARTICLE AGENT ORB</p>
+                            <div class="orb-mode-bar" role="group" aria-label="切换 AI 状态球形态">
+                                <button class="orb-mode-btn" type="button" data-orb-mode="idle" aria-pressed="false">IDLE</button>
+                                <button class="orb-mode-btn is-active" type="button" data-orb-mode="thinking" aria-pressed="true">THINKING</button>
+                                <button class="orb-mode-btn" type="button" data-orb-mode="searching" aria-pressed="false">SEARCHING</button>
+                                <button class="orb-mode-btn" type="button" data-orb-mode="listening" aria-pressed="false">LISTENING</button>
+                                <button class="orb-mode-btn" type="button" data-orb-mode="done" aria-pressed="false">SHIPPED</button>
+                            </div>
+                        </div>
+                        <p class="ai-native-caption" id="orbStateCaption">A01 · 需求拆解、PRD 与产品架构推演中</p>
+                        <div class="ai-telemetry-grid" aria-label="关键工作台维度">
+                            <div class="telemetry-cell">
+                                <strong class="telemetry-value" data-count-to="14" data-count-suffix="+">14+</strong>
+                                <span class="telemetry-label">公开作品与共创</span>
+                            </div>
+                            <div class="telemetry-cell">
+                                <strong class="telemetry-value" data-count-to="4">4</strong>
+                                <span class="telemetry-label">核心能力维度</span>
+                            </div>
+                            <div class="telemetry-cell">
+                                <strong class="telemetry-value" data-count-to="3">3</strong>
+                                <span class="telemetry-label">可切换藏剑兵器</span>
+                            </div>
+                            <div class="telemetry-cell">
+                                <strong class="telemetry-value" data-count-to="100" data-count-suffix="%">100%</strong>
+                                <span class="telemetry-label">AI Native 工作流</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="profile-grid">
@@ -299,6 +352,7 @@
 
     <section class="projects section-shell epic-book-pending" id="projects">
             <div class="container">
+                <div class="section-bridge-line" aria-hidden="true"></div>
                 <div class="section-header reveal">
                     <span class="section-kicker">02 / Selected Work</span>
                     <h2 class="section-title">重点作品</h2>
@@ -704,7 +758,7 @@
             </div>
         </section>
 
-        <section class="life-section section-shell" aria-label="生活切片">
+        <section class="life-section section-shell" id="life" aria-label="生活切片">
             <div class="container">
                 <aside class="life-panel reveal">
                     <div class="life-copy">
@@ -944,5 +998,9 @@
     <script type="module" src="js/portfolio-book.js?v=native-reading-2" onerror="var p=document.getElementById('projects');if(p){p.classList.remove('epic-book-pending','epic-book-loading')}"></script>
     <script type="module" src="js/sword-wake.js?v=2"></script>
     <script type="module" src="js/life-carousel.js?v=3"></script>
+    <script type="module" src="js/sword-audio.js?v=1"></script>
+    <script type="module" src="js/sword-cursor.js?v=1"></script>
+    <script type="module" src="js/sword-ai-native.js?v=1"></script>
+    <script type="module" src="js/sword-scroll-motion.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,123 @@
+/*!
+ * Source: LeiBox (https://leibox.pantoria.cn/ai/components/border-beam.json) — border-beam, vanilla adaptation.
+ * Upstream: border-beam@1.4.1 · Jakub Antalik · https://libraries.dev/beam
+ * https://github.com/Jakubantalik/Libraries.dev/tree/main/packages/border-beam
+ *
+ * MIT License · Copyright (c) 2026 Jakub Antalik
+ *
+ * Adapted for zero-bundler vanilla CSS/ESM static site with dark-gold (--gold) &
+ * cold-cyan (--cyan) palettes, IntersectionObserver offscreen pause, and
+ * prefers-reduced-motion static fallback.
+ */
+
+@property --lb-beam-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.lb-beam-host {
+    position: relative;
+    isolation: isolate;
+    --lb-beam-radius: var(--radius, 8px);
+    --lb-beam-width: 1.5px;
+    --lb-beam-duration: 5.6s;
+    --lb-beam-strength: 0.92;
+    --lb-beam-c1: rgba(199, 165, 109, 0.98);
+    --lb-beam-c2: rgba(143, 210, 227, 0.94);
+    --lb-beam-c3: rgba(244, 224, 182, 0.95);
+    --lb-beam-glow: rgba(199, 165, 109, 0.28);
+}
+
+.lb-beam-host[data-beam-variant="gold"] {
+    --lb-beam-c1: rgba(231, 191, 120, 1);
+    --lb-beam-c2: rgba(247, 232, 198, 0.96);
+    --lb-beam-c3: rgba(163, 124, 62, 0.85);
+    --lb-beam-glow: rgba(212, 166, 80, 0.3);
+}
+
+.lb-beam-host[data-beam-variant="cyan"] {
+    --lb-beam-c1: rgba(143, 210, 227, 1);
+    --lb-beam-c2: rgba(216, 245, 255, 0.95);
+    --lb-beam-c3: rgba(199, 165, 109, 0.8);
+    --lb-beam-glow: rgba(143, 210, 227, 0.28);
+}
+
+.lb-beam-host[data-beam-variant="kunwu"] {
+    --lb-beam-c1: rgba(226, 190, 124, 0.98);
+    --lb-beam-c2: rgba(143, 210, 227, 0.95);
+    --lb-beam-c3: rgba(245, 234, 210, 0.96);
+    --lb-beam-glow: rgba(143, 210, 227, 0.24);
+}
+
+.lb-beam-host[data-beam-size="sm"] {
+    --lb-beam-width: 1.4px;
+    --lb-beam-duration: 4.2s;
+}
+
+.lb-beam-ring,
+.lb-beam-halo {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 4;
+    padding: var(--lb-beam-width);
+    background: conic-gradient(
+        from var(--lb-beam-angle),
+        transparent 0deg,
+        transparent 248deg,
+        var(--lb-beam-c3) 288deg,
+        var(--lb-beam-c1) 318deg,
+        var(--lb-beam-c2) 342deg,
+        transparent 360deg
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: var(--lb-beam-strength);
+    animation: lb-beam-orbit var(--lb-beam-duration) linear infinite;
+    will-change: opacity;
+}
+
+.lb-beam-halo {
+    inset: -2px;
+    z-index: 3;
+    opacity: calc(var(--lb-beam-strength) * 0.42);
+    filter: blur(6px);
+}
+
+.lb-beam-host[data-beam-paused="true"] .lb-beam-ring,
+.lb-beam-host[data-beam-paused="true"] .lb-beam-halo {
+    animation-play-state: paused;
+}
+
+@keyframes lb-beam-orbit {
+    from {
+        --lb-beam-angle: 0deg;
+    }
+    to {
+        --lb-beam-angle: 360deg;
+    }
+}
+
+@supports not (background: paint(something)) {
+    /* Modern Chromium/Safari/Firefox all support @property; fallback steady edge otherwise */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lb-beam-ring,
+    .lb-beam-halo {
+        animation: none !important;
+        opacity: 0.45;
+        background: linear-gradient(135deg, var(--lb-beam-c1), var(--lb-beam-c2));
+    }
+    .lb-beam-halo {
+        display: none;
+    }
+}

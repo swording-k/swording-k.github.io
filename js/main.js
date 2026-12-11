@@ -225,16 +225,7 @@
             }
         });
 
-        ScrollTrigger.batch(".section-header, .profile-panel, .capability-card, .life-panel", {
-            start: "top 82%",
-            once: true,
-            onEnter: (elements) => {
-                gsap.fromTo(elements,
-                    { y: 46, scale: 0.985 },
-                    { y: 0, scale: 1, duration: 0.86, stagger: 0.08 }
-                );
-            }
-        });
+        // Layered section-header / capability / life choreography is owned by js/sword-scroll-motion.js.
 
         gsap.fromTo(".featured-project",
             { y: 88, scale: 0.94, autoAlpha: 0 },

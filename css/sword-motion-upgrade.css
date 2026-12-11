@@ -1,0 +1,492 @@
+/* =========================================================================
+ * Kunwu Sword Motion & AI Native Upgrade Stylesheet
+ * Preserves dark + gold (--gold) / cyan (--cyan) palette and existing layout.
+ * ========================================================================= */
+
+/* -------------------------------------------------------------------------
+ * 1. Top Navigation Sound Toggle (Module D)
+ * ------------------------------------------------------------------------- */
+.nav-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sound-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(14, 18, 28, 0.62);
+    color: var(--text-muted, #8f877b);
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition:
+        border-color 0.24s ease,
+        color 0.24s ease,
+        background 0.24s ease,
+        box-shadow 0.24s ease;
+}
+
+.sound-toggle:hover {
+    border-color: rgba(199, 165, 109, 0.45);
+    color: var(--text, #f2ede3);
+}
+
+.sound-toggle.is-active {
+    border-color: rgba(143, 210, 227, 0.55);
+    background: rgba(143, 210, 227, 0.1);
+    color: var(--cyan, #8fd2e3);
+    box-shadow: 0 0 18px rgba(143, 210, 227, 0.16);
+}
+
+.sound-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+}
+
+.sound-bars i {
+    display: block;
+    width: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.sound-bars i:nth-child(1) { height: 4px; opacity: 0.55; }
+.sound-bars i:nth-child(2) { height: 4px; opacity: 0.55; }
+.sound-bars i:nth-child(3) { height: 4px; opacity: 0.55; }
+
+.sound-toggle.is-active .sound-bars i {
+    opacity: 1;
+    animation: sound-eq 1.15s ease-in-out infinite;
+}
+
+.sound-toggle.is-active .sound-bars i:nth-child(1) {
+    height: 7px;
+    animation-delay: 0s;
+}
+.sound-toggle.is-active .sound-bars i:nth-child(2) {
+    height: 11px;
+    animation-delay: 0.18s;
+}
+.sound-toggle.is-active .sound-bars i:nth-child(3) {
+    height: 8px;
+    animation-delay: 0.36s;
+}
+
+@keyframes sound-eq {
+    0%, 100% { transform: scaleY(0.55); }
+    50% { transform: scaleY(1.05); }
+}
+
+@media (max-width: 760px) {
+    .sound-toggle {
+        padding: 0 9px;
+        min-height: 36px;
+    }
+    .sound-toggle-label {
+        display: none;
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Kunwu Sword Semantic Custom Cursor + Dynamic Hover Label (Module A)
+ * ------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+    html.sword-cursor-active,
+    html.sword-cursor-active * {
+        cursor: none !important;
+    }
+}
+
+.sword-cursor-root {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+.sword-cursor-root[data-visible="true"] {
+    opacity: 1;
+}
+
+.sword-cursor-trail {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sword-cursor-blade {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    margin: -2px 0 0 -14px;
+    transform-origin: 14px 2px;
+    will-change: transform;
+    filter:
+        drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 8px rgba(143, 210, 227, 0.35));
+    transition: filter 0.2s ease;
+}
+
+.sword-cursor-root[data-state="weapon"] .sword-cursor-blade,
+.sword-cursor-root[data-state="copy"] .sword-cursor-blade {
+    filter:
+        drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 11px rgba(199, 165, 109, 0.65));
+}
+
+.sword-cursor-root[data-state="orb"] .sword-cursor-blade {
+    filter:
+        drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 13px rgba(143, 210, 227, 0.78));
+}
+
+.sword-cursor-pill {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(199, 165, 109, 0.42);
+    background: rgba(8, 10, 16, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: var(--text, #f2ede3);
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.18s ease, border-color 0.2s ease;
+}
+
+.sword-cursor-pill[data-flip="true"] {
+    margin-left: -100%;
+}
+
+.sword-cursor-root[data-has-label="true"] .sword-cursor-pill {
+    opacity: 1;
+}
+
+.sword-cursor-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan, #8fd2e3);
+    box-shadow: 0 0 8px rgba(143, 210, 227, 0.7);
+}
+
+.sword-cursor-root[data-state="weapon"] .sword-cursor-dot,
+.sword-cursor-root[data-state="copy"] .sword-cursor-dot,
+.sword-cursor-root[data-state="qr"] .sword-cursor-dot {
+    background: var(--gold, #c7a56d);
+    box-shadow: 0 0 8px rgba(199, 165, 109, 0.78);
+}
+
+.sword-cursor-root[data-state="book"] .sword-cursor-pill,
+.sword-cursor-root[data-state="orb"] .sword-cursor-pill,
+.sword-cursor-root[data-state="ink"] .sword-cursor-pill {
+    border-color: rgba(143, 210, 227, 0.48);
+}
+
+.sword-cursor-burst {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(143, 210, 227, 0.78);
+    box-shadow: 0 0 12px rgba(199, 165, 109, 0.45);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sword-cursor-burst.is-slashing {
+    animation: sword-click-burst 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sword-click-burst {
+    0% {
+        opacity: 0.9;
+        transform: translate3d(0, 0, 0) scale(0.35);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(1.75);
+    }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .sword-cursor-root {
+        display: none !important;
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Section Bridge Line & Scroll Choreography Accents (Module B)
+ * ------------------------------------------------------------------------- */
+.section-bridge-line {
+    width: 100%;
+    height: 1px;
+    margin: 0 0 38px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(199, 165, 109, 0.48) 22%,
+        rgba(143, 210, 227, 0.6) 52%,
+        rgba(199, 165, 109, 0.35) 82%,
+        transparent 100%
+    );
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+.credential-item {
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.credential-item.is-lit .cred-dot {
+    box-shadow: 0 0 12px currentColor;
+}
+
+/* -------------------------------------------------------------------------
+ * 4. AI Native Core Banner + Thinking Orb + Telemetry Strip (Module C & B)
+ * ------------------------------------------------------------------------- */
+.ai-native-banner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 26px;
+    padding: 24px 26px;
+    border-radius: var(--radius, 8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+        radial-gradient(circle at 12% 50%, rgba(143, 210, 227, 0.11), transparent 46%),
+        radial-gradient(circle at 88% 20%, rgba(199, 165, 109, 0.1), transparent 48%),
+        rgba(10, 13, 20, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+
+.ai-orb-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.ai-orb-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 152px;
+    height: 152px;
+    border-radius: 50%;
+    border: 1px solid rgba(143, 210, 227, 0.24);
+    background:
+        radial-gradient(circle at 50% 45%, rgba(143, 210, 227, 0.12), rgba(7, 9, 14, 0.76) 72%);
+    box-shadow:
+        inset 0 0 28px rgba(143, 210, 227, 0.1),
+        0 0 36px rgba(143, 210, 227, 0.12);
+    cursor: pointer;
+}
+
+.ai-orb-frame::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(199, 165, 109, 0.24);
+    pointer-events: none;
+}
+
+.ai-orb-host {
+    display: grid;
+    place-items: center;
+}
+
+.ai-orb-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--cyan, #8fd2e3);
+    text-transform: uppercase;
+}
+
+.ai-orb-meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan, #8fd2e3);
+    box-shadow: 0 0 10px rgba(143, 210, 227, 0.78);
+}
+
+.ai-native-content {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.ai-native-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.ai-native-title {
+    margin: 0;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold, #c7a56d);
+}
+
+.ai-native-caption {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-soft, #c5bcaf);
+}
+
+.orb-mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.orb-mode-btn {
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted, #8f877b);
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.orb-mode-btn:hover {
+    border-color: rgba(199, 165, 109, 0.42);
+    color: var(--text, #f2ede3);
+}
+
+.orb-mode-btn.is-active {
+    border-color: rgba(143, 210, 227, 0.56);
+    background: rgba(143, 210, 227, 0.13);
+    color: var(--cyan, #8fd2e3);
+}
+
+.ai-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.telemetry-cell {
+    display: grid;
+    gap: 3px;
+    padding: 11px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.45s ease, background 0.45s ease, box-shadow 0.45s ease;
+}
+
+.telemetry-cell.is-lit {
+    border-color: rgba(199, 165, 109, 0.34);
+    background: rgba(199, 165, 109, 0.055);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.telemetry-value {
+    font-family: var(--font-mono, monospace);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--text, #f2ede3);
+    font-variant-numeric: tabular-nums;
+}
+
+.telemetry-cell.is-lit .telemetry-value {
+    color: var(--gold, #c7a56d);
+}
+
+.telemetry-label {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--text-muted, #8f877b);
+}
+
+@media (max-width: 900px) {
+    .ai-native-banner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 20px;
+        padding: 20px 18px;
+    }
+    .ai-native-head {
+        justify-content: center;
+    }
+    .orb-mode-bar {
+        justify-content: center;
+    }
+    .ai-telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .ai-orb-frame {
+        width: 132px;
+        height: 132px;
+    }
+    .telemetry-value {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sound-toggle.is-active .sound-bars i {
+        animation: none !important;
+    }
+}

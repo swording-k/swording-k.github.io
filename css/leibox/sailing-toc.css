@@ -1,0 +1,196 @@
+/*!
+ * Source: LeiBox (https://leibox.pantoria.cn/ai/components/sailing-toc.json) — sailing-toc, vanilla package.
+ * Design reference: Emir Ayaz (https://x.com/emirayaz/status/2113414926911881647/video/1)
+ *
+ * Adapted for Killian Yang personal site:
+ * - Sailboat replaced with minimalist Kunwu Sword / 剑影 glyph
+ * - Dark-gold (--gold) & cold-cyan (--cyan) aesthetic
+ * - Fixed right-side rail visible only on wide desktop (>= 1340px), hidden on narrow/mobile screens
+ */
+
+.sword-toc {
+    position: fixed;
+    top: 50%;
+    right: max(8px, calc((100vw - 1180px) / 2 - 126px));
+    z-index: 860;
+    transform: translateY(-50%);
+    display: none;
+    pointer-events: auto;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1400px) {
+    .sword-toc {
+        display: block;
+    }
+}
+
+.sword-toc[data-ready="true"] {
+    opacity: 1;
+}
+
+.sword-toc-shell {
+    position: relative;
+    display: grid;
+    grid-template-columns: 32px 74px;
+    align-items: start;
+    padding: 12px 10px 12px 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(8, 10, 16, 0.62);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+}
+
+.sword-toc-heading {
+    grid-column: 1 / -1;
+    margin: 0 0 8px 8px;
+    font-family: var(--font-mono, "JetBrains Mono", monospace);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(199, 165, 109, 0.68);
+}
+
+.sword-toc-track {
+    position: relative;
+    width: 32px;
+    height: 210px;
+    pointer-events: none;
+}
+
+.sword-toc-rail {
+    position: absolute;
+    inset: 0;
+    width: 32px;
+    height: 210px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.sword-toc-route {
+    fill: none;
+    stroke: rgba(199, 165, 109, 0.34);
+    stroke-width: 1.15;
+    stroke-dasharray: 3 3.5;
+    transition: stroke 0.25s ease;
+}
+
+.sword-toc[data-moving="true"] .sword-toc-route {
+    stroke: rgba(143, 210, 227, 0.56);
+}
+
+.sword-toc-end {
+    fill: #090b12;
+    stroke: rgba(199, 165, 109, 0.52);
+    stroke-width: 1.15;
+}
+
+.sword-toc-end-dot {
+    fill: var(--gold, #c7a56d);
+    stroke: none;
+}
+
+.sword-toc-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    transform-origin: center;
+    will-change: transform;
+    filter: drop-shadow(0 0 8px rgba(143, 210, 227, 0.42));
+}
+
+.sword-toc-marker svg.sword-toc-glyph {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.sword-toc-wake {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.sword-toc-wake ellipse {
+    fill: none;
+    stroke: rgba(143, 210, 227, 0.72);
+    stroke-width: 0.75;
+    opacity: 0;
+}
+
+.sword-toc-links {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 210px;
+    padding: 14px 0;
+}
+
+.sword-toc-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    padding: 3px 0;
+    border: 0;
+    background: none;
+    color: rgba(197, 188, 175, 0.54);
+    font-family: var(--font-body, Inter, sans-serif);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.22s ease;
+}
+
+.sword-toc-link .sword-toc-num {
+    font-family: var(--font-mono, monospace);
+    font-size: 8.5px;
+    color: rgba(199, 165, 109, 0.45);
+    transition: color 0.22s ease;
+}
+
+.sword-toc-link:hover {
+    color: rgba(242, 237, 227, 0.9);
+}
+
+.sword-toc-link.is-active {
+    color: var(--text, #f2ede3);
+    font-weight: 600;
+    transform: translateX(5px);
+}
+
+.sword-toc-link.is-active .sword-toc-num {
+    color: var(--cyan, #8fd2e3);
+}
+
+.sword-toc-link:focus-visible {
+    outline: 1px solid var(--cyan, #8fd2e3);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sword-toc-link {
+        transition: none;
+    }
+    .sword-toc-wake {
+        display: none;
+    }
+}
