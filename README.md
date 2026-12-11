@@ -1,87 +1,72 @@
-# Killian Yang — Personal Portfolio
+# Killian Yang — Personal Site & Blog
 
-杨锟（Killian Yang）的个人作品集：[https://swording-k.github.io](https://swording-k.github.io)。
+杨锟（Killian Yang / 宝剑）的个人主站与独立静态博客：
 
-这是一个无构建步骤的静态单页站点，用来呈现产品、iOS 应用、开源参与、黑客松项目、内容工具和联系方式。作品文案与外链写在 `index.html`；没有登录、支付、数据库写入或用户生成内容。
+- 个人主站：[https://killian.com.cn](https://killian.com.cn)
+- 独立博客：[https://killian.com.cn/blog/](https://killian.com.cn/blog/)（RSS：[https://killian.com.cn/blog/rss.xml](https://killian.com.cn/blog/rss.xml)）
+
+主站采用无前端打包步骤的纯静态架构，呈现个人定位、能力矩阵、对外承接方向（FDE 实战辅导与业务部署 / AI 产品原型与全栈开发）、3D 翻页作品册、生活切片与联系方式；`blog/` 子目录内置基于 Markdown 的轻量静态博客生成器，并搭配 `api/` 下的 Vercel Serverless 函数提供免登录博客互动能力。
 
 ## 快速开始
 
-本地预览只需要静态服务器：
+### 本地预览主站与博客
 
 ```bash
-python3 -m http.server 4179
-# 打开 http://127.0.0.1:4179
+python3 -m http.server 8080 --bind 127.0.0.1
+# 主站：http://127.0.0.1:8080/
+# 博客：http://127.0.0.1:8080/blog/
 ```
 
-运行回归测试需要 Node.js 22 或更新版本：
+### 运行回归测试（Node.js 22+）
 
 ```bash
 node --test tests/*.test.mjs
 ```
 
-仓库没有 npm 依赖、构建命令或环境变量要求。Google Fonts 加载失败时会回退到系统字体；静态托管下访客计数会显示明确的不可用状态。
+### 更新独立博客
+
+新文章放至 `blog/content/<slug>.md`（配图放 `blog/assets/`，正文用 `/blog/assets/<文件名>` 引用），详见 [blog/README.md](blog/README.md)：
+
+```bash
+cd blog
+npm ci        # 首次需要
+npm run build # 重新生成列表页、全部文章页与 rss.xml
+```
 
 ## 代码结构
 
 | 路径 | 职责 |
 | --- | --- |
-| `index.html` | 页面内容、项目条目、外链和简历入口；作品册的唯一内容源 |
-| `css/` | 大厅背景、响应式首页、武器陈列与作品册样式 |
-| `js/portfolio-book.js` | 解析项目条目、生成目录和无脚本回退，并按输入能力选择阅读器 |
-| `js/portfolio-book-3d.js` | 桌面端 Three.js 书页几何、纸张材质和翻页交互 |
-| `js/mobile-book.js` | 触屏设备的原生 DOM 书页、横滑与箭头翻页 |
-| `js/main.js` | 导航、灯箱、武器选择、桌面滚动镜头和访客计数 |
-| `api/` | Vercel 同源部署的可选访客计数、站长状态和题字接口 |
-| `tests/` | Node 内置测试，覆盖内容契约、页面几何、素材引用和接口降级 |
-| `docs/` | 当前素材来源、作品文案与公开数据核对约定 |
-| `assets/`、`images/`、`files/` | 背景、作品截图、图标、二维码和简历 PDF |
+| `index.html` | 主站页面结构、能力矩阵、对外承接方向、作品条目（书册唯一内容源）与联系入口 |
+| `css/` | 剑阁背景（`sword-hall-home.css`）、主体样式（`style.css`）、去模板化编辑排版与材质（`sword-motion-upgrade.css`）、作品册样式（`portfolio-book.css`）与侧边章节目录（`leibox/sailing-toc.css`） |
+| `js/` | 语义化宝剑光标与动态 Hover Label（`sword-cursor.js`）、GSAP ScrollTrigger 编排（`sword-scroll-motion.js`）、五声音阶 Web Audio 轻音律（`sword-audio.js`）、3D/触屏双模式作品册（`portfolio-book.js`、`portfolio-book-3d.js`、`mobile-book.js`）、生活照轮播（`life-carousel.js`）与导航状态（`main.js`） |
+| `blog/` | 独立静态博客：`content/`（Markdown 与历史快照）、`assets/`（配图与互动脚本 `blog-engage.js`）、`scripts/build.mjs`（构建脚本）、生成的 `index.html` / `article/<slug>/index.html` / `rss.xml` |
+| `api/` | Vercel Serverless 接口：`blog-engage.js`（免登录击节留痕、同行者读完计数、防刷留言，单次 Lua `EVAL` 原子写库）、`visit.js`、`inscription.js`、`status.js`（全部支持 `killian.com.cn` CORS 与未配 KV 时优雅降级） |
+| `tests/` | Node 内置单元测试，覆盖目录契约、编辑排版与博客链接守卫、互动 API 协议与限流、素材引用及几何逻辑 |
+| `docs/` | 作品文案与公开数据核对约定（`portfolio-catalog-content.md`）、[前端动效工作流](docs/frontend-motion-workflow.md) 与素材来源记录 |
+| `assets/`、`images/`、`files/` | 视觉背景、作品截图、图标、二维码（含 `qrcode-blog-site.png`）与简历 PDF |
 
 `files/resume-yangkun-ai-product-engineer.pdf` 当前对应 2026-10-29 版《杨锟 - AI产品经理 / AI应用工程师》。更新简历时保留此路径，并同步修改 `index.html` 的 `?v=` 查询串。
 
-## 阅读器设计
+## 作品册与移动端设计
 
-桌面端在作品区接近视口时按需加载 WebGL 三维作品册。静止页用原生 DOM 文字投射到纸面，卷曲翻页时才使用 Canvas 纹理；纹理启用 mipmap 与最高 8× 各向异性过滤，减轻斜角翻动时的锯齿和糊字。
+- **桌面端**：作品区接近视口时按需加载 Three.js 三维翻页作品册；静止页用原生 DOM 投射文字，卷曲翻页时使用高清晰 mipmap Canvas 纹理。
+- **触屏 / 微信内置浏览器**：统一走轻量原生 DOM 书页，不加载 WebGL，不拦截纵向滚动，也不按 UA 做特殊分流，确保手机端手势顺滑、文字锐利。
 
-触屏设备走同一套原生文字书页，不加载 WebGL，不按 `MicroMessenger` 分流，也不拦截文档级 `touchmove`。翻页过程中入场纸页从第一帧起就是清晰、不透明的 DOM 文字；只有离场纸页做水平位移，纸页之间不做 `rotateY`、`scale`、模糊或透明度交叉。纵向滚动仍由浏览器处理，横滑、纸面箭头、目录和外部控制均可翻页。
+## 部署与环境变量
 
-这套分界解决的是旧实现中「静止页清晰、手指触到或纸页卷起时切回低清纹理」的跳变，也避免微信宿主下拉手势、WebGL 上下文丢失和 UA 专用分支互相放大。桌面保留三维纸张的质感，手机优先保证文字稳定和手势顺滑。
-
-## 微信内置浏览器
-
-录屏中的进度条和页面反复进入需要与微信宿主行为一起排查；源码没有自动刷新、定时跳转或 `http-equiv="refresh"`。旧线上版本从 GitHub Pages 跨域请求 `https://baojian-personalweb.vercel.app/api/visit`，又在微信里附加文档级触摸拦截和 WebGL 分支。本次移除这些不必要的移动端差异，减少网络与图形状态切换；它们是否是录屏中反复进入的直接原因，仍需真机复验，不能仅凭 UA 模拟判断。
-
-当前实现：
-
-- GitHub Pages 等静态域名不发起跨域计数请求；只有同源 Vercel 或 Vercel CLI 默认的 localhost:3000 才请求 `/api/visit`。
-- 微信、Safari 和其他触屏浏览器共用同一套轻量原生书页。
-- 页面不再阻止纵向滚动，也不按微信 UA 追加脚本或事件监听。
-- 微信对非备案/非白名单链接展示的「继续访问」提示属于平台策略，本站代码不能绕过；发布后仍需在真机微信复验。
-
-## 内容与素材
-
-新增作品时，在 `index.html#projects` 增加一个带 `data-book-category` 的项目文章，补齐标题、简介、图标和链接；目录和两页书页会自动生成。分类、产品文案和公开数据核对规则见 `docs/portfolio-catalog-content.md`，封面与纸纹素材来源见 `docs/book-cover-asset.md` 和 `docs/book-paper-asset.md`。
-
-修改 CSS/JS/PDF 后更新 `index.html` 中对应资源的 `?v=` 查询串，确保 GitHub Pages 和浏览器缓存拉取新版本。提交前运行测试，并确认新增本地资源确实被页面或测试引用。
-
-编辑器配置、QA 截图、临时规划和 planning-with-files 产物由 `.gitignore` 排除，不纳入发布树。
-
-## 部署与验证
-
-主站由 GitHub Pages 从 `main` 分支发布；`vercel.json` 只启用干净 URL。Vercel 是可选的同源部署，用于 `api/` 下的函数：
-
-- `KV_REST_API_URL`、`KV_REST_API_TOKEN`：启用持久化访客计数和站长状态。
-- `OWNER_STATUS_TOKEN`：仅用于初始化站长状态写入令牌。
-
-这些变量只在服务端读取，仓库不包含密钥。静态托管不需要配置环境变量。
-
-浏览器验收建议覆盖桌面 1440×1000、手机 390×844：首屏、静止书页、翻页中态、目录跳转、外链、横向溢出和控制台错误。自动化浏览器检查不能替代真机微信/Safari 的触摸、帧率、宿主页恢复和「继续访问」行为；这些必须在发布后用真实设备复验。
+- **静态托管**：GitHub Pages 从 `main` 分支自动构建发布，根目录 `CNAME` 绑定 `killian.com.cn`。
+- **博客互动与可选 API**：同仓库自动部署至 Vercel（`https://swording-k-github-io.vercel.app/api/`）。在 Vercel 项目环境变量中配置以下任一组即可开启全网持久化（未配置时自动降级，不影响静态浏览）：
+  - `KV_REST_API_URL` + `KV_REST_API_TOKEN`（Vercel KV），或
+  - `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`（Upstash Redis）
+  - `OWNER_STATUS_TOKEN`（可选，仅用于站长状态写入）
 
 ## 依赖与许可
 
-运行时无 npm 包和 CDN 框架依赖。仓库内 vendored 文件包括：
+主站运行时无 npm 构建依赖，仓库内 vendored 文件包括：
 
-- Three.js r160，MIT，许可见 `js/vendor/three.LICENSE`。
-- GSAP 3.15 与 ScrollTrigger，仅在桌面端加载，文件位于 `js/`。
-- Google Fonts 以非阻塞方式加载；正文和书页优先使用系统中文衬线字体。
+- Three.js r160（MIT，`js/vendor/three.LICENSE`）
+- GSAP 3.15 + ScrollTrigger（`js/`）
+- 博客静态构建脚本位于 `blog/`（仅本地构建期使用 `blog/package.json` 依赖）
 
 © 2026 Killian Yang. 页面文案与原创项目素材保留所有权利；第三方仓库和产品链接归各自所有者。

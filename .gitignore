@@ -17,3 +17,6 @@ Thumbs.db
 *.tmp
 *.base
 未命名.md
+.alma-snapshots
+.trae-html-share-packages/
+.screenshots/
