@@ -79,7 +79,8 @@ function initLifeCarousel() {
     mountNode.appendChild(stage);
 
     let currentIndex = 0;
-    let animating = false;
+    let requestedIndex = currentIndex;
+    let generation = 0;
     let activeAnim = null;
 
     function syncMeta() {
@@ -91,72 +92,76 @@ function initLifeCarousel() {
         preloadPhoto(currentIndex + 1);
     }
 
+    function hideOverlay() {
+        overlayImg.hidden = true;
+        const animation = activeAnim;
+        activeAnim = null;
+        animation?.cancel();
+    }
+
     function commit(nextIndex) {
         currentIndex = nextIndex;
         const item = PHOTOS[currentIndex];
         baseImg.src = item.src;
         baseImg.alt = item.alt;
-        overlayImg.hidden = true;
-        overlayImg.style.clipPath = "";
-        animating = false;
-        activeAnim = null;
+        hideOverlay();
         syncMeta();
     }
 
-    function go(delta, originX = 50, originY = 50) {
-        const nextIndex = (currentIndex + delta + PHOTOS.length) % PHOTOS.length;
+    async function go(delta, originX = 50, originY = 50) {
+        requestedIndex = (requestedIndex + delta + PHOTOS.length) % PHOTOS.length;
+        const nextIndex = requestedIndex;
+        const token = ++generation;
+        hideOverlay();
         if (nextIndex === currentIndex) return;
 
-        if (activeAnim) {
-            activeAnim.cancel();
-            activeAnim = null;
+        if (!overlayImg.decode) {
+            commit(nextIndex);
+            return;
         }
 
-        const nextPhoto = PHOTOS[nextIndex];
+        overlayImg.src = PHOTOS[nextIndex].src;
+        try {
+            await overlayImg.decode();
+        } catch {
+            if (token === generation) requestedIndex = currentIndex;
+            return;
+        }
+        if (token !== generation) return;
+
         if (reducedMotion.matches || !overlayImg.animate) {
             commit(nextIndex);
             return;
         }
 
-        animating = true;
-        overlayImg.src = nextPhoto.src;
+        const startClip = `circle(0% at ${originX.toFixed(1)}% ${originY.toFixed(1)}%)`;
+        const endClip = `circle(145% at ${originX.toFixed(1)}% ${originY.toFixed(1)}%)`;
         overlayImg.hidden = false;
-
-        const runReveal = () => {
-            if (!animating) return;
-            const startClip = `circle(0% at ${originX.toFixed(1)}% ${originY.toFixed(1)}%)`;
-            const endClip = `circle(145% at ${originX.toFixed(1)}% ${originY.toFixed(1)}%)`;
-            activeAnim = overlayImg.animate(
-                [
-                    { clipPath: startClip, opacity: 0.92, filter: "contrast(1.06)" },
-                    { clipPath: endClip, opacity: 1, filter: "contrast(1)" }
-                ],
-                {
-                    duration: 620,
-                    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                    fill: "forwards"
-                }
-            );
-            activeAnim.onfinish = () => commit(nextIndex);
-            activeAnim.oncancel = () => {
-                overlayImg.hidden = true;
-                animating = false;
-            };
+        const animation = overlayImg.animate(
+            [
+                { clipPath: startClip, opacity: 0.92, filter: "contrast(1.06)" },
+                { clipPath: endClip, opacity: 1, filter: "contrast(1)" }
+            ],
+            {
+                duration: 620,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                fill: "forwards"
+            }
+        );
+        activeAnim = animation;
+        animation.onfinish = () => {
+            if (token === generation && activeAnim === animation) commit(nextIndex);
         };
-
-        if (overlayImg.complete && overlayImg.naturalWidth > 0) {
-            runReveal();
-        } else {
-            overlayImg.onload = () => {
-                overlayImg.onload = null;
-                runReveal();
-            };
-            overlayImg.onerror = () => {
-                overlayImg.onerror = null;
-                commit(nextIndex);
-            };
-        }
+        animation.oncancel = () => {
+            if (token !== generation || activeAnim !== animation) return;
+            requestedIndex = currentIndex;
+            hideOverlay();
+        };
     }
+
+    reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches && activeAnim) commit(requestedIndex);
+    });
 
     function clickOrigin(event, fallbackX = 50) {
         if (!event || !event.detail) return [fallbackX, 50];

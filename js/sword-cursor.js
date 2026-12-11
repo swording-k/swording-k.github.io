@@ -5,6 +5,7 @@
 
 const fineHoverMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+const copyLinkSelector = 'a[href^="tel:"], a[href^="mailto:"]';
 
 function isAllowed() {
     return (
@@ -34,7 +35,7 @@ function resolveSemanticState(target) {
     if (target.closest("[data-lightbox-image], [data-lightbox-src], .qr-block")) {
         return { state: "qr", label: "SCAN QR" };
     }
-    if (target.closest('a[href^="tel:"], a[href^="mailto:"]')) {
+    if (target.closest(copyLinkSelector)) {
         return { state: "copy", label: "COPY" };
     }
     if (
@@ -88,6 +89,8 @@ function initSwordCursor() {
     let visible = false;
     let rafId = 0;
     let flashTimer = 0;
+    let copyGeneration = 0;
+    let pointerTarget = null;
     let currentState = "default";
     let currentLabel = "";
     const trail = [];
@@ -185,7 +188,12 @@ function initSwordCursor() {
 
     function onPointerMove(event) {
         if (!mounted || event.pointerType === "touch") return;
+        if (event.target instanceof Element && event.target.closest("dialog[open]")) {
+            onPointerLeave();
+            return;
+        }
 
+        pointerTarget = event.target;
         pointerX = event.clientX;
         pointerY = event.clientY;
 
@@ -225,6 +233,8 @@ function initSwordCursor() {
 
     function onPointerDown(event) {
         if (!mounted || event.pointerType === "touch") return;
+        const target = event.target instanceof Element ? event.target : null;
+        if (target?.closest("dialog[open]")) return;
         targetScale = 0.88;
         targetTilt = -40;
 
@@ -236,19 +246,21 @@ function initSwordCursor() {
             burstEl.classList.add("is-slashing");
         }
 
-        const copyLink = event.target instanceof Element
-            ? event.target.closest('a[href^="tel:"], a[href^="mailto:"]')
-            : null;
+        const copyLink = target?.closest(copyLinkSelector);
         if (copyLink) {
             const raw = copyLink.getAttribute("href").replace(/^(tel:|mailto:)/i, "");
             if (raw && navigator.clipboard?.writeText) {
-                navigator.clipboard.writeText(raw).catch(() => {});
-                clearTimeout(flashTimer);
-                applyLabel("copy", "COPIED");
-                flashTimer = window.setTimeout(() => {
-                    flashTimer = 0;
-                    applyLabel("copy", "COPY");
-                }, 1100);
+                const token = ++copyGeneration;
+                navigator.clipboard.writeText(raw).then(() => {
+                    if (token !== copyGeneration || !visible || pointerTarget?.closest?.(copyLinkSelector) !== copyLink) return;
+                    clearTimeout(flashTimer);
+                    applyLabel("copy", "COPIED");
+                    flashTimer = window.setTimeout(() => {
+                        flashTimer = 0;
+                        const { state, label } = resolveSemanticState(pointerTarget);
+                        applyLabel(state, label);
+                    }, 1100);
+                }, () => {});
             }
         }
 
@@ -264,6 +276,10 @@ function initSwordCursor() {
     function onPointerLeave() {
         if (!mounted) return;
         visible = false;
+        pointerTarget = null;
+        copyGeneration++;
+        clearTimeout(flashTimer);
+        flashTimer = 0;
         trail.length = 0;
         if (root) root.dataset.visible = "false";
         document.documentElement.classList.remove("sword-cursor-active");
@@ -327,14 +343,10 @@ function initSwordCursor() {
 
     function unmount() {
         if (!mounted) return;
+        onPointerLeave();
         mounted = false;
-        visible = false;
         if (rafId) cancelAnimationFrame(rafId);
         rafId = 0;
-        clearTimeout(flashTimer);
-        flashTimer = 0;
-        trail.length = 0;
-        document.documentElement.classList.remove("sword-cursor-active");
         window.removeEventListener("resize", resizeCanvas);
         document.removeEventListener("pointermove", onPointerMove);
         document.removeEventListener("pointerdown", onPointerDown);

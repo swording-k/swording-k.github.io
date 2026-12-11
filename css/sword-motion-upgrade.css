@@ -190,10 +190,14 @@ main > .contact { order: 5; }
  * 4. Refined Architectural Lancet Sword Cursor + Compact Micro Hover Tag
  * ------------------------------------------------------------------------- */
 @media (hover: hover) and (pointer: fine) {
-    html.sword-cursor-active,
-    html.sword-cursor-active * {
+    html.sword-cursor-active:not(:has(dialog[open])),
+    html.sword-cursor-active:not(:has(dialog[open])) * {
         cursor: none !important;
     }
+}
+
+html:has(dialog[open]) .sword-cursor-root {
+    display: none;
 }
 
 .sword-cursor-root {
@@ -386,6 +390,10 @@ main > .contact { order: 5; }
     display: block;
     user-select: none;
     -webkit-user-drag: none;
+}
+
+.life-photo-img[hidden] {
+    display: none;
 }
 
 .life-photo-incoming {

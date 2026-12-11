@@ -122,12 +122,6 @@ function playWeaponSwitch() {
     }, 95);
 }
 
-function playOrbMorph(step = 0) {
-    if (!enabled || reducedMedia.matches) return;
-    const freq = PENTATONIC[(step + 2) % PENTATONIC.length];
-    playMetallicTone(freq, { gain: 0.03, duration: 0.28, overtoneRatio: 2.0, overtoneMix: 0.14 });
-}
-
 function initSwordAudio() {
     const toggleBtn = document.getElementById("soundToggle");
     // Respect default muted: only auto-enable if user explicitly persisted ON before and not reduced-motion
@@ -230,8 +224,7 @@ function initSwordAudio() {
         toggle: () => setEnabled(!enabled),
         playHover,
         playClick,
-        playWeaponSwitch,
-        playOrbMorph
+        playWeaponSwitch
     };
 }
 

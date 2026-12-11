@@ -10,20 +10,8 @@ import { mountSwordSailingToc } from "./leibox/sailing-toc/SwordSailingToc.js";
 
 const reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function initScrollFlow() {
-    const mobileReading = document.documentElement.classList.contains("mobile-reading");
-    const reduced = reducedMedia.matches;
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-
-    if (reduced || mobileReading || !gsap || !ScrollTrigger) {
-        document.querySelectorAll(".credential-item, .service-card").forEach((el) => {
-            el.classList.add("is-lit");
-        });
-        return;
-    }
-
-    gsap.registerPlugin(ScrollTrigger);
+function animateScrollFlow(gsap, ScrollTrigger) {
+    const credentialTimers = [];
 
     // 1. Continuous scrubbed chapter-bridge axis lines drawing as each chapter opens
     document.querySelectorAll(".section-bridge-line").forEach((line) => {
@@ -203,7 +191,7 @@ function initScrollFlow() {
                 ease: "power2.out",
                 onStart: () => {
                     credItems.forEach((item, idx) => {
-                        window.setTimeout(() => item.classList.add("is-lit"), idx * 85);
+                        credentialTimers.push(window.setTimeout(() => item.classList.add("is-lit"), idx * 85));
                     });
                 },
                 scrollTrigger: {
@@ -280,7 +268,34 @@ function initScrollFlow() {
         );
     }
 
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+        cancelAnimationFrame(refreshFrame);
+        credentialTimers.forEach((timer) => clearTimeout(timer));
+    };
+}
+
+function initScrollFlow() {
+    const mobileReading = document.documentElement.classList.contains("mobile-reading");
+    const { gsap, ScrollTrigger } = window;
+    let context = null;
+
+    function syncMotion() {
+        if (reducedMedia.matches || mobileReading || !gsap || !ScrollTrigger) {
+            context?.revert();
+            context = null;
+            document.querySelectorAll(".credential-item").forEach((el) => el.classList.add("is-lit"));
+            return;
+        }
+
+        if (!context) {
+            gsap.registerPlugin(ScrollTrigger);
+            context = gsap.context(() => animateScrollFlow(gsap, ScrollTrigger));
+        }
+    }
+
+    reducedMedia.addEventListener("change", syncMotion);
+    syncMotion();
 }
 
 function bootScrollMotion() {
