@@ -56,7 +56,7 @@ npm run build # 重新生成列表页、全部文章页与 rss.xml
 ## 部署与环境变量
 
 - **静态托管**：GitHub Pages 从 `main` 分支自动构建发布，根目录 `CNAME` 绑定 `killian.com.cn`。
-- **博客互动与可选 API**：同仓库自动部署至 Vercel（`https://swording-k-github-io.vercel.app/api/`）。在 Vercel 项目环境变量中配置以下任一组即可开启全网持久化（未配置时自动降级，不影响静态浏览）：
+- **博客互动与可选 API**：同仓库自动部署至 Vercel 并绑定自有子域名（`https://api.killian.com.cn/api/`）。在 Vercel 项目环境变量中配置以下任一组即可开启全网持久化（未配置时自动降级，不影响静态浏览）：
   - `KV_REST_API_URL` + `KV_REST_API_TOKEN`（Vercel KV），或
   - `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`（Upstash Redis）
   - `OWNER_STATUS_TOKEN`（可选，仅用于站长状态写入）

@@ -54,3 +54,10 @@ test('the Vercel CLI default localhost port uses the same-origin API',()=>{
  run(()=>{calls++;return Promise.resolve({ok:true,json:async()=>({count:1,persisted:true})});},undefined,'localhost','3000','http:');
  assert.equal(calls,1);
 });
+test('killian.com.cn calls the first-party custom API domain',async()=>{
+ const urls=[];
+ const state=run((url)=>{urls.push(url);return Promise.resolve({ok:true,json:async()=>({count:700,persisted:true})});},undefined,'killian.com.cn','','https:');
+ await flush();
+ assert.deepEqual(urls,['https://api.killian.com.cn/api/visit']);
+ assert.equal(state.nodes.footprintCount.textContent,'700');
+});

@@ -1,7 +1,7 @@
 (() => {
     "use strict";
 
-    const PRODUCTION_API = "https://swording-k-github-io.vercel.app/api/blog-engage";
+    const PRODUCTION_API = "https://api.killian.com.cn/api/blog-engage";
     const ALLOWED_TAGS = ["有启发", "路过打招呼", "想交流合作"];
     const MAX_LOCAL_CLAPS = 10;
     const MAX_NAME_LEN = 24;

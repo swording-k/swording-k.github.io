@@ -1253,15 +1253,23 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
         const hostname = window.location.hostname;
-        const apiAvailable = hostname.endsWith(".vercel.app") ||
-            ((hostname === "localhost" || hostname === "127.0.0.1") && window.location.port === "3000");
-        if (!apiAvailable) {
+        let visitEndpoint = null;
+        if (hostname === "killian.com.cn" || hostname === "www.killian.com.cn") {
+            visitEndpoint = "https://api.killian.com.cn/api/visit";
+        } else if (
+            hostname === "api.killian.com.cn" ||
+            hostname.endsWith(".vercel.app") ||
+            ((hostname === "localhost" || hostname === "127.0.0.1") && window.location.port === "3000")
+        ) {
+            visitEndpoint = "/api/visit";
+        }
+        if (!visitEndpoint) {
             clearTimeout(timer);
             unavailable();
             return;
         }
         // Do not retry an incrementing endpoint automatically after a timeout.
-        fetch("/api/visit", {
+        fetch(visitEndpoint, {
             credentials: "include",
             cache: "no-store",
             signal: controller.signal,
