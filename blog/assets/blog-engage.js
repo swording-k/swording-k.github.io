@@ -1054,17 +1054,6 @@
             canvas.className = "quote-canvas";
             canvas.setAttribute("aria-label", "金句书签预览图");
 
-            if (allowCycle && candidateQuotes.length > 1) {
-                const cycleBtn = createEl("button", "quote-cycle-btn", "换一句");
-                cycleBtn.type = "button";
-                cycleBtn.addEventListener("click", () => {
-                    candidateIndex = (candidateIndex + 1) % candidateQuotes.length;
-                    currentQuote = candidateQuotes[candidateIndex];
-                    renderQuoteCanvas(canvas, { quote: currentQuote, title });
-                });
-                headActions.appendChild(cycleBtn);
-            }
-
             const closeBtn = createEl("button", "quote-close-btn", "×");
             closeBtn.type = "button";
             closeBtn.setAttribute("aria-label", "关闭金句卡片");
@@ -1078,6 +1067,76 @@
             const stage = createEl("div", "quote-canvas-stage");
             stage.appendChild(canvas);
             dialog.appendChild(stage);
+
+            // Interactive quote picker + live editor
+            const picker = createEl("div", "quote-picker");
+            const pickerHint = createEl(
+                "div",
+                "quote-picker-hint",
+                "选一句喜欢的，或直接编辑想摘录的句子（在正文划选文字也可直接摘录）"
+            );
+            picker.appendChild(pickerHint);
+
+            const chipButtons = [];
+            const uniqueOptions = [];
+            const seenOptions = new Set();
+            const pushOption = (q) => {
+                const clean = String(q || "").trim();
+                if (!clean || seenOptions.has(clean)) return;
+                seenOptions.add(clean);
+                uniqueOptions.push(clean);
+            };
+            if (!allowCycle && currentQuote) pushOption(currentQuote);
+            for (const q of candidateQuotes.slice(0, 5)) pushOption(q);
+
+            const syncQuote = (nextText, { syncInput = true } = {}) => {
+                const trimmed = Array.from(String(nextText || "").replace(/\s+/g, " ").trim())
+                    .slice(0, MAX_QUOTE_LEN)
+                    .join("");
+                currentQuote = trimmed || candidateQuotes[0] || title;
+                if (syncInput) editor.value = currentQuote;
+                for (const { btn, text } of chipButtons) {
+                    const active = text === currentQuote;
+                    btn.classList.toggle("is-active", active);
+                    btn.setAttribute("aria-pressed", active ? "true" : "false");
+                }
+                renderQuoteCanvas(canvas, { quote: currentQuote, title });
+            };
+
+            if (uniqueOptions.length > 0) {
+                const chipsWrap = createEl("div", "quote-chips");
+                uniqueOptions.forEach((optText, idx) => {
+                    const preview = Array.from(optText).length > 34
+                        ? `${Array.from(optText).slice(0, 34).join("")}…`
+                        : optText;
+                    const chip = createEl("button", "quote-chip");
+                    chip.type = "button";
+                    chip.title = optText;
+                    const num = createEl("span", "quote-chip-idx", `0${idx + 1}`);
+                    const label = createEl("span", "quote-chip-text", preview);
+                    chip.appendChild(num);
+                    chip.appendChild(label);
+                    chip.addEventListener("click", () => {
+                        candidateIndex = idx;
+                        syncQuote(optText);
+                    });
+                    chipButtons.push({ btn: chip, text: optText });
+                    chipsWrap.appendChild(chip);
+                });
+                picker.appendChild(chipsWrap);
+            }
+
+            const editor = createEl("textarea", "quote-editor");
+            editor.rows = 2;
+            editor.maxLength = MAX_QUOTE_LEN;
+            editor.placeholder = "也可以直接输入或粘贴你想做成书签的那一句话…";
+            editor.setAttribute("aria-label", "自定义摘录金句");
+            editor.value = currentQuote;
+            editor.addEventListener("input", () => {
+                syncQuote(editor.value, { syncInput: false });
+            });
+            picker.appendChild(editor);
+            dialog.appendChild(picker);
 
             const actions = createEl("div", "quote-modal-actions");
             const copyBtn = createEl("button", "quote-action-btn", "一键复制引文");
@@ -1125,7 +1184,7 @@
             activeModal = backdrop;
             document.addEventListener("keydown", onModalKeydown);
 
-            renderQuoteCanvas(canvas, { quote: currentQuote, title });
+            syncQuote(currentQuote);
             dialog.focus({ preventScroll: true });
         }
 

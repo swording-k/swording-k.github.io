@@ -682,7 +682,7 @@ test("built blog articles all include blog-engage mount, progress bar, and scrip
 
     for (const slug of slugs) {
         const html = await readFile(path.join(articleDir, slug, "index.html"), "utf8");
-        assert.match(html, /<script src="\/blog\/assets\/blog-engage\.js" defer><\/script>/, `missing script in ${slug}`);
+        assert.match(html, /<script src="\/blog\/assets\/blog-engage\.js(?:\?[^"]*)?" defer><\/script>/, `missing script in ${slug}`);
         assert.match(html, new RegExp(`id="blog-engage"[^>]*data-slug="${slug}"`), `missing engage mount in ${slug}`);
         assert.match(html, /class="blog-progress"/, `missing progress bar in ${slug}`);
     }
