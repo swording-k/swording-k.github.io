@@ -1,10 +1,109 @@
 /* =========================================================================
- * Kunwu Sword Motion & AI Native Upgrade Stylesheet
- * Preserves dark + gold (--gold) / cyan (--cyan) palette and existing layout.
+ * Kunwu Sword Motion, Editorial Typography & Layout Upgrade
+ * Preserves dark + gold (--gold) / cyan (--cyan) aesthetic with Swiss restraint.
  * ========================================================================= */
 
 /* -------------------------------------------------------------------------
- * 1. Top Navigation Sound Toggle (Module D)
+ * 1. Typography Hierarchy Elevation (Cold Editorial Serif + Space Grotesk + Mono)
+ * ------------------------------------------------------------------------- */
+:root {
+    --font-display: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+    --font-heading: "Space Grotesk", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-body: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.section-kicker,
+.eyebrow,
+.hero-edition span,
+.hero-signal-row span,
+.card-index,
+.service-index,
+.nav-link {
+    font-family: var(--font-mono);
+}
+
+.section-kicker,
+.eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: rgba(199, 165, 109, 0.78);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5.2vw, 66px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    color: #f5f0e6;
+}
+
+.section-intro {
+    max-width: 620px;
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.82;
+    letter-spacing: 0.01em;
+    color: rgba(218, 211, 200, 0.76);
+}
+
+.hero-roman {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.profile-panel h3,
+.capability-card h3,
+.service-card h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #f5f0e6;
+}
+
+.capability-card h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.capability-card p,
+.profile-panel p {
+    font-size: 14px;
+    line-height: 1.78;
+    color: rgba(208, 200, 188, 0.76);
+}
+
+.card-index {
+    display: inline-block;
+    margin-bottom: 22px;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: rgba(143, 210, 227, 0.82);
+}
+
+.nav-link {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Narrative Page Flow Order (Hero -> Capability -> Projects -> Life -> Contact)
+ * ------------------------------------------------------------------------- */
+main > .hero { order: 1; }
+main > .about { order: 2; }
+main > .projects { order: 3; }
+main > .life-section { order: 4; }
+main > .contact { order: 5; }
+
+/* -------------------------------------------------------------------------
+ * 3. Top Navigation Sound Toggle
  * ------------------------------------------------------------------------- */
 .nav-right {
     display: inline-flex;
@@ -16,22 +115,18 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 34px;
+    min-height: 32px;
     padding: 0 11px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 999px;
-    background: rgba(14, 18, 28, 0.62);
+    background: rgba(12, 15, 22, 0.62);
     color: var(--text-muted, #8f877b);
-    font-family: var(--font-mono, monospace);
-    font-size: 11px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     cursor: pointer;
-    transition:
-        border-color 0.24s ease,
-        color 0.24s ease,
-        background 0.24s ease,
-        box-shadow 0.24s ease;
+    transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
 }
 
 .sound-toggle:hover {
@@ -40,48 +135,41 @@
 }
 
 .sound-toggle.is-active {
-    border-color: rgba(143, 210, 227, 0.55);
-    background: rgba(143, 210, 227, 0.1);
+    border-color: rgba(143, 210, 227, 0.52);
+    background: rgba(143, 210, 227, 0.09);
     color: var(--cyan, #8fd2e3);
-    box-shadow: 0 0 18px rgba(143, 210, 227, 0.16);
 }
 
 .sound-bars {
     display: inline-flex;
     align-items: flex-end;
     gap: 2px;
-    height: 11px;
+    height: 10px;
 }
 
 .sound-bars i {
     display: block;
-    width: 2px;
+    width: 1.8px;
     border-radius: 999px;
     background: currentColor;
     transition: height 0.2s ease, opacity 0.2s ease;
 }
 
-.sound-bars i:nth-child(1) { height: 4px; opacity: 0.55; }
-.sound-bars i:nth-child(2) { height: 4px; opacity: 0.55; }
-.sound-bars i:nth-child(3) { height: 4px; opacity: 0.55; }
+.sound-bars i:nth-child(1),
+.sound-bars i:nth-child(2),
+.sound-bars i:nth-child(3) {
+    height: 4px;
+    opacity: 0.55;
+}
 
 .sound-toggle.is-active .sound-bars i {
     opacity: 1;
     animation: sound-eq 1.15s ease-in-out infinite;
 }
 
-.sound-toggle.is-active .sound-bars i:nth-child(1) {
-    height: 7px;
-    animation-delay: 0s;
-}
-.sound-toggle.is-active .sound-bars i:nth-child(2) {
-    height: 11px;
-    animation-delay: 0.18s;
-}
-.sound-toggle.is-active .sound-bars i:nth-child(3) {
-    height: 8px;
-    animation-delay: 0.36s;
-}
+.sound-toggle.is-active .sound-bars i:nth-child(1) { height: 6px; animation-delay: 0s; }
+.sound-toggle.is-active .sound-bars i:nth-child(2) { height: 10px; animation-delay: 0.18s; }
+.sound-toggle.is-active .sound-bars i:nth-child(3) { height: 7px; animation-delay: 0.36s; }
 
 @keyframes sound-eq {
     0%, 100% { transform: scaleY(0.55); }
@@ -99,7 +187,7 @@
 }
 
 /* -------------------------------------------------------------------------
- * 2. Kunwu Sword Semantic Custom Cursor + Dynamic Hover Label (Module A)
+ * 4. Refined Architectural Lancet Sword Cursor + Compact Micro Hover Tag
  * ------------------------------------------------------------------------- */
 @media (hover: hover) and (pointer: fine) {
     html.sword-cursor-active,
@@ -114,7 +202,7 @@
     z-index: 9999;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.18s ease;
 }
 
 .sword-cursor-root[data-visible="true"] {
@@ -133,28 +221,12 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 28px;
-    height: 28px;
-    margin: -2px 0 0 -14px;
-    transform-origin: 14px 2px;
+    width: 18px;
+    height: 27px;
+    margin: -1px 0 0 -9px;
+    transform-origin: 9px 1px;
     will-change: transform;
-    filter:
-        drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55))
-        drop-shadow(0 0 8px rgba(143, 210, 227, 0.35));
-    transition: filter 0.2s ease;
-}
-
-.sword-cursor-root[data-state="weapon"] .sword-cursor-blade,
-.sword-cursor-root[data-state="copy"] .sword-cursor-blade {
-    filter:
-        drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55))
-        drop-shadow(0 0 11px rgba(199, 165, 109, 0.65));
-}
-
-.sword-cursor-root[data-state="orb"] .sword-cursor-blade {
-    filter:
-        drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55))
-        drop-shadow(0 0 13px rgba(143, 210, 227, 0.78));
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
 }
 
 .sword-cursor-pill {
@@ -163,26 +235,24 @@
     left: 0;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(199, 165, 109, 0.42);
-    background: rgba(8, 10, 16, 0.84);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    color: var(--text, #f2ede3);
-    font-family: var(--font-mono, monospace);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    line-height: 1;
+    gap: 5px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid rgba(199, 165, 109, 0.28);
+    background: rgba(8, 10, 15, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
+    color: rgba(242, 237, 227, 0.92);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
     white-space: nowrap;
     opacity: 0;
     will-change: transform, opacity;
-    transition: opacity 0.18s ease, border-color 0.2s ease;
+    transition: opacity 0.14s ease, border-color 0.18s ease;
 }
 
 .sword-cursor-pill[data-flip="true"] {
@@ -194,52 +264,49 @@
 }
 
 .sword-cursor-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+    transform: rotate(45deg);
     background: var(--cyan, #8fd2e3);
-    box-shadow: 0 0 8px rgba(143, 210, 227, 0.7);
 }
 
 .sword-cursor-root[data-state="weapon"] .sword-cursor-dot,
 .sword-cursor-root[data-state="copy"] .sword-cursor-dot,
 .sword-cursor-root[data-state="qr"] .sword-cursor-dot {
     background: var(--gold, #c7a56d);
-    box-shadow: 0 0 8px rgba(199, 165, 109, 0.78);
 }
 
 .sword-cursor-root[data-state="book"] .sword-cursor-pill,
-.sword-cursor-root[data-state="orb"] .sword-cursor-pill,
 .sword-cursor-root[data-state="ink"] .sword-cursor-pill {
-    border-color: rgba(143, 210, 227, 0.48);
+    border-color: rgba(143, 210, 227, 0.34);
 }
 
 .sword-cursor-burst {
     position: fixed;
     top: 0;
     left: 0;
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(143, 210, 227, 0.78);
-    box-shadow: 0 0 12px rgba(199, 165, 109, 0.45);
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 1px solid rgba(199, 165, 109, 0.72);
+    transform: rotate(45deg) scale(0.4);
     opacity: 0;
     pointer-events: none;
 }
 
 .sword-cursor-burst.is-slashing {
-    animation: sword-click-burst 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: sword-click-burst 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes sword-click-burst {
     0% {
-        opacity: 0.9;
-        transform: translate3d(0, 0, 0) scale(0.35);
+        opacity: 0.85;
+        transform: rotate(45deg) scale(0.35);
     }
     100% {
         opacity: 0;
-        transform: translate3d(0, 0, 0) scale(1.75);
+        transform: rotate(45deg) scale(1.65);
     }
 }
 
@@ -250,238 +317,348 @@
 }
 
 /* -------------------------------------------------------------------------
- * 3. Section Bridge Line & Scroll Choreography Accents (Module B)
+ * 5. Chapter Bridge Axis Line
  * ------------------------------------------------------------------------- */
 .section-bridge-line {
     width: 100%;
     height: 1px;
-    margin: 0 0 38px;
+    margin: 0 0 42px;
     background: linear-gradient(
         90deg,
-        transparent 0%,
-        rgba(199, 165, 109, 0.48) 22%,
-        rgba(143, 210, 227, 0.6) 52%,
-        rgba(199, 165, 109, 0.35) 82%,
+        rgba(199, 165, 109, 0.5) 0%,
+        rgba(143, 210, 227, 0.42) 38%,
+        rgba(255, 255, 255, 0.08) 76%,
         transparent 100%
     );
     transform-origin: left center;
     pointer-events: none;
 }
 
-.credential-item {
-    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
-}
-
-.credential-item.is-lit .cred-dot {
-    box-shadow: 0 0 12px currentColor;
-}
-
 /* -------------------------------------------------------------------------
- * 4. AI Native Core Banner + Thinking Orb + Telemetry Strip (Module C & B)
+ * 6. Capability Matrix Layout Fix + Real-IMG Life Carousel
  * ------------------------------------------------------------------------- */
-.ai-native-banner {
+.profile-grid {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 28px;
-    margin-bottom: 26px;
-    padding: 24px 26px;
-    border-radius: var(--radius, 8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background:
-        radial-gradient(circle at 12% 50%, rgba(143, 210, 227, 0.11), transparent 46%),
-        radial-gradient(circle at 88% 20%, rgba(199, 165, 109, 0.1), transparent 48%),
-        rgba(10, 13, 20, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.34fr);
+    gap: 24px;
+    align-items: start;
 }
 
-.ai-orb-column {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+.profile-panel {
+    min-width: 0;
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+    display: grid;
+    gap: 18px;
+    padding: 18px;
+    border-radius: 16px;
+    overflow: hidden;
 }
 
-.ai-orb-frame {
+.profile-panel h3 {
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.life-carousel {
+    width: 100%;
+    min-width: 0;
+}
+
+.life-stage {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 152px;
-    height: 152px;
-    border-radius: 50%;
-    border: 1px solid rgba(143, 210, 227, 0.24);
-    background:
-        radial-gradient(circle at 50% 45%, rgba(143, 210, 227, 0.12), rgba(7, 9, 14, 0.76) 72%);
-    box-shadow:
-        inset 0 0 28px rgba(143, 210, 227, 0.1),
-        0 0 36px rgba(143, 210, 227, 0.12);
-    cursor: pointer;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d1119;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    isolation: isolate;
 }
 
-.ai-orb-frame::after {
-    content: "";
+.life-photo-img {
     position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 1px dashed rgba(199, 165, 109, 0.24);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.life-photo-incoming {
+    z-index: 2;
     pointer-events: none;
 }
 
-.ai-orb-host {
+.life-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 58%, rgba(5, 7, 11, 0.56) 100%);
+}
+
+.life-hit-area {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.life-nav {
+    position: absolute;
+    bottom: 12px;
+    z-index: 5;
     display: grid;
     place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(8, 10, 16, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(242, 237, 227, 0.9);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.ai-orb-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono, monospace);
+.life-nav--prev {
+    right: 50px;
+}
+
+.life-nav--next {
+    right: 12px;
+}
+
+.life-nav:hover {
+    border-color: rgba(199, 165, 109, 0.56);
+    background: rgba(16, 20, 30, 0.88);
+    color: var(--gold, #c7a56d);
+}
+
+.life-counter {
+    position: absolute;
+    left: 12px;
+    bottom: 14px;
+    z-index: 5;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(8, 10, 16, 0.64);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.12em;
-    color: var(--cyan, #8fd2e3);
-    text-transform: uppercase;
+    color: rgba(242, 237, 227, 0.84);
+    pointer-events: none;
 }
 
-.ai-orb-meta-dot {
+.capability-grid {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.capability-card {
+    min-width: 0;
+    min-height: 232px;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 22px;
+    border-radius: 16px;
+}
+
+.capability-card .chip-row {
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+/* -------------------------------------------------------------------------
+ * 7. Restrained Engagement / Service Component (Replaces Dashboard)
+ * ------------------------------------------------------------------------- */
+.service-strip {
+    margin-top: 26px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background:
+        linear-gradient(180deg, rgba(16, 20, 29, 0.74), rgba(9, 11, 17, 0.82));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.service-strip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.service-strip-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(199, 165, 109, 0.86);
+}
+
+.service-status-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: var(--cyan, #8fd2e3);
-    box-shadow: 0 0 10px rgba(143, 210, 227, 0.78);
+    box-shadow: 0 0 8px rgba(143, 210, 227, 0.65);
 }
 
-.ai-native-content {
+.service-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(199, 165, 109, 0.36);
+    background: rgba(199, 165, 109, 0.08);
+    color: #f3eadb;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.service-cta:hover {
+    border-color: rgba(143, 210, 227, 0.58);
+    background: rgba(143, 210, 227, 0.12);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.service-grid {
     display: grid;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 26px 22px;
     min-width: 0;
 }
 
-.ai-native-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px 16px;
+.service-card + .service-card {
+    border-left: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.ai-native-title {
-    margin: 0;
-    font-family: var(--font-mono, monospace);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold, #c7a56d);
-}
-
-.ai-native-caption {
-    margin: 0;
-    font-size: 13px;
-    color: var(--text-soft, #c5bcaf);
-}
-
-.orb-mode-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.orb-mode-btn {
-    padding: 5px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-muted, #8f877b);
-    font-family: var(--font-mono, monospace);
+.service-index {
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(143, 210, 227, 0.78);
 }
 
-.orb-mode-btn:hover {
-    border-color: rgba(199, 165, 109, 0.42);
-    color: var(--text, #f2ede3);
+.service-card h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
 }
 
-.orb-mode-btn.is-active {
-    border-color: rgba(143, 210, 227, 0.56);
-    background: rgba(143, 210, 227, 0.13);
-    color: var(--cyan, #8fd2e3);
+.service-card p {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.75;
+    color: rgba(208, 200, 188, 0.74);
 }
 
-.ai-telemetry-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.telemetry-cell {
-    display: grid;
-    gap: 3px;
-    padding: 11px 12px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(255, 255, 255, 0.025);
-    transition: border-color 0.45s ease, background 0.45s ease, box-shadow 0.45s ease;
-}
-
-.telemetry-cell.is-lit {
-    border-color: rgba(199, 165, 109, 0.34);
-    background: rgba(199, 165, 109, 0.055);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.telemetry-value {
-    font-family: var(--font-mono, monospace);
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.1;
-    color: var(--text, #f2ede3);
-    font-variant-numeric: tabular-nums;
-}
-
-.telemetry-cell.is-lit .telemetry-value {
-    color: var(--gold, #c7a56d);
-}
-
-.telemetry-label {
+.service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-family: var(--font-mono);
     font-size: 11px;
-    line-height: 1.35;
-    color: var(--text-muted, #8f877b);
+    letter-spacing: 0.04em;
+    color: rgba(199, 165, 109, 0.82);
 }
 
-@media (max-width: 900px) {
-    .ai-native-banner {
+.service-tags span + span::before {
+    content: "·";
+    margin-right: 14px;
+    color: rgba(255, 255, 255, 0.22);
+}
+
+.credential-item {
+    transition: border-color 0.35s ease, transform 0.35s ease;
+}
+
+.credential-item.is-lit .cred-dot {
+    box-shadow: 0 0 10px currentColor;
+}
+
+/* -------------------------------------------------------------------------
+ * 8. Responsive Breakpoints (1080px / 768px / 600px / 390px)
+ * ------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+    .profile-grid {
         grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
         gap: 20px;
+    }
+    .profile-panel {
+        position: static;
+    }
+    .capability-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    .service-card + .service-card {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .service-strip-head {
+        padding: 14px 18px;
+    }
+    .service-card {
         padding: 20px 18px;
     }
-    .ai-native-head {
-        justify-content: center;
-    }
-    .orb-mode-bar {
-        justify-content: center;
-    }
-    .ai-telemetry-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-    }
 }
 
-@media (max-width: 480px) {
-    .ai-orb-frame {
-        width: 132px;
-        height: 132px;
+@media (max-width: 600px) {
+    .capability-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
-    .telemetry-value {
-        font-size: 19px;
+    .capability-card {
+        min-height: 0;
+        padding: 20px 18px;
+    }
+    .profile-panel {
+        padding: 14px;
     }
 }
 

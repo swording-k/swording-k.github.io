@@ -1,82 +1,23 @@
 /* =========================================================================
- * Module B: Whole-site Scroll Choreography + Sword Trail Chapter Navigation
- * Uses GSAP + ScrollTrigger (when available on desktop non-reduced-motion)
- * and mounts the LeiBox sailing-toc adaptation (SwordSailingToc).
+ * Module B (Upgraded): Whole-Site Narrative Scroll Flow + Sword Trail TOC
+ * True visual chapter progression:
+ *   Hero 剑阁 -> 01 能力矩阵 -> 02 重点作品 -> 生活切片 -> 03 联系
+ * Built with GSAP + ScrollTrigger without competing with Hero entrance or
+ * the 3D portfolio book / 3-weapon armory transforms.
  * ========================================================================= */
 
 import { mountSwordSailingToc } from "./leibox/sailing-toc/SwordSailingToc.js";
 
 const reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function initCounterElements() {
-    const counters = [...document.querySelectorAll("[data-count-to]")];
-    if (!counters.length) return;
-
-    const mobileReading = document.documentElement.classList.contains("mobile-reading");
-    const reduced = reducedMedia.matches;
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-
-    const setFinal = (el) => {
-        const target = Number(el.dataset.countTo || 0);
-        const suffix = el.dataset.countSuffix || "";
-        el.textContent = `${target}${suffix}`;
-        el.closest(".telemetry-cell")?.classList.add("is-lit");
-    };
-
-    if (reduced || mobileReading || !gsap || !ScrollTrigger) {
-        counters.forEach(setFinal);
-        return;
-    }
-
-    const strip = document.querySelector(".ai-telemetry-grid");
-    if (!strip) {
-        counters.forEach(setFinal);
-        return;
-    }
-
-    counters.forEach((el) => {
-        const suffix = el.dataset.countSuffix || "";
-        el.textContent = `0${suffix}`;
-    });
-
-    ScrollTrigger.create({
-        trigger: strip,
-        start: "top 86%",
-        once: true,
-        onEnter: () => {
-            counters.forEach((el, idx) => {
-                const target = Number(el.dataset.countTo || 0);
-                const suffix = el.dataset.countSuffix || "";
-                const cell = el.closest(".telemetry-cell");
-                const proxy = { val: 0 };
-
-                gsap.to(proxy, {
-                    val: target,
-                    duration: 1.05 + idx * 0.12,
-                    delay: idx * 0.09,
-                    ease: "power3.out",
-                    onStart: () => cell?.classList.add("is-lit"),
-                    onUpdate: () => {
-                        el.textContent = `${Math.round(proxy.val)}${suffix}`;
-                    },
-                    onComplete: () => {
-                        el.textContent = `${target}${suffix}`;
-                    }
-                });
-            });
-        }
-    });
-}
-
-function initScrollChoreography() {
+function initScrollFlow() {
     const mobileReading = document.documentElement.classList.contains("mobile-reading");
     const reduced = reducedMedia.matches;
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
 
     if (reduced || mobileReading || !gsap || !ScrollTrigger) {
-        document.querySelectorAll(".credential-item, .telemetry-cell").forEach((el) => {
+        document.querySelectorAll(".credential-item, .service-card").forEach((el) => {
             el.classList.add("is-lit");
         });
         return;
@@ -84,26 +25,45 @@ function initScrollChoreography() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // 1. Hairline metallic bridge sweep between Hero and following sections
+    // 1. Continuous scrubbed chapter-bridge axis lines drawing as each chapter opens
     document.querySelectorAll(".section-bridge-line").forEach((line) => {
         gsap.fromTo(
             line,
-            { scaleX: 0, opacity: 0.2 },
+            { scaleX: 0, opacity: 0.15 },
             {
                 scaleX: 1,
                 opacity: 1,
                 ease: "none",
                 scrollTrigger: {
                     trigger: line,
-                    start: "top 92%",
-                    end: "top 55%",
-                    scrub: 0.65
+                    start: "top 94%",
+                    end: "top 48%",
+                    scrub: 0.55
                 }
             }
         );
     });
 
-    // 2. Layered typographic section headers (kicker -> title -> intro)
+    // 2. Hero -> Capability Matrix smooth depth transition
+    const aboutContainer = document.querySelector("#about > .container");
+    if (aboutContainer) {
+        gsap.fromTo(
+            aboutContainer,
+            { y: 36 },
+            {
+                y: 0,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#about",
+                    start: "top 96%",
+                    end: "top 42%",
+                    scrub: 0.6
+                }
+            }
+        );
+    }
+
+    // 3. Editorial typographic chapter headers (kicker -> title clip-rise -> intro)
     document.querySelectorAll(".section-shell .section-header").forEach((header) => {
         const kicker = header.querySelector(".section-kicker");
         const title = header.querySelector(".section-title");
@@ -112,58 +72,51 @@ function initScrollChoreography() {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: header,
-                start: "top 86%",
+                start: "top 95%",
                 once: true
             }
         });
 
         if (kicker) {
-            tl.fromTo(kicker, { x: -16, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.52, ease: "power2.out" }, 0);
+            tl.fromTo(
+                kicker,
+                { x: -18, autoAlpha: 0 },
+                { x: 0, autoAlpha: 1, duration: 0.52, ease: "power2.out" },
+                0
+            );
         }
         if (title) {
-            tl.fromTo(title, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.68, ease: "power3.out" }, 0.08);
+            tl.fromTo(
+                title,
+                { y: 30, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.74, ease: "power3.out" },
+                0.08
+            );
         }
         if (intro) {
-            tl.fromTo(intro, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.62, ease: "power2.out" }, 0.18);
+            tl.fromTo(
+                intro,
+                { y: 20, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.64, ease: "power2.out" },
+                0.18
+            );
         }
     });
 
-    // 3. AI Native Core Banner in Capability Matrix
-    const aiBanner = document.querySelector(".ai-native-banner");
-    if (aiBanner) {
-        gsap.fromTo(
-            aiBanner,
-            { y: 34, autoAlpha: 0, scale: 0.985 },
-            {
-                y: 0,
-                autoAlpha: 1,
-                scale: 1,
-                duration: 0.82,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: aiBanner,
-                    start: "top 86%",
-                    once: true
-                }
-            }
-        );
-    }
-
-    // 4. Profile Panel + 2x2 Capability Matrix staggered diagonal wave
+    // 4. Capability Matrix: Profile panel entrance + staggered 4 capability cards + subtle column parallax
     const profilePanel = document.querySelector(".profile-panel");
     if (profilePanel) {
         gsap.fromTo(
             profilePanel,
-            { x: -24, y: 24, autoAlpha: 0 },
+            { y: 34, autoAlpha: 0 },
             {
-                x: 0,
                 y: 0,
                 autoAlpha: 1,
-                duration: 0.82,
+                duration: 0.84,
                 ease: "power3.out",
                 scrollTrigger: {
-                    trigger: profilePanel,
-                    start: "top 85%",
+                    trigger: ".profile-grid",
+                    start: "top 95%",
                     once: true
                 }
             }
@@ -174,50 +127,114 @@ function initScrollChoreography() {
     if (capCards.length) {
         gsap.fromTo(
             capCards,
-            { y: 36, scale: 0.975, autoAlpha: 0 },
+            { y: 40, autoAlpha: 0 },
             {
                 y: 0,
-                scale: 1,
                 autoAlpha: 1,
-                duration: 0.76,
+                duration: 0.78,
                 stagger: 0.1,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: ".capability-grid",
-                    start: "top 84%",
+                    start: "top 95%",
                     once: true
                 }
             }
         );
+
+        // Subtle opposite-column depth parallax while scrolling through capability matrix (desktop only)
+        if (window.matchMedia("(min-width: 1081px)").matches) {
+            const evenCards = capCards.filter((_, i) => i % 2 === 1);
+            gsap.fromTo(
+                evenCards,
+                { yPercent: 4 },
+                {
+                    yPercent: -3,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: ".capability-grid",
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 0.8
+                    }
+                }
+            );
+        }
     }
 
-    // 5. Credentials strip progressive illumination
+    // 5. Restrained Engagement / Service Strip entrance (Capability -> Service culmination)
+    const serviceStrip = document.querySelector(".service-strip");
+    if (serviceStrip) {
+        const serviceCards = [...serviceStrip.querySelectorAll(".service-card")];
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: serviceStrip,
+                start: "top 97%",
+                once: true
+            }
+        });
+        tl.fromTo(
+            serviceStrip,
+            { y: 32, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.74, ease: "power3.out" },
+            0
+        );
+        if (serviceCards.length) {
+            tl.fromTo(
+                serviceCards,
+                { y: 18, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.12, ease: "power2.out" },
+                0.14
+            );
+        }
+    }
+
+    // 6. Credentials strip progressive illumination
     const credItems = [...document.querySelectorAll(".credential-item")];
     if (credItems.length) {
         gsap.fromTo(
             credItems,
-            { y: 18, autoAlpha: 0 },
+            { y: 16, autoAlpha: 0 },
             {
                 y: 0,
                 autoAlpha: 1,
-                duration: 0.56,
+                duration: 0.54,
                 stagger: 0.08,
                 ease: "power2.out",
                 onStart: () => {
                     credItems.forEach((item, idx) => {
-                        window.setTimeout(() => item.classList.add("is-lit"), idx * 90);
+                        window.setTimeout(() => item.classList.add("is-lit"), idx * 85);
                     });
                 },
                 scrollTrigger: {
                     trigger: ".credentials-strip",
-                    start: "top 88%",
+                    start: "top 98%",
                     once: true
                 }
             }
         );
     }
 
-    // 6. Life Section split choreography
+    // 7. Projects section smooth chapter entry (leaves 3D book canvas transforms untouched)
+    const projectsContainer = document.querySelector("#projects > .container");
+    if (projectsContainer) {
+        gsap.fromTo(
+            projectsContainer,
+            { y: 26 },
+            {
+                y: 0,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#projects",
+                    start: "top 95%",
+                    end: "top 45%",
+                    scrub: 0.6
+                }
+            }
+        );
+    }
+
+    // 8. Life Section split horizontal depth glide
     const lifePanel = document.querySelector(".life-panel");
     if (lifePanel) {
         const lifeCopy = lifePanel.querySelector(".life-copy");
@@ -225,29 +242,29 @@ function initScrollChoreography() {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: lifePanel,
-                start: "top 84%",
+                start: "top 95%",
                 once: true
             }
         });
         if (lifeCopy) {
-            tl.fromTo(lifeCopy, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.72, ease: "power3.out" }, 0);
+            tl.fromTo(lifeCopy, { x: -20, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.72, ease: "power3.out" }, 0);
         }
         if (lifeCards.length) {
             tl.fromTo(
                 lifeCards,
                 { x: 24, autoAlpha: 0 },
-                { x: 0, autoAlpha: 1, duration: 0.64, stagger: 0.11, ease: "power3.out" },
-                0.12
+                { x: 0, autoAlpha: 1, duration: 0.64, stagger: 0.12, ease: "power3.out" },
+                0.1
             );
         }
     }
 
-    // 7. Social link grid wave inside Contact
+    // 9. Contact finale social cascade
     const socialCards = [...document.querySelectorAll(".social-link-card")];
     if (socialCards.length) {
         gsap.fromTo(
             socialCards,
-            { y: 20, autoAlpha: 0 },
+            { y: 18, autoAlpha: 0 },
             {
                 y: 0,
                 autoAlpha: 1,
@@ -256,7 +273,7 @@ function initScrollChoreography() {
                 ease: "power2.out",
                 scrollTrigger: {
                     trigger: ".social-link-grid",
-                    start: "top 88%",
+                    start: "top 96%",
                     once: true
                 }
             }
@@ -267,21 +284,15 @@ function initScrollChoreography() {
 }
 
 function bootScrollMotion() {
-    // Mount LeiBox sailing-toc sword chapter navigation
     mountSwordSailingToc([
         { selector: "#hero", label: "剑阁 · 序" },
-        { selector: "#projects", label: "重点作品" },
         { selector: "#about", label: "能力矩阵" },
+        { selector: "#projects", label: "重点作品" },
         { selector: "#life", label: "生活切片" },
         { selector: "#contact", label: "联系" }
     ]);
 
-    // Wait one tick so main.js registers GSAP ScrollTrigger first
-    const run = () => {
-        initCounterElements();
-        initScrollChoreography();
-    };
-
+    const run = () => initScrollFlow();
     if (window.gsap && window.ScrollTrigger) {
         requestAnimationFrame(run);
     } else {

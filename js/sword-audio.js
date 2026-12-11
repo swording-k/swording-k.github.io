@@ -171,11 +171,12 @@ function initSwordAudio() {
     const hoverSelectors = [
         ".nav-link",
         ".capability-card",
+        ".service-card",
+        ".service-cta",
         ".hero-actions .button",
         ".contact-link",
         ".social-link-card",
         ".credential-item",
-        ".orb-mode-btn",
         ".epic-chapter"
     ].join(", ");
 

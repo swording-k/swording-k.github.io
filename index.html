@@ -17,7 +17,7 @@
     <link rel="preload" as="image" href="assets/cinematic/longclaw-hall-v1.webp" type="image/webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@700;900&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/style.css?v=20261127-ink-v3">
     <link rel="stylesheet" href="css/sword-background.css?v=20260724-three-armory-v1">
     <link rel="stylesheet" href="css/cinematic-background.css?v=20261023">
@@ -60,9 +60,9 @@
                 <span>Killian Yang</span>
             </a>
             <ul class="nav-links" aria-label="主导航">
+                <li><a href="#about" class="nav-link">能力</a></li>
                 <li><a href="#projects" class="nav-link">作品</a></li>
                 <li><a href="/blog/" class="nav-link">博客</a></li>
-                <li><a href="#about" class="nav-link">能力</a></li>
                 <li><a href="#contact" class="nav-link">联系</a></li>
             </ul>
             <div class="nav-right">
@@ -81,9 +81,9 @@
 
     <div class="mobile-menu" id="mobileMenu">
         <ul class="mobile-menu-links">
+            <li><a href="#about" class="mobile-menu-link">能力</a></li>
             <li><a href="#projects" class="mobile-menu-link">作品</a></li>
             <li><a href="/blog/" class="mobile-menu-link">博客</a></li>
-            <li><a href="#about" class="mobile-menu-link">能力</a></li>
             <li><a href="#contact" class="mobile-menu-link">联系</a></li>
         </ul>
     </div>
@@ -207,7 +207,7 @@
                 </aside>
             </div>
 
-            <a href="#projects" class="scroll-indicator" aria-label="滚动到作品区">
+            <a href="#about" class="scroll-indicator" aria-label="滚动到能力矩阵">
                 <span>scroll</span>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 5v14M5 12l7 7 7-7"/>
@@ -222,49 +222,6 @@
                     <span class="section-kicker">01 / Capability Matrix</span>
                     <h2 class="section-title">能力矩阵</h2>
                     <p class="section-intro">我更关注从问题定义到产品落地的完整链路：能拆需求，也能写代码；能快速验证，也能沉淀方法。</p>
-                </div>
-
-                <div class="ai-native-banner" data-thinking-orb-stage data-orb-state="thinking">
-                    <div class="ai-orb-column">
-                        <div class="ai-orb-frame ai-orb-interactive" title="划过粒子球或点击切换 AI 内核状态">
-                            <div class="ai-orb-host" id="aiThinkingOrb"></div>
-                        </div>
-                        <span class="ai-orb-meta">
-                            <span class="ai-orb-meta-dot" aria-hidden="true"></span>
-                            <span id="orbStateBadge">THINKING</span>
-                        </span>
-                    </div>
-                    <div class="ai-native-content">
-                        <div class="ai-native-head">
-                            <p class="ai-native-title">AI NATIVE CORE · 180-PARTICLE AGENT ORB</p>
-                            <div class="orb-mode-bar" role="group" aria-label="切换 AI 状态球形态">
-                                <button class="orb-mode-btn" type="button" data-orb-mode="idle" aria-pressed="false">IDLE</button>
-                                <button class="orb-mode-btn is-active" type="button" data-orb-mode="thinking" aria-pressed="true">THINKING</button>
-                                <button class="orb-mode-btn" type="button" data-orb-mode="searching" aria-pressed="false">SEARCHING</button>
-                                <button class="orb-mode-btn" type="button" data-orb-mode="listening" aria-pressed="false">LISTENING</button>
-                                <button class="orb-mode-btn" type="button" data-orb-mode="done" aria-pressed="false">SHIPPED</button>
-                            </div>
-                        </div>
-                        <p class="ai-native-caption" id="orbStateCaption">A01 · 需求拆解、PRD 与产品架构推演中</p>
-                        <div class="ai-telemetry-grid" aria-label="关键工作台维度">
-                            <div class="telemetry-cell">
-                                <strong class="telemetry-value" data-count-to="14" data-count-suffix="+">14+</strong>
-                                <span class="telemetry-label">公开作品与共创</span>
-                            </div>
-                            <div class="telemetry-cell">
-                                <strong class="telemetry-value" data-count-to="4">4</strong>
-                                <span class="telemetry-label">核心能力维度</span>
-                            </div>
-                            <div class="telemetry-cell">
-                                <strong class="telemetry-value" data-count-to="3">3</strong>
-                                <span class="telemetry-label">可切换藏剑兵器</span>
-                            </div>
-                            <div class="telemetry-cell">
-                                <strong class="telemetry-value" data-count-to="100" data-count-suffix="%">100%</strong>
-                                <span class="telemetry-label">AI Native 工作流</span>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="profile-grid">
@@ -322,6 +279,38 @@
 
                 </div>
 
+                <aside class="service-strip reveal" aria-label="对外承接方向与合作预约">
+                    <div class="service-strip-head">
+                        <span class="service-strip-meta">
+                            <span class="service-status-dot" aria-hidden="true"></span>
+                            <span>Engagement · 对外承接方向</span>
+                        </span>
+                        <a class="service-cta" href="#contact" data-cursor-label="INQUIRE">预约交流 ↗</a>
+                    </div>
+                    <div class="service-grid">
+                        <article class="service-card">
+                            <span class="service-index">01 / AI Teaching &amp; Coaching</span>
+                            <h3>AI 教学与实战辅导</h3>
+                            <p>面向个人、青少年与团队的 AI 工具落地与 Vibe Coding 实战辅导，从工作流搭建到做出第一个可运行作品。</p>
+                            <div class="service-tags">
+                                <span>个人 / 青少年</span>
+                                <span>团队内训</span>
+                                <span>Vibe Coding 落地</span>
+                            </div>
+                        </article>
+                        <article class="service-card">
+                            <span class="service-index">02 / Product &amp; Full-Stack Build</span>
+                            <h3>AI 产品原型与全栈应用开发定制</h3>
+                            <p>从需求拆解、PRD 与交互原型，到 Web / iOS / Agent 全栈应用定制与上线交付，快速跑通从 0 到 1。</p>
+                            <div class="service-tags">
+                                <span>产品原型</span>
+                                <span>Web / iOS / Agent</span>
+                                <span>0→1 交付</span>
+                            </div>
+                        </article>
+                    </div>
+                </aside>
+
                 <div class="credentials-strip reveal" aria-label="能力凭证">
             <span class="credentials-kicker">Credentials</span>
             <div class="credentials-line">
@@ -365,19 +354,19 @@
 
                 <div class="project-ledger reveal" aria-label="作品索引">
                     <span><strong>01</strong>FitGenius</span>
-                    <span><strong>02</strong>Atoll · 开源贡献</span>
+                    <span><strong>02</strong>少年创想家 · 官网设计</span>
+                    <span><strong>03</strong>Atoll · 开源贡献</span>
                     <span>MineRadio · iOS 客户端开发</span>
-                    <span><strong>03</strong>WorkIsland · 开源协作</span>
-                    <span><strong>04</strong>MEME lab（怪相馆）</span>
-                    <span>少年创想家 · 官网设计</span>
-                    <span><strong>05</strong>Codex Theme Creator</span>
+                    <span><strong>04</strong>WorkIsland · 开源协作</span>
+                    <span><strong>05</strong>MEME lab（怪相馆）</span>
+                    <span><strong>06</strong>Codex Theme Creator</span>
                     <span>桌面作品集</span>
-                    <span><strong>06</strong>最后的书店</span>
-                    <span><strong>07</strong>电竞天赋检测站</span>
+                    <span><strong>07</strong>最后的书店</span>
+                    <span><strong>08</strong>电竞天赋检测站</span>
                     <span>LoveCourt · 双人互动</span>
-                    <span><strong>08</strong>Codex Pets</span>
-                    <span><strong>09</strong>个人博客</span>
-                    <span><strong>10</strong>AI Job Notes</span>
+                    <span><strong>09</strong>Codex Pets</span>
+                    <span><strong>10</strong>个人博客</span>
+                    <span><strong>11</strong>AI Job Notes</span>
                 </div>
 
                 <div class="featured-project reveal" data-book-category="个人产品">
@@ -429,8 +418,31 @@
 
                 <div class="showcase-rail">
                     <div class="projects-grid">
-                        <article class="project-card atoll-card reveal" data-book-category="开源贡献">
+                        <article class="project-card youngmakers-card reveal" data-book-category="个人产品">
                             <span class="project-number" aria-hidden="true">02</span>
+                            <div class="project-card-head">
+                                <img loading="lazy" decoding="async" src="images/youngmakers-brand.png" alt="少年创想家品牌标志">
+                                <div>
+                                    <span class="project-label">网站设计 · 青少年 AI 教育</span>
+                                    <h3>少年创想家</h3>
+                                </div>
+                            </div>
+                            <p>创业期间为少年创想家制作的公司官网，面向家长展示青少年 AI 教育课程、学员作品与活动。</p>
+                            <div class="project-copy-stack">
+                                <p><strong>设计与实现：</strong>围绕品牌介绍、课程与咨询入口设计网站，结合字符鲨鱼、互动作品、章节转场与响应式布局，呈现公司的品牌与教学理念。</p>
+                            </div>
+                            <div class="project-notes">
+                                <span>品牌官网</span>
+                                <span>交互设计</span>
+                                <span>LeiBox · GSAP</span>
+                            </div>
+                            <div class="project-actions compact">
+                                <a class="button button-primary magnetic" href="https://youngmakers.com.cn/" target="_blank" rel="noreferrer">访问官网</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card atoll-card reveal" data-book-category="开源贡献">
+                            <span class="project-number" aria-hidden="true">03</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/atoll-icon.png" alt="Atoll 应用图标">
                                 <div>
@@ -478,7 +490,7 @@
                         </article>
 
                         <article class="project-card workisland-card reveal" data-book-category="个人产品">
-                            <span class="project-number" aria-hidden="true">03</span>
+                            <span class="project-number" aria-hidden="true">04</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/workisland-icon.png?v=20260816" alt="WorkIsland 应用图标">
                                 <div>
@@ -503,7 +515,7 @@
                         </article>
 
                         <article class="project-card memelab-card reveal" data-book-category="个人产品">
-                            <span class="project-number" aria-hidden="true">04</span>
+                            <span class="project-number" aria-hidden="true">05</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/wechatmemelab-icon.svg" alt="怪相馆（MEME lab）图标">
                                 <div>
@@ -532,30 +544,8 @@
                             </div>
                         </article>
 
-                        <article class="project-card youngmakers-card reveal" data-book-category="个人产品">
-                            <div class="project-card-head">
-                                <img loading="lazy" decoding="async" src="images/youngmakers-brand.png" alt="少年创想家品牌标志">
-                                <div>
-                                    <span class="project-label">网站设计 · 青少年 AI 教育</span>
-                                    <h3>少年创想家</h3>
-                                </div>
-                            </div>
-                            <p>创业期间为少年创想家制作的公司官网，面向家长展示青少年 AI 教育课程、学员作品与活动。</p>
-                            <div class="project-copy-stack">
-                                <p><strong>设计与实现：</strong>围绕品牌介绍、课程与咨询入口设计网站，结合字符鲨鱼、互动作品、章节转场与响应式布局，呈现公司的品牌与教学理念。</p>
-                            </div>
-                            <div class="project-notes">
-                                <span>品牌官网</span>
-                                <span>交互设计</span>
-                                <span>LeiBox · GSAP</span>
-                            </div>
-                            <div class="project-actions compact">
-                                <a class="button button-primary magnetic" href="https://youngmakers.com.cn/" target="_blank" rel="noreferrer">访问官网</a>
-                            </div>
-                        </article>
-
                         <article class="project-card codetheme-card reveal" data-book-category="个人产品">
-                            <span class="project-number" aria-hidden="true">05</span>
+                            <span class="project-number" aria-hidden="true">06</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/codex-theme-creator-icon.png?v=20260722c" alt="Codex Theme Creator 图标">
                                 <div>
@@ -597,7 +587,7 @@
                         </article>
 
                         <article class="project-card lastbook-card reveal" data-book-category="黑客松作品">
-                            <span class="project-number" aria-hidden="true">06</span>
+                            <span class="project-number" aria-hidden="true">07</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/last-bookstore-icon.png?v=20260722" alt="最后的书店图标">
                                 <div>
@@ -623,7 +613,7 @@
                         </article>
 
                         <article class="project-card esports-card reveal" data-book-category="黑客松作品">
-                            <span class="project-number" aria-hidden="true">07</span>
+                            <span class="project-number" aria-hidden="true">08</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/esports-talent-icon.png" alt="电竞天赋检测站图标">
                                 <div>
@@ -673,7 +663,7 @@
                         </article>
 
                         <article class="project-card pet-card reveal" data-book-category="工具与内容">
-                            <span class="project-number" aria-hidden="true">08</span>
+                            <span class="project-number" aria-hidden="true">09</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/codex-buddy-frame.png" alt="Codex Buddy 健身小人桌宠形象">
                                 <div>
@@ -703,7 +693,7 @@
                         </article>
 
                         <article class="project-card blog-card reveal" data-book-category="工具与内容">
-                            <span class="project-number" aria-hidden="true">09</span>
+                            <span class="project-number" aria-hidden="true">10</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/blog-project-icon.svg" alt="个人博客项目图标">
                                 <div>
@@ -731,7 +721,7 @@
                         </article>
 
                         <article class="project-card notes-card reveal" data-book-category="工具与内容">
-                            <span class="project-number" aria-hidden="true">10</span>
+                            <span class="project-number" aria-hidden="true">11</span>
                             <div class="project-card-head">
                                 <img loading="lazy" decoding="async" src="images/ai-job-notes-icon.svg" alt="AI Job Notes 求职笔记图标">
                                 <div>

@@ -1,6 +1,6 @@
 /* =========================================================================
- * Module A: Kunwu Sword Semantic Cursor + Dynamic Hover Label
- * Desktop fine-pointer only; completely disabled on touch / coarse / reduced-motion.
+ * Module A (Refined): Architectural Lancet Sword Cursor + Micro Hover Tag
+ * Minimalist horological / architectural blade aesthetic; desktop fine-pointer only.
  * ========================================================================= */
 
 const fineHoverMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -26,13 +26,10 @@ function resolveSemanticState(target) {
     }
 
     if (target.closest(".weapon-armory, .blade-stage, .armory-weapon")) {
-        return { state: "weapon", label: "SWITCH WEAPON" };
-    }
-    if (target.closest("[data-thinking-orb-stage], .ai-orb-interactive")) {
-        return { state: "orb", label: "SLASH · AI" };
+        return { state: "weapon", label: "SWITCH" };
     }
     if (target.closest("#life-carousel, .life-carousel")) {
-        return { state: "ink", label: "INK · NEXT" };
+        return { state: "ink", label: "NEXT PHOTO" };
     }
     if (target.closest("[data-lightbox-image], [data-lightbox-src], .qr-block")) {
         return { state: "qr", label: "SCAN QR" };
@@ -45,7 +42,10 @@ function resolveSemanticState(target) {
             ".epic-library, .epic-desk, .epic-book, .epic-book-wrap, .epic-book-canvas, .featured-project, .project-card, [data-read], .epic-chapter"
         )
     ) {
-        return { state: "book", label: "READ / OPEN" };
+        return { state: "book", label: "READ" };
+    }
+    if (target.closest(".service-cta, .service-card")) {
+        return { state: "open", label: "INQUIRE" };
     }
     if (
         target.closest(
@@ -56,7 +56,7 @@ function resolveSemanticState(target) {
     }
     if (
         target.closest(
-            'a, button, [role="button"], .nav-link, .sword-toc-link, .sound-toggle, .orb-mode-btn'
+            'a, button, [role="button"], .nav-link, .sword-toc-link, .sound-toggle'
         )
     ) {
         return { state: "open", label: "OPEN" };
@@ -81,8 +81,8 @@ function initSwordCursor() {
     let curY = -120;
     let lastX = -120;
     let lastY = -120;
-    let tilt = -36;
-    let targetTilt = -36;
+    let tilt = -32;
+    let targetTilt = -32;
     let scale = 1;
     let targetScale = 1;
     let visible = false;
@@ -113,7 +113,7 @@ function initSwordCursor() {
         if (!ctx || !canvas) return;
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-        while (trail.length && now - trail[0].t > 210) {
+        while (trail.length && now - trail[0].t > 140) {
             trail.shift();
         }
         if (trail.length < 2) return;
@@ -121,10 +121,10 @@ function initSwordCursor() {
         for (let i = 1; i < trail.length; i++) {
             const p0 = trail[i - 1];
             const p1 = trail[i];
-            const age = (now - p1.t) / 210;
+            const age = (now - p1.t) / 140;
             const life = Math.max(0, 1 - age);
             const ratio = i / trail.length;
-            const alpha = life * ratio * 0.48;
+            const alpha = life * ratio * 0.24;
             if (alpha <= 0.01) continue;
 
             ctx.beginPath();
@@ -132,9 +132,9 @@ function initSwordCursor() {
             ctx.lineTo(p1.x, p1.y);
             ctx.strokeStyle =
                 currentState === "weapon" || currentState === "copy"
-                    ? `rgba(214, 178, 114, ${alpha.toFixed(3)})`
-                    : `rgba(143, 210, 227, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = Math.max(0.6, ratio * 2.2 * life);
+                    ? `rgba(199, 165, 109, ${alpha.toFixed(3)})`
+                    : `rgba(218, 228, 236, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.45, ratio * 1.15 * life);
             ctx.lineCap = "round";
             ctx.stroke();
         }
@@ -144,20 +144,21 @@ function initSwordCursor() {
         rafId = 0;
         if (!mounted) return;
 
-        curX += (pointerX - curX) * 0.42;
-        curY += (pointerY - curY) * 0.42;
-        tilt += (targetTilt - tilt) * 0.18;
-        scale += (targetScale - scale) * 0.24;
-        targetTilt += (-36 - targetTilt) * 0.08;
+        curX += (pointerX - curX) * 0.56;
+        curY += (pointerY - curY) * 0.56;
+        tilt += (targetTilt - tilt) * 0.2;
+        scale += (targetScale - scale) * 0.28;
+        targetTilt += (-32 - targetTilt) * 0.1;
 
         if (bladeEl) {
             bladeEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
         }
 
         if (pillEl) {
-            const flipLeft = curX > window.innerWidth - 190;
-            const offsetX = flipLeft ? -16 : 22;
-            const offsetY = 18;
+            const flipLeft = curX > window.innerWidth - 150;
+            const flipUp = curY > window.innerHeight - 64;
+            const offsetX = flipLeft ? -14 : 16;
+            const offsetY = flipUp ? -26 : 18;
             pillEl.dataset.flip = String(flipLeft);
             pillEl.style.transform = `translate3d(${(curX + offsetX).toFixed(1)}px, ${(curY + offsetY).toFixed(1)}px, 0)`;
         }
@@ -165,10 +166,10 @@ function initSwordCursor() {
         drawTrail(now);
 
         const moving =
-            Math.abs(pointerX - curX) > 0.15 ||
-            Math.abs(pointerY - curY) > 0.15 ||
-            Math.abs(targetTilt - tilt) > 0.15 ||
-            Math.abs(targetScale - scale) > 0.005 ||
+            Math.abs(pointerX - curX) > 0.12 ||
+            Math.abs(pointerY - curY) > 0.12 ||
+            Math.abs(targetTilt - tilt) > 0.12 ||
+            Math.abs(targetScale - scale) > 0.004 ||
             trail.length > 0;
 
         if (visible && moving) {
@@ -202,11 +203,11 @@ function initSwordCursor() {
         const dy = pointerY - lastY;
         const speed = Math.hypot(dx, dy);
 
-        if (speed > 2.2) {
-            const sway = Math.max(-22, Math.min(22, dx * 0.85 + dy * 0.25));
-            targetTilt = -36 + sway;
+        if (speed > 3) {
+            const sway = Math.max(-14, Math.min(14, dx * 0.55 + dy * 0.16));
+            targetTilt = -32 + sway;
             trail.push({ x: pointerX, y: pointerY, t: performance.now() });
-            if (trail.length > 14) trail.shift();
+            if (trail.length > 8) trail.shift();
         }
 
         lastX = pointerX;
@@ -224,19 +225,17 @@ function initSwordCursor() {
 
     function onPointerDown(event) {
         if (!mounted || event.pointerType === "touch") return;
-        targetScale = 0.82;
-        targetTilt = -48;
+        targetScale = 0.88;
+        targetTilt = -40;
 
         if (burstEl) {
             burstEl.style.left = `${event.clientX.toFixed(1)}px`;
             burstEl.style.top = `${event.clientY.toFixed(1)}px`;
             burstEl.classList.remove("is-slashing");
-            // Force restart animation cleanly
             void burstEl.offsetWidth;
             burstEl.classList.add("is-slashing");
         }
 
-        // Copy helper on tel:/mailto: links while preserving default behavior
         const copyLink = event.target instanceof Element
             ? event.target.closest('a[href^="tel:"], a[href^="mailto:"]')
             : null;
@@ -245,11 +244,11 @@ function initSwordCursor() {
             if (raw && navigator.clipboard?.writeText) {
                 navigator.clipboard.writeText(raw).catch(() => {});
                 clearTimeout(flashTimer);
-                applyLabel("copy", "COPIED ✓");
+                applyLabel("copy", "COPIED");
                 flashTimer = window.setTimeout(() => {
                     flashTimer = 0;
                     applyLabel("copy", "COPY");
-                }, 1150);
+                }, 1100);
             }
         }
 
@@ -288,22 +287,21 @@ function initSwordCursor() {
 
         bladeEl = document.createElement("div");
         bladeEl.className = "sword-cursor-blade";
+        // Swiss horological Dauphine lancet blade — faceted cold steel + hairline gold guard
         bladeEl.innerHTML = `
-            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
-                <defs>
-                    <linearGradient id="scBladeGrad" x1="14" y1="1" x2="14" y2="25" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="35%" stop-color="#8fd2e3"/>
-                        <stop offset="76%" stop-color="#c7a56d"/>
-                        <stop offset="100%" stop-color="#8f6b3c"/>
-                    </linearGradient>
-                </defs>
-                <!-- Blade tip sits at top-center (14,1), anchored via CSS origin to pointer hotspot -->
-                <path class="sc-blade-body" d="M14 1.2 L16.7 10.6 L15.2 19.6 L12.8 19.6 L11.3 10.6 Z" fill="url(#scBladeGrad)" stroke="#07080d" stroke-width="0.7" stroke-linejoin="round"/>
-                <path class="sc-blade-ridge" d="M14 2.4 L14 18.8" stroke="#07080d" stroke-width="0.65" opacity="0.55"/>
-                <path class="sc-blade-guard" d="M8.8 19.6 L19.2 19.6" stroke="#c7a56d" stroke-width="1.9" stroke-linecap="round"/>
-                <path class="sc-blade-hilt" d="M14 20.2 L14 25.4" stroke="#d8bb8d" stroke-width="2" stroke-linecap="round"/>
-                <circle class="sc-blade-pommel" cx="14" cy="26.2" r="1.5" fill="#8fd2e3"/>
+            <svg viewBox="0 0 20 30" width="18" height="27" fill="none">
+                <!-- Left bevel (polished cold steel) -->
+                <polygon points="10,0.8 10,21.2 7.7,19.4" fill="#eef2f6"/>
+                <!-- Right bevel (brushed gunmetal) -->
+                <polygon points="10,0.8 12.3,19.4 10,21.2" fill="#8b97a6"/>
+                <!-- Razor centerline highlight -->
+                <line x1="10" y1="1.6" x2="10" y2="20.6" stroke="#ffffff" stroke-width="0.45" opacity="0.65"/>
+                <!-- Architectural hairline crossguard (champagne gold) -->
+                <line x1="5.6" y1="21.4" x2="14.4" y2="21.4" stroke="#c7a56d" stroke-width="1.15" stroke-linecap="square"/>
+                <!-- Slender grip -->
+                <line x1="10" y1="22.1" x2="10" y2="27.8" stroke="#c7a56d" stroke-width="1.15" stroke-linecap="square"/>
+                <!-- Fine diamond counterweight -->
+                <polygon points="10,27.5 11.1,28.6 10,29.7 8.9,28.6" fill="#d8bb8d"/>
             </svg>
         `;
 
