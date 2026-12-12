@@ -807,12 +807,9 @@
                 });
                 picks.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.pick === selectedId)));
 
-                const second = selectedId === "wado-ichimonji";
-                eyebrow.textContent = second ? "SHUSUI / 02" : selectedWeapon.eyebrow.replace("/ 02", "/ 03");
-                name.textContent = second ? "秋水" : selectedWeapon.name;
-                description.textContent = second
-                    ? "索隆的秋水以黑刃闻名。图中这把白柄长刀是和道一文字，承载着他与古伊娜的约定。"
-                    : selectedWeapon.description;
+                eyebrow.textContent = selectedWeapon.eyebrow;
+                name.textContent = selectedWeapon.name;
+                description.textContent = selectedWeapon.description;
                 document.documentElement.dataset.selectedWeapon = selectedWeapon.id;
                 if (persist) persistSelection();
                 if (announce) {
