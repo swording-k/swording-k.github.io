@@ -35,9 +35,6 @@
         if (host === "killian.com.cn" || host === "www.killian.com.cn" || host === "swording-k.github.io") {
             return PRODUCTION_API;
         }
-        if (host === "swording-k-github-io.vercel.app" || host === "baojian-personalweb.vercel.app") {
-            return "/api/blog-engage";
-        }
         if ((host === "localhost" || host === "127.0.0.1") && loc.port === "3000") {
             return "/api/blog-engage";
         }

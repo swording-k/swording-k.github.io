@@ -237,6 +237,17 @@ function initSwordCursor() {
         }
     }
 
+    // An inertial scroll can change the target under a stationary pointer.
+    function refreshHover() {
+        if (!mounted || !visible || pressed || flashTimer) return;
+        pointerTarget = document.elementFromPoint(pointerX, pointerY);
+        const { state, label } = resolveSemanticState(pointerTarget);
+        if (state !== currentState || label !== currentLabel) {
+            applyLabel(state, label);
+            kick();
+        }
+    }
+
     function onPointerMove(event) {
         if (!mounted || event.pointerType === "touch") return;
         if (event.target instanceof Element && event.target.closest("dialog[open]")) {
@@ -385,6 +396,8 @@ function initSwordCursor() {
 
         resizeCanvas();
         window.addEventListener("resize", resizeCanvas, { passive: true });
+        document.addEventListener("scrollend", refreshHover);
+        document.addEventListener("pointerover", refreshHover);
         document.addEventListener("pointermove", onPointerMove, { passive: true });
         document.addEventListener("pointerdown", onPointerDown, { passive: true });
         document.addEventListener("pointerup", onPointerUp, { passive: true });
@@ -399,6 +412,8 @@ function initSwordCursor() {
         if (rafId) cancelAnimationFrame(rafId);
         rafId = 0;
         window.removeEventListener("resize", resizeCanvas);
+        document.removeEventListener("scrollend", refreshHover);
+        document.removeEventListener("pointerover", refreshHover);
         document.removeEventListener("pointermove", onPointerMove);
         document.removeEventListener("pointerdown", onPointerDown);
         document.removeEventListener("pointerup", onPointerUp);

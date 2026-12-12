@@ -203,7 +203,7 @@
         }
 
         gsap.to(".hero-copy", {
-            y: -56,
+            y: -36,
             ease: "none",
             scrollTrigger: {
                 trigger: "#hero",
@@ -214,7 +214,7 @@
         });
 
         gsap.to(".hero-stage", {
-            y: -76,
+            y: -86,
             scale: 1.06,
             ease: "none",
             scrollTrigger: {
@@ -365,7 +365,7 @@
     }
 
     function initActiveNav() {
-        const sections = [...document.querySelectorAll("main section[id]")];
+        const sections = [...document.querySelectorAll("main > section[id]")];
         const links = [...document.querySelectorAll(".nav-link")];
         if (!sections.length || !links.length) return;
 
@@ -379,7 +379,7 @@
             });
 
             links.forEach((link) => {
-                link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+                link.classList.toggle("active", link.getAttribute("href") === (currentId === "essays" ? "/blog/" : `#${currentId}`));
             });
         }
 
@@ -960,7 +960,7 @@
 
             const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
             const lerp = (from, to, progress) => from + ((to - from) * progress);
-            const sectionSelectors = ["#about", "#projects", ".life-section", "#contact"];
+            const sectionSelectors = ["#about", "#engagement", "#projects", "#essays", ".life-section", "#contact"];
             let selectedWeapon = pendingWeapon || getWeapon(
                 document.documentElement.dataset.selectedWeapon
                     || armory.querySelector('[data-slot="center"]')?.dataset.weaponId
@@ -982,7 +982,7 @@
                 const startY = sections[0]?.offsetTop ?? about.offsetTop;
                 const endY = Math.max(contact.offsetTop + contact.offsetHeight - window.innerHeight, startY + 1);
                 const range = endY - startY;
-                const cameraProgress = [0, 0.34, 0.72, 0.88];
+                const cameraProgress = [0, 0.21, 0.38, 0.62, 0.74, 0.88];
                 const stops = sections.map((section, index) => ({
                     scrollProgress: clamp((section.offsetTop - startY) / range, 0, 1),
                     cameraProgress: cameraProgress[index]
@@ -1005,7 +1005,7 @@
                 );
             }
             const heroChrome = heroArtifact.querySelectorAll(
-                ".console-topbar, .console-body, .stage-caption, .blade-aura, .blade-orbit, .blade-hint"
+                ".meridian, .armory-readout, .blade-hint, .light-dust"
             );
 
             const applyStoryCamera = (progress, motionScale, xBias) => {
@@ -1045,8 +1045,8 @@
 
                 const updateHandoff = () => {
                     const progress = clamp(handoffState.progress, 0, 1);
-                    const backgroundPresence = clamp((progress - 0.08) / 0.56, 0, 1);
-                    const showcasePresence = 1 - clamp((progress - 0.12) / 0.5, 0, 1);
+                    const backgroundPresence = clamp((progress - 0.05) / 0.42, 0, 1);
+                    const showcasePresence = 1 - clamp((progress - 0.16) / 0.54, 0, 1);
                     const firstCamera = interpolateCameraStops(selectedWeapon.cameraStops, 0);
                     document.documentElement.style.setProperty("--sword-handoff", progress.toFixed(4));
                     gsap.set(stage, { opacity: backgroundPresence });
@@ -1258,7 +1258,6 @@
             visitEndpoint = "https://api.killian.com.cn/api/visit";
         } else if (
             hostname === "api.killian.com.cn" ||
-            hostname.endsWith(".vercel.app") ||
             ((hostname === "localhost" || hostname === "127.0.0.1") && window.location.port === "3000")
         ) {
             visitEndpoint = "/api/visit";

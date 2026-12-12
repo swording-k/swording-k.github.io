@@ -6,7 +6,7 @@ const main=await readFile(new URL('../js/main.js',import.meta.url),'utf8');
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const code=main.slice(main.indexOf('    function initFootprint()'),main.indexOf('    function init() {'))+'\ninitFootprint();';
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
-function run(fetch,cached,hostname='baojian-personalweb.vercel.app',port='',protocol='https:'){
+function run(fetch,cached,hostname='killian.com.cn',port='',protocol='https:'){
  const nodes=Object.fromEntries(['footprint','footprintCount','footprintLabel','footprintSuffix'].map(id=>[id,{textContent:'',hidden:id==='footprint'&&/id="footprint"[^>]*hidden/.test(html),classList:{add(){},remove(){}}}]));
  const storage=new Map(cached===undefined?[]:[['killian_visit_count',String(cached)]]);let expire;
  vm.runInNewContext(code,{document:{getElementById:id=>nodes[id]},window:{location:{hostname,port,protocol},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}},fetch,AbortController,setTimeout:fn=>(expire=fn,1),clearTimeout(){},Number,console});

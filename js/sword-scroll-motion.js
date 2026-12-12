@@ -1,7 +1,7 @@
 /* =========================================================================
  * Module B (v3): Editorial Scroll Choreography, Staged Illumination &
- * Tactile Spring Press Rebound + 6-Chapter Sword Trail TOC
- *   Hero 剑阁 -> 01 能力矩阵 -> 02 对外承接 -> 03 重点作品 -> 生活切片 -> 04 联系
+ * Tactile Spring Press Rebound + 7-Chapter Sword Trail TOC
+ *   Hero 剑阁 -> 01 能力矩阵 -> 02 对外承接 -> 03 重点作品 -> 近期手记 -> 生活切片 -> 04 联系
  * ========================================================================= */
 
 import { mountSwordSailingToc } from "./leibox/sailing-toc/SwordSailingToc.js";
@@ -53,6 +53,37 @@ function bindTactileInteractions() {
 
 function animateScrollFlow(gsap, ScrollTrigger) {
     const timers = [];
+
+    // Move the engraved dial independently of the exhibit and its hit targets.
+    const dial = document.querySelector(".meridian");
+    const stage = document.querySelector(".hero-stage");
+    const events = new AbortController();
+    if (stage && dial) {
+        const tilt = (property) => gsap.quickTo(dial, property, {
+            duration: 0.75, ease: "power3.out"
+        });
+        const turn = tilt("rotationY");
+        const lift = tilt("rotationX");
+        const spin = tilt("rotation");
+        gsap.set(dial, { x: 0, y: 0, xPercent: -50, yPercent: -50, transformPerspective: 950 });
+        stage.addEventListener("pointermove", (event) => {
+            const bounds = stage.getBoundingClientRect();
+            turn(((event.clientX - bounds.left) / bounds.width - .5) * 19);
+            lift(((event.clientY - bounds.top) / bounds.height - .5) * -15);
+        }, { signal: events.signal, passive: true });
+        stage.addEventListener("pointerleave", () => {
+            turn(0);
+            lift(0);
+        }, { signal: events.signal });
+        let angle = 0;
+        let selected = stage.querySelector('[data-slot="center"]')?.dataset.weaponId;
+        window.addEventListener("weaponchange", ({ detail }) => {
+            if (selected === detail.weapon.id) return;
+            selected = detail.weapon.id;
+            angle += 30;
+            spin(angle);
+        }, { signal: events.signal });
+    }
 
     // 1. Scrubbed chapter-bridge axis hairlines drawing smoothly on scroll
     document.querySelectorAll(".section-bridge-line").forEach((line) => {
@@ -318,6 +349,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
 
     const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
+        events.abort();
         cancelAnimationFrame(refreshFrame);
         timers.forEach((timer) => clearTimeout(timer));
     };
@@ -360,6 +392,7 @@ function bootScrollMotion() {
         { selector: "#about", label: "能力矩阵" },
         { selector: "#engagement", label: "对外承接" },
         { selector: "#projects", label: "重点作品" },
+        { selector: "#essays", label: "近期手记" },
         { selector: "#life", label: "生活切片" },
         { selector: "#contact", label: "联系" }
     ]);

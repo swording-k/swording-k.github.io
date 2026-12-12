@@ -128,7 +128,7 @@
 
 /* -------------------------------------------------------------------------
  * 4. Narrative Page Flow Order
- * Hero -> Capability Matrix -> Engagement -> Selected Work -> Life -> Contact
+ * Hero -> Capability Matrix -> Engagement -> Selected Work -> Essays -> Life -> Contact
  * ------------------------------------------------------------------------- */
 main > .hero { order: 1; }
 main > .about { order: 2; }
@@ -1388,3 +1388,210 @@ html:has(dialog[open]) .sword-cursor-root {
         transform: none !important;
     }
 }
+
+/* The hall. The instrument dial sits behind the moving exhibit. */
+html.sword-hall-home .nav:not(.scrolled) {
+    background: linear-gradient(#08080787, transparent);
+    border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.nav-logo { font:600 22px var(--rom); letter-spacing:-.025em }
+.nav-logo .logo-mark { border:none; background:none; box-shadow:none; width:24px }
+.nav-logo .logo-mark svg { width:26px; height:30px }
+.nav-link { font-size:14px; color:#e3d9c8 }
+.nav-links { gap:clamp(22px,3vw,52px) }
+html.sword-hall-home .hero {
+    padding:96px 0 56px;
+    min-height:100svh;
+    background:linear-gradient(90deg,#070706ad, transparent 68%),
+        linear-gradient(0deg,#070706ba, transparent 30%);
+}
+#hero .hero-layout { width:min(1180px,89%); grid-template-columns: 47% 46%; gap:7%; align-items:center }
+#hero .hero-copy { gap:0; align-content:center }
+#hero .hero-edition { display:flex; align-items:center; gap:16px; margin:0 0 27px }
+#hero .hero-edition::before { content:""; height:1px; width:52px; background:#c6a86c }
+#hero .hero-edition span { font:11px/1.5 var(--type); text-transform:uppercase; letter-spacing:.23em; color:#ecd09a; min-height:0 }
+#hero .hero-title { margin:0 }
+#hero .hero-name-row { display:flex; flex-flow:row nowrap; align-items:center; gap:20px }
+#hero .hero-name-main {
+    font:700 clamp(94px,9.4vw,144px)/1.06 var(--song);
+    letter-spacing:.035em; color:#f7f0dc; background:none; text-shadow:0 6px 32px #090700; filter:none;
+}
+#hero .hero-alias {
+    order:1; align-self:flex-start; margin-top:.8em; padding:6px 3px 4px;
+    writing-mode:vertical-rl; font:600 16px/1 var(--song);
+    letter-spacing:.13em; color:#fff1db; background:#a13923; border-radius:2px;
+    outline:1px solid #f3ba8d88; outline-offset:-3px; transform:rotate(3deg);
+}
+#hero .hero-roman {
+    margin:6px 0 24px; color:#dfc89f; font:italic clamp(44px,4.5vw,72px)/1.04 var(--rom);
+    letter-spacing:-.04em; text-transform:none;
+}
+#hero .hero-name-note { font:16px/1.85 var(--song); color:#d3cdc0; margin:0; letter-spacing:.04em }
+#hero .hero-subtitle { font:600 18px/1.65 var(--song); margin:22px 0 0 }
+#hero .hero-subtitle span { display:inline; font:inherit; color:inherit }
+#hero .hero-actions { margin:28px 0 38px; gap:24px }
+#hero .hero-actions .button { font-size:14px; min-height:48px; padding:0 23px; border-radius:2px }
+#hero .hero-actions .button-primary { background:#e8ce9e; color:#211d17 }
+#hero .hero-actions .button-ghost { border:0; background:none; padding:0; box-shadow:none }
+#hero .hero-actions .button-ghost:hover { color:#ecc680 }
+#hero .hero-dossier { margin:0; width:100%; max-width:500px }
+#hero .hero-dossier>div { min-height:52px; padding:8px 0; grid-template-columns:32px 84px 1fr 30px }
+#hero .hero-dossier .metric-index { color:#c6a66e }
+#hero .hero-dossier .metric-value { font:600 15px var(--song) }
+#hero .hero-dossier .metric-label { font-size:12px; color:#cec5b6 }
+#hero .affiliation-mark { width:30px; height:30px }
+#hero .hero-artifact { position:relative; min-height:0; width:100%; height:clamp(580px,74vh,740px); margin:0; padding:0; overflow:visible }
+#hero .blade-stage { position:absolute; top:0; left:0; width:100%; height:100%; transform:none; translate:none; overflow:visible }
+#hero .meridian {
+    position:absolute; left:50%; top:40%; translate:-50% -50%; width:100%; aspect-ratio:1;
+    pointer-events:none; background:radial-gradient(closest-side,#ebc78720,transparent);
+}
+.meridian img { width:100%; height:100%; display:block }
+#hero .weapon-armory { inset:4% 0 24% }
+#hero .armory-weapon:not([data-slot="center"]) { opacity:.55 }
+#hero .armory-weapon:not([data-slot="center"]):hover { opacity:.94 }
+#hero .armory-weapon[data-slot="center"] img { filter:brightness(1.18) drop-shadow(0 5px 13px #000) drop-shadow(0 0 22px #fff0ce40) }
+#hero .armory-readout {
+    bottom:0; left:9%; right:9%; padding:14px 0 0; align-items:center; grid-template-columns:1fr 1fr; column-gap:16px;
+    justify-content:center; text-align:center; background:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+    text-shadow:0 2px 6px #000;
+}
+#hero .armory-readout p { font:14px/1.7 var(--song); color:#dfd6c7; text-wrap:balance; width:100%; min-width:0 }
+#hero .armory-readout span { color:#e2c893 }
+#hero .blade-hint { bottom:17%; z-index:5; color:#f1ddba; font-size:11px; background:#08080860; text-shadow:0 1px 4px #000 }
+#hero .scroll-indicator { bottom:16px }
+html.sword-hall-home .global-sword-stage { filter:none }
+html.sword-hall-home .sword-camera { opacity:.82 }
+main > .essays { order:4; position:relative; padding:70px 0 100px }
+.essay-heading { display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; border-block:1px solid #d6c09977; padding:22px 0; margin-bottom:32px }
+.essay-heading h2 { font:600 clamp(32px,3vw,52px) var(--song); margin:0 }
+.essay-heading em { font:italic 24px var(--rom); color:#dcbf8b }
+.essay-heading a { margin-left:auto; font-size:14px }
+.essay-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3.25% }
+.essay-strip a { display:block; color:#f3eadb }
+.essay-strip .plate { aspect-ratio:1.78; margin-bottom:22px }
+.essay-strip time { color:#e3c994; font:12px var(--type); letter-spacing:.08em }
+.essay-strip h3 { font:600 23px/1.45 var(--song); margin:12px 0; text-wrap:balance }
+.essay-strip h3 span { white-space:nowrap }
+.essay-strip a:hover h3 { color:#f4d195 }
+.essay-strip p { color:#c5bfb2; font-size:14px; line-height:1.85 }
+html.sword-hall-home #about { background:linear-gradient(180deg,#070706ba, #080a0d88 40%, #080806b8) !important }
+html.sword-hall-home #engagement { background:linear-gradient(#080806b8,#18150fc9 65%,#0b0a09a1) !important }
+#projects { background:linear-gradient(#0b0a09a1, transparent 40%, #0b0a09bb) }
+#essays { background:linear-gradient(#0b0a09bb,#100e0be8 55%,transparent) }
+#about .capability-grid, #engagement .engagement-ledger { background:#100f0c99; backdrop-filter:none; -webkit-backdrop-filter:none }
+#about .card-en, #engagement .engagement-en { color:#d6c19b }
+#about .card-index, #engagement .engagement-num { font-family:var(--rom); font-style:italic }
+#about .capability-card h3, #engagement .engagement-column h3 { font-family:var(--song); font-size:clamp(21px,1.8vw,28px) }
+#about .section-kicker, #engagement .section-kicker, #projects .section-kicker { color:#d7b77e }
+#about .section-header, #projects .section-header { max-width:none; margin-bottom:46px }
+#about .section-intro, #engagement .section-intro { text-wrap:pretty; color:#c9c2b7 }
+#about .section-title, #engagement .section-title, #projects .section-title { font-family:var(--song); font-weight:600 }
+#about .profile-panel { align-self:start }
+#about .life-stage { aspect-ratio:4/4.45 }
+#about .capability-card:hover, #engagement .engagement-column:hover { background-color:#c4a67410 !important }
+.sword-toc-shell { background:#0b0a0799; border:0; box-shadow:none }
+@media(min-width:1024px) {
+    #about .section-header { display:grid; grid-template-columns:1fr 1fr; align-items:end }
+    #about .section-kicker { grid-column:1/-1 }
+    #about .section-intro { max-width:460px; justify-self:end; margin:0 }
+    #about .section-title { margin-bottom:0 }
+    #engagement .engagement-num { font-size:80px }
+    #projects .section-header { display:flex; justify-content:space-between; align-items:baseline }
+}
+@media(max-width:1050px) {
+    #hero .hero-layout { width:91%; gap:4%; grid-template-columns:50% 46% }
+    #hero .hero-name-main { font-size:94px }
+    #hero .hero-subtitle span { display:block; margin:0; font-size:16px }
+    #hero .hero-dossier>div { grid-template-columns:25px 66px 1fr 24px; gap:6px }
+    #hero .hero-dossier .metric-label { font-size:11px }
+    #hero .armory-readout { left:0; right:0 }
+    #hero .weapon-armory { inset:10% 0 30% }
+    #hero .blade-hint { bottom:21% }
+    #hero .hero-artifact { height:565px }
+    #hero .hero-roman { font-size:48px }
+    .essay-strip h3 { font-size:20px }
+}
+@media(max-width:740px) {
+    html.sword-hall-home .hero { padding:95px 0 45px; background:linear-gradient(180deg,#06050586,transparent 58%,#070706ba) }
+    #nav .nav-logo span:last-child { display:inline; font-size:20px }
+    #hero .hero-layout { display:grid; grid-template-columns:1fr; gap:0; width:min(90%,490px) }
+    #hero .hero-copy { display:contents }
+    #hero .hero-edition { margin-bottom:18px }
+    #hero .hero-edition span { font-size:10px }
+    #hero .hero-name-main { font-size:clamp(67px,17vw,88px) }
+    #hero .hero-alias { font-size:13px; margin-top:.36em }
+    #hero .hero-roman { font-size:40px; margin:4px 0 17px }
+    #hero .hero-name-note { display:none }
+    #hero .hero-subtitle { font-size:16px; margin:0 }
+    #hero .hero-subtitle span { display:inline; font-size:inherit }
+    #hero .hero-actions { margin:20px 0 16px }
+    #hero .hero-actions .button { min-height:44px; padding:0 17px }
+    #hero .hero-dossier { order:2; margin-top:26px }
+    #hero .hero-artifact { height:clamp(414px,113vw,510px) }
+    #hero .weapon-armory { inset:5% 0 31% }
+    #hero .meridian { width:min(94%,370px); top:36% }
+    #hero .armory-readout { padding-top:9px }
+    #hero .armory-readout p { font-size:12px }
+    #hero .scroll-indicator, .essay-heading em { display:none }
+    #about .life-stage { aspect-ratio:4/3.5 }
+    .essay-strip { grid-template-columns:1fr; gap:32px }
+    .essay-strip .plate { margin-bottom:12px }
+    #essays { padding-block:40px }
+}
+#hero .armory-readout span { text-align:right; white-space:nowrap }
+#hero .armory-readout strong { text-align:left }
+#hero .armory-readout p { margin-top:3px }
+#hero .blade-hint { display:block }
+.light-dust {
+    position:absolute;
+    inset:1% -6% 21%;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 17% 36%,#ffe0a3 1px,#fad89422 2px,transparent 6px),
+        radial-gradient(circle at 74% 16%,#fffbdc 1px,#ffe3a233 2px,transparent 6px),
+        radial-gradient(circle at 56% 75%,#fdebb7 1px,#ffc65433 2px,transparent 6px),
+        radial-gradient(circle at 73% 63%,#fae6b7 1px,transparent 1.5px),
+        radial-gradient(circle at 18% 93%,#fae6b7 1px,transparent 1.5px),
+        radial-gradient(circle at 44% 17%,#fcdeaa .8px,transparent 1.5px),
+        radial-gradient(circle at 26% 66%,#e7dcb6 1px,transparent 1.5px);
+}
+@media(max-width:1050px) {
+    #hero .armory-readout span { font-size:9px; letter-spacing:.05em }
+    #hero .armory-readout { grid-template-columns: 1.4fr 1fr }
+}
+@media(max-width:740px) {
+    #hero .blade-hint { bottom:21%; font-size:10px }
+    #hero .armory-readout strong { font-size:17px }
+}
+#projects.epic-book-ready .section-header { margin-bottom:18px }
+#projects.epic-book-ready .section-header .section-kicker { display:block; margin:0 0 8px }
+#projects.epic-book-ready .section-header .section-title { font-size:clamp(36px,4.5vw,66px) }
+#projects .epic-library-top p { color:#d5c7ad }
+@media(min-width:1024px) {
+    #projects.epic-book-ready .section-header { flex-direction:row-reverse; align-items:end; border-bottom:1px solid var(--hairline); padding-bottom:20px }
+}
+/* Touch devices use the native scroll timeline only. No wheel or touch listeners. */
+@supports (animation-timeline: scroll()) {
+    @media(prefers-reduced-motion:no-preference) {
+        .mobile-reading .meridian img {
+            animation:dial-pass linear both;
+            animation-timeline:scroll(root);
+            animation-range:0 90svh;
+        }
+        .mobile-reading .light-dust {
+            animation:drift-pass linear both;
+            animation-timeline:scroll(root);
+            animation-range:0 90svh;
+        }
+        .mobile-reading .essay-strip img {
+            animation:print-pass linear both;
+            animation-timeline:view();
+        }
+    }
+}
+@keyframes dial-pass { to { transform:translateY(22px) rotate(32deg) scale(1.06) } }
+@keyframes drift-pass { to { transform:translateY(-72px) } }
+@keyframes print-pass { from { transform:scale(1.1) translateY(-4%) } to { transform:scale(1.1) translateY(4%) } }

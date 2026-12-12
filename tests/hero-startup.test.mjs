@@ -19,9 +19,8 @@ test('hall entrance has no competing GSAP hero timeline or infinite ticker',()=>
 
 test('first paint does not wait for a third-party font stylesheet',async()=>{
   const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
-  const fontLink=html.match(/<link[^>]+fonts\.googleapis\.com\/css2[^>]+>/)?.[0];
-  assert.match(fontLink||'',/media="print"/);
-  assert.match(fontLink||'',/display=optional/);
+  assert.doesNotMatch(html, /<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)/);
+  assert.doesNotMatch(html, /<link[^>]+rel="stylesheet"[^>]+href="https?:/);
 });
 
 test('hall digits use a stable local font and no whole-section entrance filter',async()=>{

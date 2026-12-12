@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240">
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#32312a"/><stop offset="1" stop-color="#6d695b" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="haze">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff"/>
+      <stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m"><rect width="800" height="240" fill="url(#haze)"/></mask>
+    <filter id="ridge" x="-10%" y="-25%" width="120%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".025 .05" numOctaves="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="33" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="bird" d="M0 1Q4 -1 6 4Q8 -2 15 -2Q9 0 6 6Q3 1 0 1Z"/>
+  </defs>
+  <g mask="url(#m)">
+    <circle cx="515" cy="91" r="49" fill="#bc572e" opacity=".9"/>
+    <g filter="url(#ridge)" fill="url(#ink)">
+      <path opacity=".28" d="M0 170 114 113 153 131 200 110 223 119 320 77 350 91 386 85 412 100 450 96 488 112 513 104 568 118 629 71 665 87 695 42 742 66 810 12V159H0Z"/>
+      <path opacity=".4" d="M0 106 89 121 147 106 190 131 261 111 300 119 315 110 361 122 406 110 433 131 483 141 573 127 613 98 633 111 663 87 693 104 753 73 808 55V193H0Z"/>
+      <path opacity=".74" d="M0 95 91 114 140 78 200 107 240 95 290 122 308 120 339 138 374 133 446 162 502 151 573 154 617 129 661 137 713 111 746 117 813 87V197H0Z"/>
+      <path opacity=".94" d="M239 205 354 190 426 187 461 165 482 167 508 155 553 143 574 120 598 113 609 88 632 82 652 100 673 95 701 143 764 146 813 117V224L500 205Z"/>
+      <path d="M48 143 98 123 155 136 192 113 226 145 255 139 293 167 325 159 371 181 425 186 473 202 519 193 603 211 662 174 744 162 812 119V242L0 209Z"/>
+    </g>
+    <g fill="#473b2d">
+      <use href="#bird" transform="translate(364 54) rotate(13)"/>
+      <use href="#bird" transform="translate(393 42) rotate(-12) scale(.82)"/>
+      <use href="#bird" transform="translate(412 58) scale(.6)"/>
+      <use href="#bird" transform="translate(343 64) scale(.53)"/>
+    </g>
+  </g>
+</svg>

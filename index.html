@@ -8,16 +8,13 @@
             document.documentElement.classList.add('mobile-reading');
     </script>
     <title>杨锟 Killian Yang | AI 产品 builder</title>
-    <meta name="description" content="杨锟 Killian Yang 的个人作品集，AI 产品 builder，展示 AI 产品、AI 应用开发、iOS 开发与项目作品。">
+    <meta name="description" content="AI 产品 builder 杨锟 Killian Yang 的手记与个人作品集，记录产品思考、应用开发和项目复盘。">
     <link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <meta name="theme-color" content="#050608">
     <link rel="preload" as="image" href="assets/cinematic/longclaw-hall-v1.webp" type="image/webp" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/style.css?v=20261127-ink-v3">
     <link rel="stylesheet" href="css/sword-background.css?v=20260724-three-armory-v1">
     <link rel="stylesheet" href="css/cinematic-background.css?v=20261023">
@@ -26,7 +23,9 @@
     <link rel="stylesheet" href="css/hero-startup.css?v=1">
     <link rel="stylesheet" href="css/leibox/border-beam.css?v=1">
     <link rel="stylesheet" href="css/leibox/sailing-toc.css?v=2">
-    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=4">
+    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=5">
+    <link rel="stylesheet" href="/js/vendor/lenis.css">
+    <link rel="stylesheet" href="/css/journal.css">
     <noscript><style>.projects.epic-book-pending :is(.project-ledger,.featured-project,.showcase-rail){display:block!important}.projects.epic-book-pending .epic-book-boot{display:none!important}</style></noscript>
 </head>
 <body>
@@ -102,11 +101,7 @@
 
             <div class="hero-layout">
                 <div class="hero-copy">
-                    <p class="eyebrow reveal">AI 产品 builder 个人工作台</p>
-                    <div class="hero-edition reveal" aria-label="站点版本与个人方向">
-                        <span>Personal Site / Issue 2026</span>
-                        <span>AI Product Builder</span>
-                    </div>
+                    <div class="hero-edition reveal"><span>AI Product Builder</span></div>
                     <h1 class="hero-title reveal">
                         <span class="hero-name-row">
                             <span class="hero-name-main">杨锟</span>
@@ -114,19 +109,11 @@
                         </span>
                     </h1>
                     <p class="hero-roman reveal">Killian Yang</p>
-                    <p class="hero-name-note reveal">古有锟铻，亦作昆吾。山出良铁，可铸宝剑；于是「宝剑」，成了锟字之外的另一个名字。</p>
-                    <div class="hero-signal-row reveal" aria-label="核心方向">
-                        <span>AI Product</span>
-                        <span>iOS App</span>
-                        <span>LLM API</span>
-                        <span>Fast Prototype</span>
-                    </div>
-                    <p class="hero-subtitle reveal">
-                        AI 产品 builder<span>从 AI 创意到产品落地，正在产品领域快速成长。</span>
-                    </p>
+                    <p class="hero-name-note reveal">古有锟铻，山出良铁，可铸宝剑。<br>于是「宝剑」，成了锟字之外的另一个名字。</p>
+                    <p class="hero-subtitle reveal">我做 AI 产品。<span>从原型到上线，把想法做成工具。</span></p>
                     <div class="hero-actions reveal">
-                        <a class="button button-primary magnetic spring-press" href="#projects" data-cursor-label="OPEN CASE ↗" data-cursor-state="book">查看作品</a>
-                        <a class="button button-ghost magnetic spring-press" href="/blog/" data-cursor-label="READ ESSAY" data-cursor-state="blog">阅读博客</a>
+                        <a class="button button-primary magnetic spring-press" href="#projects" data-cursor-label="OPEN CASE ↗" data-cursor-state="book">翻阅作品册　↗</a>
+                        <a class="button button-ghost magnetic spring-press" href="/blog/" data-cursor-label="READ ESSAY" data-cursor-state="blog">阅读手记　→</a>
                     </div>
                     <div class="hero-metrics hero-dossier reveal" aria-label="个人关键信息">
                         <div>
@@ -150,10 +137,11 @@
                     </div>
                 </div>
 
-                <aside class="hero-stage hero-console hero-artifact reveal" aria-label="锟铻宝剑个人符号与能力摘要">
+                <aside class="hero-stage hero-console hero-artifact reveal" aria-label="剑阁 · 互动展台">
                     <div class="blade-stage">
                         <div class="blade-aura"></div>
-                        <div class="blade-orbit"></div>
+                        <div class="light-dust" aria-hidden="true"></div>
+                        <div class="meridian" aria-hidden="true"><img src="assets/cinematic/meridian.svg" alt="" width="540" height="540"></div>
                         <div class="weapon-armory" role="listbox" tabindex="0" aria-label="选择个人藏剑">
                             <button class="armory-weapon" type="button" role="option" aria-label="和道一文字" aria-selected="false" data-weapon-id="wado-ichimonji" data-slot="left">
                                 <img src="images/wado-ichimonji-armory-transparent.webp" alt="" draggable="false" decoding="async">
@@ -170,21 +158,7 @@
                             <strong id="armoryName">长爪</strong>
                             <p id="armoryDescription">《权力的游戏》中琼恩·雪诺使用的瓦利利亚钢佩剑。冷灰钢与旧皮革，一把经历过风霜的守誓之剑。</p>
                         </div>
-                        <div class="blade-hint">drag · click · ← →</div>
-                    </div>
-                    <div class="console-topbar artifact-label">
-                        <strong>EXHIBIT // KUNWU</strong>
-                        <span>03 BLADES · INTERACTIVE</span>
-                    </div>
-                    <div class="console-body artifact-spec">
-                        <div class="console-row">
-                            <span>focus</span>
-                            <strong>AI Product / iOS / Agent / 0→1</strong>
-                        </div>
-                    </div>
-                    <div class="stage-caption">
-                        <span>Now crafting</span>
-                        <strong>把 AI 想法打磨成可用、好用、能上线的产品体验。</strong>
+                        <div class="blade-hint">←　拖动切换　→</div>
                     </div>
                 </aside>
             </div>
@@ -212,7 +186,7 @@
                         <div class="profile-caption">
                             <span class="profile-kicker">Portrait / Field Notes</span>
                             <h3>杨锟 / Killian Yang</h3>
-                            <p>中南大学计算机学院信息安全本科。专注 AI 产品方向。</p>
+                            <p>AI 产品 builder，中南大学计算机学院信息安全本科。</p>
                         </div>
                     </article>
 
@@ -675,7 +649,7 @@
                             </div>
                             <div class="project-notes"><span>双人房间</span><span>文字与语音</span><span>Web Demo</span></div>
                             <div class="project-actions compact">
-                                <a class="button button-primary magnetic" href="https://lovecourt-pi.vercel.app/" target="_blank" rel="noreferrer">体验 Demo</a>
+                                <a class="button button-primary magnetic" href="images/book/lovecourt-home.webp" target="_blank" rel="noreferrer">查看产品界面</a>
                             </div>
                         </article>
 
@@ -765,6 +739,28 @@
                 </div>
             </div>
         </section>
+
+        <!-- latest-essays:start -->
+        <section class="essays section-shell" id="essays">
+            <div class="container">
+                <div class="essay-heading"><h2>近期手记</h2><em>Latest Essays</em><a href="/blog/">全部 15 篇　↗</a></div>
+                <div class="essay-strip">
+                <a href="/blog/article/generalist-product-talk/" data-cursor-label="READ ESSAY" data-cursor-state="blog">
+                    <span class="plate" style="view-transition-name:cover-generalist-product-talk"><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-09">2026.12.09</time>
+                    <h3>AI 时代，我为什么<span>越来越</span>相信<span>通才</span>的价值</h3><p>一场产品分享，让我重新思考通才、跨领域学习和个人判断。</p>
+                </a>
+                <a href="/blog/article/high-agency-dan-koe/" data-cursor-label="READ ESSAY" data-cursor-state="blog">
+                    <span class="plate" style="view-transition-name:cover-high-agency-dan-koe"><img src="/blog/assets/plates/high-agency-dan-koe.webp" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-04">2026.12.04</time>
+                    <h3>读完这篇爆火的推文，我更加坚定了 AI 时代该培养什么能力</h3><p>读完 Dan Koe 关于高能动性的文章，我重新想了想职业选择、通才和 AI 带来的不确定性。</p>
+                </a>
+                <a href="/blog/article/ai-education-and-value/" data-cursor-label="READ ESSAY" data-cursor-state="blog">
+                    <span class="plate" style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-02">2026.12.02</time>
+                    <h3>连 AI 都没用明白，怎么就开始卖课了？</h3><p>接触 AI 教培后，我想聊聊什么样的课程值得卖，以及如何教会人解决自己的问题。</p>
+                </a>
+                </div>
+            </div>
+        </section>
+        <!-- latest-essays:end -->
 
         <section class="life-section section-shell" id="life" aria-label="生活切片">
             <div class="container">
@@ -995,8 +991,8 @@
 
     <script>
         const siteScripts = document.documentElement.classList.contains('mobile-reading')
-            ? [] : ['js/gsap.min.js', 'js/ScrollTrigger.min.js'];
-        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1']) {
+            ? [] : ['js/gsap.min.js', 'js/ScrollTrigger.min.js', 'js/vendor/lenis.min.js'];
+        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1-journal']) {
             const script = document.createElement('script');
             script.async = false;
             script.src = src;
@@ -1007,8 +1003,9 @@
     <script type="module" src="js/sword-wake.js?v=2"></script>
     <script type="module" src="js/life-carousel.js?v=4"></script>
     <script type="module" src="js/sword-audio.js?v=3"></script>
-    <script type="module" src="js/sword-cursor.js?v=3"></script>
+    <script type="module" src="js/sword-cursor.js?v=4"></script>
     <script type="module" src="js/sword-ai-native.js?v=2"></script>
-    <script type="module" src="js/sword-scroll-motion.js?v=4"></script></script>
+    <script type="module" src="js/sword-scroll-motion.js?v=5"></script>
+    <script type="module" src="/js/journal-motion.js"></script>
 </body>
 </html>

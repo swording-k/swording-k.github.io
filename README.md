@@ -30,7 +30,7 @@ node --test tests/*.test.mjs
 ```bash
 cd blog
 npm ci        # 首次需要
-npm run build # 重新生成列表页、全部文章页与 rss.xml
+npm run build # 同步首页近期手记，生成列表、文章页与 rss.xml
 ```
 
 ## 代码结构
@@ -67,6 +67,8 @@ npm run build # 重新生成列表页、全部文章页与 rss.xml
 
 - Three.js r160（MIT，`js/vendor/three.LICENSE`）
 - GSAP 3.15 + ScrollTrigger（`js/`）
+- [Lenis 1.3.30](https://github.com/darkroomengineering/lenis)（MIT，`js/vendor/lenis.LICENSE`），由 `js/journal-motion.js` 接入 GSAP 时钟。触屏和减少动态效果模式使用浏览器原生滚动。
+- [LeiBox sailing-toc](https://leibox.pantoria.cn/docs/animations/sailing-toc) 的 Vanilla 版轨道与弹簧算法适配于 `js/leibox/sailing-toc/`。原设计参考 [Emir Ayaz](https://x.com/emirayaz/status/2113414926911881647/video/1)，目录未提供统一授权，保留来源及设计署名。
 - 博客静态构建脚本位于 `blog/`（仅本地构建期使用 `blog/package.json` 依赖）
 
 © 2026 Killian Yang. 页面文案与原创项目素材保留所有权利；第三方仓库和产品链接归各自所有者。

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-270 -270 540 540" fill="none" stroke="#efd198" stroke-width=".7">
+  <defs>
+    <path id="point" fill="#ffe4b0" stroke="none" d="M0-9 1.8-2 8 0 1.8 2 0 9-1.8 2-8 0-1.8-2Z"/>
+    <g id="quadrant">
+      <path d="M0-262V-229M-7-244H7M0-223V-211" opacity=".8"/>
+      <path d="M0-245A245 245 0 0 1 245 0" stroke-dasharray="1 6.697" stroke-width="5" opacity=".56"/>
+      <path d="M0-240A240 240 0 0 1 240 0" stroke-dasharray="1 36.699" stroke-width="11" opacity=".64"/>
+      <use href="#point" y="-245"/>
+      <g transform="rotate(45)">
+        <path d="M0-252V-215" opacity=".75"/>
+        <path d="M0-231 4-224 0-217-4-224Z" fill="#d9b776"/>
+      </g>
+    </g>
+  </defs>
+  <circle r="251" opacity=".35"/><circle r="235" opacity=".7"/>
+  <circle r="224" opacity=".35"/><circle r="195" opacity=".3" stroke-dasharray="1 5"/>
+  <path d="M-222-77A235 235 0 0 1-77-222M222 77A235 235 0 0 1 77 222" stroke-width="1.4"/>
+  <use href="#quadrant"/><use href="#quadrant" transform="rotate(90)"/>
+  <use href="#quadrant" transform="rotate(180)"/><use href="#quadrant" transform="rotate(270)"/>
+  <g opacity=".65"><use href="#point" x="-118" y="-136"/><use href="#point" x="82" y="135"/>
+    <path d="M-88 120h8m-4-4v8M107-93h9m-4.5-4v8"/></g>
+</svg>
