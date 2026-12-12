@@ -1448,25 +1448,64 @@ html.sword-hall-home .hero {
 #hero .hero-artifact { position:relative; min-height:0; width:100%; height:clamp(580px,74vh,740px); margin:0; padding:0; overflow:visible }
 #hero .blade-stage { position:absolute; top:0; left:0; width:100%; height:100%; transform:none; translate:none; overflow:visible }
 #hero .meridian {
-    position:absolute; left:50%; top:40%; translate:-50% -50%; width:100%; aspect-ratio:1;
+    position:absolute; left:50%; top:38%; translate:-50% -50%; width:70%; aspect-ratio:1;
     pointer-events:none; background:radial-gradient(closest-side,#ebc78720,transparent);
 }
 .meridian img { width:100%; height:100%; display:block }
-#hero .weapon-armory { inset:4% 0 24% }
-#hero .armory-weapon:not([data-slot="center"]) { opacity:.55 }
-#hero .armory-weapon:not([data-slot="center"]):hover { opacity:.94 }
+#hero .weapon-armory { inset:4% 0 28%; transform-style:flat }
+#hero .armory-weapon[data-slot="center"] { transform:translate3d(-50%,0,0) rotateY(0) rotateZ(0) scale(1) }
+#hero .armory-weapon[data-slot="left"] { --side:-1 }
+#hero .armory-weapon[data-slot="right"] { --side:1 }
+#hero .armory-weapon:not([data-slot="center"]) {
+    opacity:.76;
+    transform:translate3d(calc(-50% + var(--side) * 103%),0,-65px)
+        rotateY(calc(var(--side) * -19deg)) rotateZ(calc(var(--side) * 3deg)) scale(.56);
+}
+#hero .armory-weapon img { transition:translate .28s ease }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    #hero .armory-weapon:not([data-slot="center"]):hover { opacity:1 }
+    #hero .armory-weapon:not([data-slot="center"]):hover img { translate:0 -12px }
+}
+.armory-switch {
+    position:absolute; z-index:6; top:73%; inset-inline:0; margin-inline:auto;
+    display:flex; align-items:center; justify-content:space-between; width:min(100%,380px);
+    text-shadow:0 1px 5px #000;
+}
+.armory-switch button {
+    min-height:44px; min-width:44px; cursor:pointer; padding:0 5px; border:0;
+    font:600 15px var(--song); color:#c4bdb1; background:none; white-space:nowrap;
+}
+.armory-switch small { font:11px var(--type); margin-right:2px }
+.armory-switch [data-step] { font:26px/1 Georgia,serif; color:#efd09a }
+.armory-switch [aria-pressed="true"], .armory-switch button:is(:hover,:focus-visible) {
+    color:#ffe0a4; text-shadow:0 0 12px #edbc6699;
+    background:linear-gradient(90deg,transparent,#ecc985,transparent) bottom center / 100% 1px no-repeat;
+}
 #hero .armory-weapon[data-slot="center"] img { filter:brightness(1.18) drop-shadow(0 5px 13px #000) drop-shadow(0 0 22px #fff0ce40) }
 #hero .armory-readout {
-    bottom:0; left:9%; right:9%; padding:14px 0 0; align-items:center; grid-template-columns:1fr 1fr; column-gap:16px;
+    top:calc(73% + 44px); bottom:auto; left:6%; right:6%; padding:10px 0 0; align-items:center; grid-template-columns:1fr 1fr; column-gap:16px;
     justify-content:center; text-align:center; background:none; backdrop-filter:none; -webkit-backdrop-filter:none;
     text-shadow:0 2px 6px #000;
 }
 #hero .armory-readout p { font:14px/1.7 var(--song); color:#dfd6c7; text-wrap:balance; width:100%; min-width:0 }
 #hero .armory-readout span { color:#e2c893 }
-#hero .blade-hint { bottom:17%; z-index:5; color:#f1ddba; font-size:11px; background:#08080860; text-shadow:0 1px 4px #000 }
 #hero .scroll-indicator { bottom:16px }
 html.sword-hall-home .global-sword-stage { filter:none }
-html.sword-hall-home .sword-camera { opacity:.82 }
+html.sword-hall-home .sword-camera { grid-template:100% / 100%; align-items:start }
+.sword-flight { position:relative; height:220vh; aspect-ratio:1/2; will-change:transform }
+.sword-flight .cinematic-sword { height:100%; width:100%; filter:brightness(1.14) }
+.sword-reflection { position:absolute; inset:0; mask:center/contain no-repeat; overflow:hidden }
+.sword-reflection i {
+    position:absolute; inset:0; will-change:transform;
+    background:linear-gradient(158deg,transparent 42%,#ffe9ba4d 48%,#fffbe8b0 50%,transparent 54%);
+}
+html.sword-hall-home .blade-sheen, html.sword-hall-home .sword-ghost-layer { display:none }
+@media (max-width:768px), (pointer:coarse), (prefers-reduced-motion:reduce) {
+    html.sword-hall-home .global-sword-stage { display:none }
+    #hero .hero-stage, #hero .blade-stage { perspective:none; transform-style:flat }
+    #hero .armory-switch { background:linear-gradient(90deg,transparent,#070604a6 18% 82%,transparent) }
+    #hero .armory-readout { text-shadow:0 1px 4px black,0 2px 10px black }
+}
 main > .essays { order:4; position:relative; padding:70px 0 100px }
 .essay-heading { display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; border-block:1px solid #d6c09977; padding:22px 0; margin-bottom:32px }
 .essay-heading h2 { font:600 clamp(32px,3vw,52px) var(--song); margin:0 }
@@ -1511,8 +1550,10 @@ html.sword-hall-home #engagement { background:linear-gradient(#080806b8,#18150fc
     #hero .hero-dossier>div { grid-template-columns:25px 66px 1fr 24px; gap:6px }
     #hero .hero-dossier .metric-label { font-size:11px }
     #hero .armory-readout { left:0; right:0 }
-    #hero .weapon-armory { inset:10% 0 30% }
-    #hero .blade-hint { bottom:21% }
+    #hero .weapon-armory { inset:8% 0 32% }
+    #hero .armory-switch { top:69% }
+    #hero .armory-switch button[data-pick] { font-size:14px }
+    #hero .armory-readout { top:calc(69% + 44px) }
     #hero .hero-artifact { height:565px }
     #hero .hero-roman { font-size:21px }
     .essay-strip h3 { font-size:20px }
@@ -1534,9 +1575,10 @@ html.sword-hall-home #engagement { background:linear-gradient(#080806b8,#18150fc
     #hero .hero-actions .button { min-height:44px; padding:0 17px }
     #hero .hero-dossier { order:2; margin-top:26px }
     #hero .hero-artifact { height:clamp(414px,113vw,510px) }
-    #hero .weapon-armory { inset:5% 0 31% }
-    #hero .meridian { width:min(94%,370px); top:36% }
-    #hero .armory-readout { padding-top:9px }
+    #hero .weapon-armory { inset:3% 0 36% }
+    #hero .armory-switch { top:64% }
+    #hero .meridian { width:min(66%,315px); top:33.5% }
+    #hero .armory-readout { top:calc(64% + 44px); padding-top:9px }
     #hero .armory-readout p { font-size:12px }
     #hero .scroll-indicator, .essay-heading em { display:none }
     #about .life-stage { aspect-ratio:4/3.5 }
@@ -1547,7 +1589,6 @@ html.sword-hall-home #engagement { background:linear-gradient(#080806b8,#18150fc
 #hero .armory-readout span { text-align:right; white-space:nowrap }
 #hero .armory-readout strong { text-align:left }
 #hero .armory-readout p { margin-top:3px }
-#hero .blade-hint { display:block }
 .light-dust {
     position:absolute;
     inset:1% -6% 21%;
@@ -1566,7 +1607,6 @@ html.sword-hall-home #engagement { background:linear-gradient(#080806b8,#18150fc
     #hero .armory-readout { grid-template-columns: 1.4fr 1fr }
 }
 @media(max-width:740px) {
-    #hero .blade-hint { bottom:21%; font-size:10px }
     #hero .armory-readout strong { font-size:17px }
 }
 #projects.epic-book-ready .section-header { margin-bottom:18px }
@@ -1606,8 +1646,7 @@ main > .pin-spacer { order:1; width:100%; z-index:0; overflow-anchor:none }
 @media (min-width:769px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
     html.sword-hall-home #about {
         z-index:1; overflow-x:clip;
-        background:linear-gradient(180deg,#080807f7,#0c0c0bd9 42%,#0a0908),
-            url("../assets/cinematic/longclaw-hall-v1.webp") center / cover #090908 !important;
+        background:linear-gradient(180deg,#08080745,#0c0c0b87 42%,#0a0908cc) !important;
         box-shadow:0 -36px 95px #050401a8;
     }
     #about .seam {

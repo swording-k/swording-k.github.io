@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="css/hero-startup.css?v=1">
     <link rel="stylesheet" href="css/leibox/border-beam.css?v=1">
     <link rel="stylesheet" href="css/leibox/sailing-toc.css?v=2">
-    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=6">
+    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=7">
     <link rel="stylesheet" href="/js/vendor/lenis.css">
     <link rel="stylesheet" href="/css/journal.css">
     <noscript><style>.projects.epic-book-pending :is(.project-ledger,.featured-project,.showcase-rail){display:block!important}.projects.epic-book-pending .epic-book-boot{display:none!important}</style></noscript>
@@ -40,7 +40,10 @@
             <div class="sword-ghost"></div>
         </div>
         <div class="sword-camera">
-            <img class="cinematic-sword" data-sword-role="background" src="images/longclaw-screen-used-weathered-v2-transparent.png" alt="" width="853" height="1844" decoding="async">
+            <div class="sword-flight">
+                <img class="cinematic-sword" data-sword-role="background" src="images/longclaw-screen-used-weathered-v2-transparent.png" alt="" width="853" height="1844" decoding="async">
+                <div class="sword-reflection"><i></i></div>
+            </div>
         </div>
         <div class="blade-sheen" aria-hidden="true"></div>
         <div class="sword-atmosphere" aria-hidden="true">
@@ -145,13 +148,13 @@
                         <div class="light-dust" aria-hidden="true"></div>
                         <div class="meridian" aria-hidden="true"><img src="assets/cinematic/meridian.svg" alt="" width="540" height="540"></div>
                         <div class="weapon-armory" role="listbox" tabindex="0" aria-label="选择个人藏剑">
-                            <button class="armory-weapon" type="button" role="option" aria-label="和道一文字" aria-selected="false" data-weapon-id="wado-ichimonji" data-slot="left">
+                            <button class="armory-weapon" type="button" role="option" aria-label="秋水" aria-selected="false" data-weapon-id="wado-ichimonji" data-slot="right">
                                 <img src="images/wado-ichimonji-armory-transparent.webp" alt="" draggable="false" decoding="async">
                             </button>
                             <button class="armory-weapon" type="button" role="option" aria-label="长爪" aria-selected="true" data-weapon-id="wolf-longsword" data-slot="center">
                                 <img class="kunwu-sword-photo" data-sword-role="showcase" src="images/longclaw-screen-used-weathered-v2-transparent.png" alt="" draggable="false" decoding="async">
                             </button>
-                            <button class="armory-weapon" type="button" role="option" aria-label="越王勾践剑" aria-selected="false" data-weapon-id="goujian" data-slot="right">
+                            <button class="armory-weapon" type="button" role="option" aria-label="越王勾践剑" aria-selected="false" data-weapon-id="goujian" data-slot="left">
                                 <img src="images/goujian-armory-transparent.webp" alt="" draggable="false" decoding="async">
                             </button>
                         </div>
@@ -160,7 +163,13 @@
                             <strong id="armoryName">长爪</strong>
                             <p id="armoryDescription">《权力的游戏》中琼恩·雪诺使用的瓦利利亚钢佩剑。冷灰钢与旧皮革，一把经历过风霜的守誓之剑。</p>
                         </div>
-                        <div class="blade-hint">←　拖动切换　→</div>
+                        <div class="armory-switch" role="group" aria-label="切换藏剑" data-cursor-label="切换藏剑">
+                            <button type="button" data-step="-1" aria-label="上一把剑">‹</button>
+                            <button type="button" data-pick="wolf-longsword" aria-pressed="true"><small>01</small> 长爪</button>
+                            <button type="button" data-pick="wado-ichimonji" aria-pressed="false"><small>02</small> 秋水</button>
+                            <button type="button" data-pick="goujian" aria-pressed="false"><small>03</small> 勾践</button>
+                            <button type="button" data-step="1" aria-label="下一把剑">›</button>
+                        </div>
                     </div>
                 </aside>
             </div>
@@ -997,7 +1006,7 @@
     <script>
         const siteScripts = document.documentElement.classList.contains('mobile-reading')
             ? [] : ['js/gsap.min.js', 'js/ScrollTrigger.min.js', 'js/vendor/lenis.min.js'];
-        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1-journal2']) {
+        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1-hall-flight-3']) {
             const script = document.createElement('script');
             script.async = false;
             script.src = src;
@@ -1010,7 +1019,7 @@
     <script type="module" src="js/sword-audio.js?v=3"></script>
     <script type="module" src="js/sword-cursor.js?v=4"></script>
     <script type="module" src="js/sword-ai-native.js?v=2"></script>
-    <script type="module" src="js/sword-scroll-motion.js?v=6"></script>
+    <script type="module" src="js/sword-scroll-motion.js?v=7"></script>
     <script type="module" src="/js/journal-motion.js?v=2"></script>
 </body>
 </html>

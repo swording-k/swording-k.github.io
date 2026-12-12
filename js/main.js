@@ -769,8 +769,15 @@
                 import("./weapon-armory-state.mjs"),
                 import("./weapon-armory-data.mjs")
             ]);
-            const { resolveDrag, resolveStoredWeapon, stepWeapon, STORAGE_KEY } = stateModule;
-            const { WEAPONS, getWeapon } = dataModule;
+            const { resolveDrag, resolveStoredWeapon, STORAGE_KEY } = stateModule;
+            const { getWeapon } = dataModule;
+            // The exhibit order is independent of the legacy asset catalog and saved IDs.
+            const controls = document.querySelector(".armory-switch");
+            const picks = [...controls.querySelectorAll("[data-pick]")];
+            const adjacent = (step) => {
+                const index = picks.findIndex(button => button.dataset.pick === selectedId);
+                return picks[(index + step + picks.length) % picks.length].dataset.pick;
+            };
             const storageKey = STORAGE_KEY || "baojian:selected-weapon";
             let selectedId;
 
@@ -789,23 +796,23 @@
             }
 
             function renderSelection({ persist = true, announce = true } = {}) {
-                const selectedIndex = WEAPONS.findIndex((weapon) => weapon.id === selectedId);
                 const selectedWeapon = getWeapon(selectedId);
-
+                const nextId = adjacent(1);
                 options.forEach((option) => {
-                    const optionIndex = WEAPONS.findIndex((weapon) => weapon.id === option.dataset.weaponId);
-                    const slot = optionIndex === selectedIndex
-                        ? "center"
-                        : optionIndex === ((selectedIndex + 1) % WEAPONS.length)
-                            ? "right"
-                            : "left";
+                    const id = option.dataset.weaponId;
+                    const slot = id === selectedId ? "center" : id === nextId ? "right" : "left";
                     option.dataset.slot = slot;
                     option.setAttribute("aria-selected", String(slot === "center"));
+                    option.dataset.cursorLabel = slot === "center" ? "DRAG / SWITCH" : "切换至" + option.ariaLabel;
                 });
+                picks.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.pick === selectedId)));
 
-                eyebrow.textContent = selectedWeapon.eyebrow;
-                name.textContent = selectedWeapon.name;
-                description.textContent = selectedWeapon.description;
+                const second = selectedId === "wado-ichimonji";
+                eyebrow.textContent = second ? "SHUSUI / 02" : selectedWeapon.eyebrow.replace("/ 02", "/ 03");
+                name.textContent = second ? "秋水" : selectedWeapon.name;
+                description.textContent = second
+                    ? "索隆的秋水以黑刃闻名。图中这把白柄长刀是和道一文字，承载着他与古伊娜的约定。"
+                    : selectedWeapon.description;
                 document.documentElement.dataset.selectedWeapon = selectedWeapon.id;
                 if (persist) persistSelection();
                 if (announce) {
@@ -822,45 +829,45 @@
                 renderSelection();
             }
 
-            let dragging = false;
+            let pointerId = null;
             let startX = 0;
             let startTime = 0;
             let dragDistance = 0;
-            let lastDragAt = 0;
+            let moved = false;
 
             armory.addEventListener("pointerdown", (event) => {
                 if (event.button !== undefined && event.button !== 0) return;
-                dragging = true;
+                if (pointerId !== null || !event.isPrimary) return;
+                pointerId = event.pointerId;
+                moved = false;
                 startX = event.clientX;
                 startTime = performance.now();
                 dragDistance = 0;
-                armory.classList.add("is-dragging");
-                armory.setPointerCapture?.(event.pointerId);
+                // Capture on the original button so a tap still dispatches its native click.
+                event.target.setPointerCapture(pointerId);
             });
 
             armory.addEventListener("pointermove", (event) => {
-                if (!dragging) return;
+                if (event.pointerId !== pointerId) return;
                 dragDistance = event.clientX - startX;
+                if (!moved && Math.abs(dragDistance) <= 5) return;
+                moved = true;
+                armory.classList.add("is-dragging");
                 armory.style.setProperty("--armory-drag", `${dragDistance * 0.42}px`);
-                if (Math.abs(dragDistance) > 5) event.preventDefault();
             });
 
             function settleDrag(event) {
-                if (!dragging) return;
-                dragging = false;
+                if (event.pointerId !== pointerId) return;
+                pointerId = null;
+                if (!moved) return;
                 armory.classList.remove("is-dragging");
-                if (event?.pointerId !== undefined) armory.releasePointerCapture?.(event.pointerId);
                 const elapsed = Math.max(performance.now() - startTime, 1);
                 const direction = resolveDrag({
                     distance: dragDistance,
-                    width: armory.getBoundingClientRect().width,
+                    width: armory.offsetWidth,
                     velocity: dragDistance / elapsed
                 });
-                if (direction !== 0) {
-                    selectedId = stepWeapon(selectedId, direction);
-                    renderSelection();
-                    lastDragAt = Date.now();
-                }
+                if (event.type === "pointerup" && direction) selectWeapon(adjacent(direction));
 
                 if (window.gsap && !prefersReducedMotion) {
                     window.gsap.to(armory, {
@@ -880,17 +887,24 @@
             armory.addEventListener("lostpointercapture", settleDrag);
 
             options.forEach((option) => {
-                option.addEventListener("click", () => {
-                    if (Date.now() - lastDragAt < 260) return;
+                option.addEventListener("click", (event) => {
+                    if (event.detail && moved) return;
                     selectWeapon(option.dataset.weaponId);
                 });
             });
 
-            armory.addEventListener("keydown", (event) => {
+            controls.addEventListener("click", (event) => {
+                const button = event.target.closest("button");
+                if (button) selectWeapon(button.dataset.pick || adjacent(Number(button.dataset.step)));
+            });
+
+            document.addEventListener("keydown", (event) => {
                 if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+                if (event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey) return;
+                if (event.target !== document.body && !heroStage.contains(event.target)) return;
+                if (document.getElementById("about").getBoundingClientRect().top < innerHeight * .86) return;
                 event.preventDefault();
-                selectedId = stepWeapon(selectedId, event.key === "ArrowRight" ? 1 : -1);
-                renderSelection();
+                selectWeapon(adjacent(event.key === "ArrowRight" ? 1 : -1));
             });
 
             renderSelection({ persist: false });
@@ -901,18 +915,20 @@
 
     // --- Global Sword Cinematic Background ---
     async function initGlobalSwordCinematic() {
-        if (prefersReducedMotion || !hasGsap) return;
+        if (!hasGsap) return;
 
         const stage = document.querySelector(".global-sword-stage");
         const camera = stage?.querySelector(".sword-camera");
         const sword = stage?.querySelector('[data-sword-role="background"]');
-        const ghost = stage?.querySelector(".sword-ghost");
+        const flight = stage?.querySelector(".sword-flight");
+        const reflection = stage?.querySelector(".sword-reflection");
+        const glint = reflection?.firstElementChild;
         const armory = document.querySelector(".weapon-armory");
         const hero = document.getElementById("hero");
         const about = document.getElementById("about");
         const contact = document.getElementById("contact");
         const heroArtifact = document.querySelector(".hero-artifact");
-        if (!stage || !camera || !sword || !ghost || !armory || !hero || !about || !contact || !heroArtifact) return;
+        if (!stage || !camera || !sword || !flight || !glint || !armory || !hero || !about || !contact || !heroArtifact) return;
 
         let pendingWeapon = null;
         let applyWeaponSelection = null;
@@ -926,8 +942,7 @@
         try {
             const {
                 interpolateCameraStops,
-                interpolateHandoffCamera,
-                interpolateIntegrationCamera
+                interpolateHandoffCamera
             } = await import("./sword-integration-camera.mjs");
             const { getWeapon } = await import("./weapon-armory-data.mjs");
             const gsap = window.gsap;
@@ -946,7 +961,7 @@
                 selectedWeapon = getWeapon(weapon?.id);
                 sword.src = selectedWeapon.image;
                 sword.dataset.weaponId = selectedWeapon.id;
-                ghost.style.backgroundImage = `url("${selectedWeapon.image}")`;
+                reflection.style.maskImage = `url("${selectedWeapon.image}")`;
             };
             applyWeaponSelection(selectedWeapon);
 
@@ -981,12 +996,14 @@
                 );
             }
             const heroChrome = heroArtifact.querySelectorAll(
-                ".armory-readout, .blade-hint"
+                ".armory-readout, .armory-switch"
             );
 
             const applyStoryCamera = (progress, motionScale, xBias) => {
                 const cam = interpolateCameraStops(selectedWeapon.cameraStops, progress);
-                gsap.set(sword, {
+                if (progress <= 0) return;
+                gsap.set(flight, {
+                    rotationX: 0, rotationY: 0,
                     xPercent: (cam.xPercent * motionScale) + xBias,
                     yPercent: cam.yPercent * motionScale,
                     scale: 1 + ((cam.scale - 1) * motionScale),
@@ -998,15 +1015,13 @@
 
             const mm = gsap.matchMedia();
             mm.add({
-                desktop: "(min-width: 761px)",
-                mobile: "(max-width: 760px)"
+                desktop: "(min-width: 769px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+                mobile: "(min-width: 769px) and (max-width: 1024px)"
             }, (context) => {
+                if (!context.conditions.desktop) return;
                 const isMobile = context.conditions.mobile;
                 const motionScale = isMobile ? 0.72 : 1;
                 const xBias = isMobile ? 8 : 0;
-                const startPose = isMobile
-                    ? { xPercent: 48, yPercent: -23, scale: 0.22, rotation: 0 }
-                    : { xPercent: 37, yPercent: -29, scale: 0.27, rotation: 0 };
                 const handoffState = { progress: 0 };
                 const storyState = { progress: 0 };
                 let sectionStops = buildSwordSectionStops();
@@ -1015,35 +1030,63 @@
                     .filter(Boolean)
                     .sort((a, b) => a.offsetTop - b.offsetTop)[0] || about;
 
-                document.documentElement.style.setProperty("--sword-handoff", "0");
-                gsap.set(stage, { opacity: 0 });
-                gsap.set(sword, { ...startPose, opacity: 0, force3D: true });
-
+                // Read layout only on refresh. Transforms on the pinned hero must not
+                // change the starting point when scrolling backwards or resizing.
+                let origin;
+                function measureOrigin() {
+                    let x = armory.offsetWidth / 2;
+                    let y = armory.offsetHeight / 2;
+                    for (let el = armory; el && el !== hero; el = el.offsetParent) {
+                        x += el.offsetLeft;
+                        y += el.offsetTop;
+                    }
+                    origin = {
+                        x: 100 * (x - innerWidth / 2) / flight.offsetWidth,
+                        y: 100 * (y + innerHeight - hero.offsetHeight) / flight.offsetHeight - 50,
+                        scale: Math.min(armory.offsetHeight, armory.offsetWidth * .44 * 2.12) / flight.offsetHeight
+                    };
+                }
+                measureOrigin();
+                gsap.set(flight, { transformPerspective: 1600, force3D: true });
+                const smooth = value => {
+                    const t = clamp(value, 0, 1);
+                    return t * t * (3 - 2 * t);
+                };
                 const updateHandoff = () => {
                     const progress = clamp(handoffState.progress, 0, 1);
-                    const backgroundPresence = clamp((progress - 0.05) / 0.42, 0, 1);
-                    const showcasePresence = 1 - clamp((progress - 0.16) / 0.54, 0, 1);
-                    const firstCamera = interpolateCameraStops(selectedWeapon.cameraStops, 0);
-                    document.documentElement.style.setProperty("--sword-handoff", progress.toFixed(4));
-                    gsap.set(stage, { opacity: backgroundPresence });
-                    gsap.set(armory, { opacity: showcasePresence });
-                    gsap.set(heroChrome, { opacity: 1 - clamp(progress / 0.82, 0, 1) });
-                    const handoffPose = isMobile
-                        ? {
-                            xPercent: lerp(startPose.xPercent, (firstCamera.xPercent * motionScale) + xBias, progress),
-                            yPercent: lerp(startPose.yPercent, firstCamera.yPercent * motionScale, progress),
-                            scale: lerp(startPose.scale, 1 + ((firstCamera.scale - 1) * motionScale), progress),
-                            rotation: lerp(startPose.rotation, firstCamera.rotation * motionScale, progress),
-                            opacity: firstCamera.opacity
-                        }
-                        : interpolateHandoffCamera(progress, selectedWeapon.cameraStops);
-                    gsap.set(sword, {
-                        xPercent: handoffPose.xPercent,
-                        yPercent: handoffPose.yPercent,
-                        scale: handoffPose.scale,
-                        rotation: handoffPose.rotation,
-                        opacity: backgroundPresence * Math.max(handoffPose.opacity, firstCamera.opacity * 0.72),
-                        force3D: true
+                    const reveal = smooth(progress / .09);
+                    const push = smooth((progress - .055) / .49);
+                    const settle = smooth((progress - .54) / .46);
+                    const depth = push * (1 - settle);
+                    const first = selectedWeapon.cameraStops[0].camera;
+                    const handoffPose = isMobile ? {
+                        xPercent: first.xPercent * motionScale + xBias,
+                        yPercent: first.yPercent * motionScale,
+                        scale: lerp(1, first.scale, motionScale),
+                        rotation: first.rotation * motionScale
+                    } : interpolateHandoffCamera(progress, selectedWeapon.cameraStops);
+                    const bronze = selectedWeapon.id === "goujian";
+                    // The bronze exhibit is point-up. Track its lower grip instead.
+                    const focus = bronze ? -.59 : .105;
+                    const x = lerp(origin.x, 0, push);
+                    const y = lerp(origin.y, focus * 100, push);
+                    const scale = lerp(origin.scale, isMobile ? 1.18 : 1.46, push);
+                    stage.style.setProperty("--sword-handoff", progress.toFixed(4));
+                    stage.style.opacity = reveal;
+                    armory.style.opacity = 1 - reveal;
+                    const inactive = progress >= .09;
+                    if (heroArtifact.inert !== inactive) heroArtifact.inert = inactive;
+                    heroChrome.forEach(el => { el.style.opacity = 1 - smooth(progress / .18); });
+                    glint.style.transform = `translate3d(0,${(bronze ? 1 : -1) * (72 - 113 * progress)}%,0)`;
+                    reflection.style.opacity = depth;
+                    gsap.set(flight, {
+                        xPercent: lerp(x, handoffPose.xPercent, settle),
+                        yPercent: lerp(y, handoffPose.yPercent, settle),
+                        scale: lerp(scale, handoffPose.scale, settle),
+                        rotation: -9 * depth + handoffPose.rotation * settle,
+                        rotationY: 24 * depth,
+                        rotationX: (bronze ? 12 : -12) * depth,
+                        opacity: lerp(1, first.opacity, settle)
                     });
                 };
 
@@ -1054,9 +1097,14 @@
                     scrollTrigger: {
                         id: "sword-handoff",
                         trigger: hero,
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: 0.72,
+                        start: () => about.offsetTop - innerHeight,
+                        end: () => about.offsetTop,
+                        scrub: true,
+                        onRefresh: () => {
+                            measureOrigin();
+                            updateHandoff();
+                            applyStoryCamera(mapSwordSectionProgress(storyState.progress, sectionStops), motionScale, xBias);
+                        },
                         invalidateOnRefresh: true
                     }
                 });
@@ -1075,7 +1123,7 @@
                         start: "top top",
                         endTrigger: contact,
                         end: "bottom bottom",
-                        scrub: 0.9,
+                        scrub: true,
                         onRefresh: () => {
                             sectionStops = buildSwordSectionStops();
                         },
@@ -1105,14 +1153,15 @@
                 }
 
                 updateHandoff();
+                applyStoryCamera(mapSwordSectionProgress(storyState.progress, sectionStops), motionScale, xBias);
 
                 return () => {
                     handoffTween.kill();
                     storyTween.kill();
                     pointerTween?.kill();
                     window.removeEventListener("pointermove", handlePointer);
-                    gsap.set([...heroChrome, armory, stage, sword, camera], { clearProps: "all" });
-                    document.documentElement.style.removeProperty("--sword-handoff");
+                    heroArtifact.inert = false;
+                    gsap.set([...heroChrome, armory, stage, flight, camera, glint], { clearProps: "all" });
                 };
             });
         } catch (error) {

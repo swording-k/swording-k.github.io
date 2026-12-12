@@ -59,7 +59,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         const turn = tilt("rotationY");
         const lift = tilt("rotationX");
         const spin = tilt("rotation");
-        gsap.set(dial, { x: 0, y: 0, xPercent: -50, yPercent: -50, transformPerspective: 950 });
+        gsap.set(dial, { transformPerspective: 950 });
         stage.addEventListener("pointermove", (event) => {
             const bounds = stage.getBoundingClientRect();
             turn(((event.clientX - bounds.left) / bounds.width - .5) * 19);
@@ -89,9 +89,9 @@ function animateScrollFlow(gsap, ScrollTrigger) {
             refreshPriority: 1
         }
     });
-    exit.to(".hero-layout", { scale: .74, yPercent: -17, opacity: 0, transformOrigin: "50% 33%" }, 0)
+    exit.to(".hero-layout", { scale: .74, yPercent: -17, opacity: 0, duration: .40, transformOrigin: "50% 33%" }, .08)
         .to(".hero-copy", { yPercent: -10 }, 0)
-        .to(".meridian img", { rotation: 172, scale: 2.08, yPercent: 20 }, 0)
+        .to(".meridian img", { rotation: 55, scale: .68, yPercent: -8, duration: .48 }, 0)
         .to(".light-dust", { scale: 1.8, y: -95, x: 40 }, 0)
         .to(".scroll-indicator", { opacity: 0, duration: .12 }, 0)
         .fromTo(".seam i", { xPercent: -100 }, { xPercent: 300 }, 0);
