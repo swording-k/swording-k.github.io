@@ -101,12 +101,11 @@
                 closeMenu();
 
                 const navHeight = nav?.offsetHeight || 0;
-                const top = target.getBoundingClientRect().top + window.scrollY - navHeight + 1;
+                const top = targetId === "#hero" ? 0 : target.getBoundingClientRect().top + window.scrollY - navHeight + 1;
 
-                window.scrollTo({
-                    top,
-                    behavior: prefersReducedMotion ? "auto" : "smooth"
-                });
+                const request = new CustomEvent("hall-navigate", { detail: top, cancelable: true });
+                if (!window.dispatchEvent(request)) return;
+                window.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" });
             });
         });
     }
@@ -201,29 +200,6 @@
             ease: "sine.inOut"
         });
         }
-
-        gsap.to(".hero-copy", {
-            y: -36,
-            ease: "none",
-            scrollTrigger: {
-                trigger: "#hero",
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.8
-            }
-        });
-
-        gsap.to(".hero-stage", {
-            y: -86,
-            scale: 1.06,
-            ease: "none",
-            scrollTrigger: {
-                trigger: "#hero",
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.8
-            }
-        });
 
         // Layered section-header / capability / life choreography is owned by js/sword-scroll-motion.js.
 
@@ -1005,7 +981,7 @@
                 );
             }
             const heroChrome = heroArtifact.querySelectorAll(
-                ".meridian, .armory-readout, .blade-hint, .light-dust"
+                ".armory-readout, .blade-hint"
             );
 
             const applyStoryCamera = (progress, motionScale, xBias) => {

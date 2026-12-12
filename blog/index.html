@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <!-- Opt in before external stylesheets arrive on a cold navigation. -->
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="AI 产品思考、项目复盘、个人 IP 搭建与应用开发记录。">
   <title>文章 | Killian 的 AI 产品手记</title>
@@ -10,14 +12,14 @@
   <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml">
   <link rel="stylesheet" href="/js/vendor/lenis.css">
   <link rel="stylesheet" href="/css/journal.css">
-  <link rel="stylesheet" href="/blog/style.css?v=20261212">
+  <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 
-  <script type="module" src="/blog/assets/journal.js"></script>
-  <script type="module" src="/js/journal-motion.js"></script>
+  <script type="module" src="/blog/assets/journal.js?v=2"></script>
+  <script type="module" src="/js/journal-motion.js?v=2"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -64,17 +66,17 @@
     </div>
   </div>
   <output class="result-count" aria-live="polite"></output>
-  <div class="entries" data-layout="shelf"><article class="post-card" data-lead hidden data-category="Personal IP" data-tags="AI 个人IP">
+  <div class="entries" data-layout="shelf"><article class="post-card" data-lead hidden data-category="Personal IP" data-tags="AI,个人IP">
   <a href="/blog/article/generalist-product-talk/"><span class="plate"><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>个人成长</span><time datetime="2026-12-09">2026.12.09</time><span>7 分钟</span></div><h2>AI 时代，我为什么越来越相信通才的价值</h2><p>一场产品分享，让我重新思考通才、跨领域学习和个人判断。</p></div>
   </a>
 </article>
-<article class="post-card" data-category="Product Notes" data-tags="AI 个人IP">
+<article class="post-card" data-category="Product Notes" data-tags="AI,个人IP">
   <a href="/blog/article/high-agency-dan-koe/"><span class="plate" style="view-transition-name:cover-high-agency-dan-koe"><img src="/blog/assets/plates/high-agency-dan-koe.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-12-04">2026.12.04</time><span>7 分钟</span></div><h2>读完这篇爆火的推文，我更加坚定了 AI 时代该培养什么能力</h2><p>读完 Dan Koe 关于高能动性的文章，我重新想了想职业选择、通才和 AI 带来的不确定性。</p></div>
   </a>
 </article>
-<article class="post-card" data-category="Personal IP" data-tags="AI 个人IP">
+<article class="post-card" data-category="Personal IP" data-tags="AI,个人IP">
   <a href="/blog/article/ai-education-and-value/"><span class="plate" style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>个人成长</span><time datetime="2026-12-02">2026.12.02</time><span>4 分钟</span></div><h2>连 AI 都没用明白，怎么就开始卖课了？</h2><p>接触 AI 教培后，我想聊聊什么样的课程值得卖，以及如何教会人解决自己的问题。</p></div>
   </a>
@@ -89,7 +91,7 @@
     <div class="post-copy"><div class="post-meta"><span>项目复盘</span><time datetime="2026-11-18">2026.11.18</time><span>5 分钟</span></div><h2>财富自由，是年轻人首先需要关注的事</h2><p>听《财富自由革命之路》时，我开始重新思考财富自由、宏观经济和属于当下的机会。</p></div>
   </a>
 </article>
-<article class="post-card" data-category="Product Notes" data-tags="AI 自媒体">
+<article class="post-card" data-category="Product Notes" data-tags="AI,自媒体">
   <a href="/blog/article/magpie-aihot-token-freedom/"><span class="plate" style="view-transition-name:cover-magpie-aihot-token-freedom"><img src="/blog/assets/magpie-aihot-token-freedom/cover.png" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-11-15">2026.11.15</time><span>8 分钟</span></div><h2>这样搭配，轻松实现 Token 自由：Magpie + AIHOT</h2><p>把常用模型来源接进 Magpie 统一管理，再用 AIHOT 的 Token 羊毛页面找免费额度；这套搭配对个人开发者意味着什么，边界和风险在哪。</p></div>
   </a>
@@ -99,7 +101,7 @@
     <div class="post-copy"><div class="post-meta"><span>项目复盘</span><time datetime="2026-11-04">2026.11.04</time><span>6 分钟</span></div><h2>原来真的有 API 小偷啊……这次疑似让我碰上了</h2><p>一把留在公开 Git 历史里的旧 Key，一夜之间出现集中异常调用。我顺着账单和日志，查到了叫 LLMjacking 的生意。</p></div>
   </a>
 </article>
-<article class="post-card" data-category="AI Product" data-tags="AI 自媒体">
+<article class="post-card" data-category="AI Product" data-tags="AI,自媒体">
   <a href="/blog/article/workisland/"><span class="plate" style="view-transition-name:cover-workisland"><img src="/blog/assets/plates/workisland.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>AI 产品</span><time datetime="2026-08-16">2026.08.16</time><span>4 分钟</span></div><h2>agent 时代的工作台：把 Mac 的刘海，变成 AI 智能体的「灵动岛」</h2><p>Mac 刘海变灵动岛，15+ AI 编程助手后台状态一屏掌控——只在需要你时才打断你。开源、本地优先、隐私底线。</p></div>
   </a>
@@ -109,7 +111,7 @@
     <div class="post-copy"><div class="post-meta"><span>AI 产品</span><time datetime="2026-08-14">2026.08.14</time><span>7 分钟</span></div><h2>当 Agent 变成“插件市场”：DeepSeek Harness 到底特别在哪</h2><p>DeepSeek 把 Agent 的每一块能力都做成可插拔的“积木”，开源、能自己改。它不一定跑得最快，但很可能是最“你能管得住”的那一个。</p></div>
   </a>
 </article>
-<article class="post-card" data-category="Personal IP" data-tags="个人IP 自媒体">
+<article class="post-card" data-category="Personal IP" data-tags="个人IP,自媒体">
   <a href="/blog/article/national-fitness-plan-thoughts/"><span class="plate" style="view-transition-name:cover-national-fitness-plan-thoughts"><img src="/blog/assets/plates/national-fitness-plan-thoughts.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>个人成长</span><time datetime="2026-07-24">2026.07.24</time><span>5 分钟</span></div><h2>国务院刚发的全民健身计划，我健身两年的一些真心话</h2><p>《全民健身计划(2026—2030年)》写进十五五，我举双手赞成——因为我自己已经健身两年，也早就开始转向更科学的生活方式了。</p></div>
   </a>

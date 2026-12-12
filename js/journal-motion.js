@@ -3,8 +3,15 @@ function startMotion() {
     const { gsap, ScrollTrigger, Lenis } = window;
     if (!gsap || !ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
+    // ScrollTrigger temporarily seeks to zero while rebuilding its media contexts.
+    // Preserve the reader's position when re-enabling motion or changing pointer mode.
+    let previousY;
+    gsap.addEventListener("matchMediaInit", () => { previousY = window.scrollY; });
+    gsap.addEventListener("matchMedia", () => {
+        if (previousY && !window.scrollY) window.scrollTo({ top: previousY, behavior: "instant" });
+    });
     const motion = gsap.matchMedia();
-    motion.add("(pointer:fine) and (min-width: 900px) and (prefers-reduced-motion:no-preference)", () => {
+    motion.add("(pointer:fine) and (min-width: 769px) and (prefers-reduced-motion:no-preference)", () => {
         if (!Lenis) return;
         const scroll = new Lenis({
             lerp: 0.14,
@@ -12,10 +19,17 @@ function startMotion() {
             virtualScroll: () => !document.querySelector("dialog[open], .quote-modal-backdrop, .lightbox.active")
         });
         const tick = seconds => scroll.raf(seconds * 1000);
+        // Keep directory clicks and wheel input on one cancellable scroll animation.
+        const navigate = event => {
+            event.preventDefault();
+            scroll.scrollTo(event.detail, { duration: .68, easing: t => 1 - (1 - t) ** 4 });
+        };
+        window.addEventListener("hall-navigate", navigate);
         scroll.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(tick);
         return () => {
             gsap.ticker.remove(tick);
+            window.removeEventListener("hall-navigate", navigate);
             scroll.destroy();
         };
     });
@@ -34,12 +48,10 @@ function startMotion() {
                 scrollTrigger:{ trigger, start:"top top", end:"bottom top", scrub:0.45 }
             });
         };
-        moving(".light-dust", "#hero", -118, { x:32 });
-        moving(".meridian img", "#hero", 45, { rotation:42, scale:1.28 });
         moving(".mast-copy", ".mast", -18);
         moving(".landscape", ".mast", 46);
         moving(".article-heading", ".article-head", -22);
-        for (const block of document.querySelectorAll(".essay-strip, .post-copy, .article-heading, .mast-copy")) {
+        for (const block of document.querySelectorAll(".post-copy, .article-heading, .mast-copy")) {
             gsap.from(block.children, {
                 y:16, opacity:0, stagger:.055, duration:.65, ease:"power3.out", clearProps:"opacity,transform",
                 scrollTrigger:{ trigger:block, start:"top 98%", once:true }
@@ -53,15 +65,6 @@ function startMotion() {
         const resize = new ResizeObserver(() => ScrollTrigger.refresh());
         resize.observe(document.querySelector("main"));
         return () => resize.disconnect();
-    });
-    motion.add("(min-width: 1000px) and (prefers-reduced-motion:no-preference)", () => {
-        for (const [target, shift] of [[".capability-grid",36], [".engagement-ledger",48], [".essay-strip",32]]) {
-            const el = document.querySelector(target);
-            if (!el) continue;
-            gsap.fromTo(el, { y:shift }, { y:-shift, ease:"none",
-                scrollTrigger:{trigger:el.parentElement, start:"top bottom", end:"bottom top", scrub:.5}
-            });
-        }
     });
 }
 if (window.ScrollTrigger && (window.Lenis || !document.querySelector("#hero"))) startMotion();

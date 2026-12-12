@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <!-- Opt in before external stylesheets arrive on a cold navigation. -->
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="把常用模型来源接进 Magpie 统一管理，再用 AIHOT 的 Token 羊毛页面找免费额度；这套搭配对个人开发者意味着什么，边界和风险在哪。">
   <title>这样搭配，轻松实现 Token 自由：Magpie + AIHOT | Killian 的 AI 产品手记</title>
@@ -10,14 +12,14 @@
   <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml">
   <link rel="stylesheet" href="/js/vendor/lenis.css">
   <link rel="stylesheet" href="/css/journal.css">
-  <link rel="stylesheet" href="/blog/style.css?v=20261212">
+  <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 <script src="/blog/assets/blog-engage.js?v=20261212" defer></script>
-  <script type="module" src="/blog/assets/journal.js"></script>
-  <script type="module" src="/js/journal-motion.js"></script>
+  <script type="module" src="/blog/assets/journal.js?v=2"></script>
+  <script type="module" src="/js/journal-motion.js?v=2"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -40,7 +42,7 @@
         <a class="folio" href="/blog/">AI 产品手记　/　Nº 010</a>
         <h1>这样搭配，轻松实现 Token 自由：Magpie + AIHOT</h1>
         <p>把常用模型来源接进 Magpie 统一管理，再用 AIHOT 的 Token 羊毛页面找免费额度；这套搭配对个人开发者意味着什么，边界和风险在哪。</p>
-        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30">杨锟 <div class="post-meta"><span>产品思考</span><time datetime="2026-11-15">2026.11.15</time><span>8 分钟</span></div></div>
+        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30"><span>Killian Yang <small>杨锟</small></span> <div class="post-meta"><span>产品思考</span><time datetime="2026-11-15">2026.11.15</time><span>8 分钟</span></div></div>
       </div>
       <span class="plate" style="view-transition-name:cover-magpie-aihot-token-freedom"><img src="/blog/assets/magpie-aihot-token-freedom/cover.png" alt="" fetchpriority="high" decoding="async"></span>
     </header>

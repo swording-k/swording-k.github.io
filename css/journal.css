@@ -4,7 +4,9 @@
   --type: "SFMono-Regular", Menlo, Consolas, monospace;
 }
 html.lenis { scroll-behavior: auto !important }
-@view-transition { navigation: auto; }
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation: auto; }
+}
 .nav-logo, .journal-brand { view-transition-name: signature }
 ::view-transition-group(*) { animation-duration: .43s; animation-timing-function: cubic-bezier(.22,.65,.27,1) }
 .plate { position: relative; display:block; overflow:hidden; isolation:isolate; background:#756b5b19 }
@@ -19,7 +21,6 @@ html.lenis { scroll-behavior: auto !important }
   a:hover > .plate img, .plate:hover img { scale:1.035 }
 }
 @media (prefers-reduced-motion:reduce) {
-  @view-transition { navigation:none }
   *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
     scroll-behavior:auto !important; transition:none !important; animation:none !important
   }

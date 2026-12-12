@@ -35,7 +35,7 @@ if (archive) {
         for (const card of entries.children) {
             card.hidden = (card.hasAttribute("data-lead") && !filtered && entries.dataset.layout === "shelf")
                 || (category && category !== card.dataset.category)
-                || (tag.value && !card.dataset.tags.split(" ").includes(tag.value));
+                || (tag.value && !card.dataset.tags.split(",").includes(tag.value));
             if (!card.hidden) count++;
         }
         empty.hidden = count !== 0;

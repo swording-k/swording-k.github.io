@@ -2,13 +2,15 @@
 <html lang="zh-CN" class="cinematic-background sword-hall-home">
 <head>
     <meta charset="UTF-8">
+    <!-- Opt in before external stylesheets arrive on a cold navigation. -->
+    <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
-        if (matchMedia('(pointer: coarse), (max-width: 760px)').matches)
+        if (matchMedia('(pointer: coarse), (max-width: 768px)').matches)
             document.documentElement.classList.add('mobile-reading');
     </script>
-    <title>杨锟 Killian Yang | AI 产品 builder</title>
-    <meta name="description" content="AI 产品 builder 杨锟 Killian Yang 的手记与个人作品集，记录产品思考、应用开发和项目复盘。">
+    <title>Killian Yang 杨锟 | AI 产品 builder</title>
+    <meta name="description" content="AI 产品 builder Killian Yang 杨锟 的手记与个人作品集，记录产品思考、应用开发和项目复盘。">
     <link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
@@ -23,7 +25,7 @@
     <link rel="stylesheet" href="css/hero-startup.css?v=1">
     <link rel="stylesheet" href="css/leibox/border-beam.css?v=1">
     <link rel="stylesheet" href="css/leibox/sailing-toc.css?v=2">
-    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=5">
+    <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=6">
     <link rel="stylesheet" href="/js/vendor/lenis.css">
     <link rel="stylesheet" href="/css/journal.css">
     <noscript><style>.projects.epic-book-pending :is(.project-ledger,.featured-project,.showcase-rail){display:block!important}.projects.epic-book-pending .epic-book-boot{display:none!important}</style></noscript>
@@ -104,11 +106,11 @@
                     <div class="hero-edition reveal"><span>AI Product Builder</span></div>
                     <h1 class="hero-title reveal">
                         <span class="hero-name-row">
-                            <span class="hero-name-main">杨锟</span>
-                            <span class="hero-alias">宝剑</span>
+                            <span class="hero-name-main">Killian Yang</span>
+                            <span class="hero-alias" aria-hidden="true">宝剑</span>
                         </span>
                     </h1>
-                    <p class="hero-roman reveal">Killian Yang</p>
+                    <p class="hero-roman reveal">杨锟 <span>· AI 产品 builder</span></p>
                     <p class="hero-name-note reveal">古有锟铻，山出良铁，可铸宝剑。<br>于是「宝剑」，成了锟字之外的另一个名字。</p>
                     <p class="hero-subtitle reveal">我做 AI 产品。<span>从原型到上线，把想法做成工具。</span></p>
                     <div class="hero-actions reveal">
@@ -172,6 +174,7 @@
         </section>
 
         <section class="about section-shell" id="about">
+            <div class="seam" aria-hidden="true"><i></i></div>
             <div class="container">
                 <div class="section-bridge-line" aria-hidden="true"></div>
                 <div class="section-header reveal">
@@ -185,7 +188,7 @@
                         <div id="life-carousel" class="life-carousel" aria-label="生活照轮播：点击左右按钮切换照片，墨水从点击处晕开"></div>
                         <div class="profile-caption">
                             <span class="profile-kicker">Portrait / Field Notes</span>
-                            <h3>杨锟 / Killian Yang</h3>
+                            <h3>Killian Yang <small>杨锟</small></h3>
                             <p>AI 产品 builder，中南大学计算机学院信息安全本科。</p>
                         </div>
                     </article>
@@ -293,6 +296,8 @@
                     <span class="ledger-rule ledger-rule--top" aria-hidden="true"></span>
                     <span class="ledger-rule ledger-rule--mid" aria-hidden="true"></span>
                     <span class="ledger-rule ledger-rule--bottom" aria-hidden="true"></span>
+                    <span class="ledger-gleam" aria-hidden="true"></span>
+                    <span class="ledger-gleam" aria-hidden="true"></span>
 
                     <article class="engagement-column spring-press" role="listitem" data-cursor-label="BOOK CALL ↗" data-cursor-state="book-call">
                         <div class="engagement-col-meta">
@@ -992,7 +997,7 @@
     <script>
         const siteScripts = document.documentElement.classList.contains('mobile-reading')
             ? [] : ['js/gsap.min.js', 'js/ScrollTrigger.min.js', 'js/vendor/lenis.min.js'];
-        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1-journal']) {
+        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1-journal2']) {
             const script = document.createElement('script');
             script.async = false;
             script.src = src;
@@ -1005,7 +1010,7 @@
     <script type="module" src="js/sword-audio.js?v=3"></script>
     <script type="module" src="js/sword-cursor.js?v=4"></script>
     <script type="module" src="js/sword-ai-native.js?v=2"></script>
-    <script type="module" src="js/sword-scroll-motion.js?v=5"></script>
-    <script type="module" src="/js/journal-motion.js"></script>
+    <script type="module" src="js/sword-scroll-motion.js?v=6"></script>
+    <script type="module" src="/js/journal-motion.js?v=2"></script>
 </body>
 </html>

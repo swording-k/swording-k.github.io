@@ -4,7 +4,7 @@
  *   Hero 剑阁 -> 01 能力矩阵 -> 02 对外承接 -> 03 重点作品 -> 近期手记 -> 生活切片 -> 04 联系
  * ========================================================================= */
 
-import { mountSwordSailingToc } from "./leibox/sailing-toc/SwordSailingToc.js";
+import { mountSwordSailingToc } from "./leibox/sailing-toc/SwordSailingToc.js?v=2";
 
 const reducedMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -40,13 +40,7 @@ function bindTactileInteractions() {
     document.querySelectorAll(".engagement-column").forEach((col) => {
         col.addEventListener("click", (event) => {
             if (event.target instanceof Element && event.target.closest("a, button")) return;
-            const contact = document.getElementById("contact");
-            if (!contact) return;
-            const navHeight = document.getElementById("nav")?.offsetHeight || 76;
-            window.scrollTo({
-                top: Math.max(0, contact.offsetTop - navHeight + 2),
-                behavior: reducedMedia.matches ? "auto" : "smooth"
-            });
+            col.querySelector(".engagement-col-link")?.click();
         });
     });
 }
@@ -84,6 +78,39 @@ function animateScrollFlow(gsap, ScrollTrigger) {
             spin(angle);
         }, { signal: events.signal });
     }
+
+    // Keep the hero's natural slot. The next section covers it without an extra viewport
+    // of scroll distance. On short screens the last hero links scroll into view before pinning.
+    const exit = gsap.timeline({
+        defaults: { duration: 1, ease: "none" },
+        scrollTrigger: {
+            id: "hall-depth", trigger: "#hero", pin: true, pinSpacing: false,
+            start: "bottom bottom", end: "bottom top", scrub: true, anticipatePin: 1,
+            refreshPriority: 1
+        }
+    });
+    exit.to(".hero-layout", { scale: .74, yPercent: -17, opacity: 0, transformOrigin: "50% 33%" }, 0)
+        .to(".hero-copy", { yPercent: -10 }, 0)
+        .to(".meridian img", { rotation: 172, scale: 2.08, yPercent: 20 }, 0)
+        .to(".light-dust", { scale: 1.8, y: -95, x: 40 }, 0)
+        .to(".scroll-indicator", { opacity: 0, duration: .12 }, 0)
+        .fromTo(".seam i", { xPercent: -100 }, { xPercent: 300 }, 0);
+
+    // Move the contents, never the chapter anchors or the book's pointer surface.
+    gsap.to("#about > .container", {
+        scale: .86, y: () => innerHeight * .19, opacity: .32, transformOrigin: "50% 82%", ease: "none",
+        scrollTrigger: { trigger: "#engagement", start: "top 72%", end: "top top", scrub: true, invalidateOnRefresh: true }
+    });
+    gsap.from(".essay-strip > a", {
+        xPercent: i => (1 - i) * 90, rotation: i => (i - 1) * 8,
+        scale: .82, yPercent: i => i * 5, ease: "power2.inOut",
+        scrollTrigger: { trigger: ".essay-strip", start: "top 96%", end: "top 47%", scrub: true }
+    });
+
+    gsap.from(".essay-strip :is(time,h3,p)", {
+        opacity: 0, ease: "none",
+        scrollTrigger: { trigger: ".essay-strip", start: "top 69%", end: "top 49%", scrub: true }
+    });
 
     // 1. Scrubbed chapter-bridge axis hairlines drawing smoothly on scroll
     document.querySelectorAll(".section-bridge-line").forEach((line) => {
@@ -215,87 +242,36 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         );
     }
 
-    // 5. Independent Engagement Editorial Ledger (#engagement):
-    //    Hairlines draw in (top -> mid spine -> bottom), then 01 & 02 columns illuminate sequentially
-    const engagementSection = document.querySelector("#engagement");
-    const engagementLedger = document.querySelector(".engagement-ledger");
-    if (engagementSection && engagementLedger) {
-        const topRule = engagementLedger.querySelector(".ledger-rule--top");
-        const midRule = engagementLedger.querySelector(".ledger-rule--mid");
-        const botRule = engagementLedger.querySelector(".ledger-rule--bottom");
-        const columns = [...engagementLedger.querySelectorAll(".engagement-column")];
-        const cta = engagementSection.querySelector(".engagement-cta");
-
-        if (cta) {
-            gsap.fromTo(
-                cta,
-                { y: 12, autoAlpha: 0 },
-                {
-                    y: 0,
-                    autoAlpha: 1,
-                    duration: 0.54,
-                    ease: "power2.out",
-                    scrollTrigger: {
-                        trigger: engagementSection,
-                        start: "top 98%",
-                        once: true
-                    }
-                }
-            );
-        }
-
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: engagementLedger,
-                start: "top 99%",
-                once: true
-            }
-        });
-
-        if (topRule) {
-            tl.fromTo(topRule, { scaleX: 0 }, { scaleX: 1, duration: 0.68, ease: "power3.out" }, 0);
-        }
-        if (midRule) {
-            tl.fromTo(midRule, { scaleY: 0 }, { scaleY: 1, duration: 0.64, ease: "power3.out" }, 0.1);
-        }
-        if (botRule) {
-            tl.fromTo(botRule, { scaleX: 0 }, { scaleX: 1, duration: 0.68, ease: "power3.out" }, 0.16);
-        }
-        if (columns.length) {
-            tl.fromTo(
-                columns,
-                { y: 18, autoAlpha: 0 },
-                {
-                    y: 0,
-                    autoAlpha: 1,
-                    duration: 0.6,
-                    stagger: 0.12,
-                    ease: "power3.out",
-                    onStart: () => {
-                        columns.forEach((col, idx) => {
-                            timers.push(window.setTimeout(() => col.classList.add("is-lit"), 100 + idx * 160));
-                        });
-                    }
-                },
-                0.08
-            );
-        }
-    }
+    // 5. Open the two leaves outwards from the gold spine, reversible in both directions.
+    const ledger = document.querySelector(".engagement-ledger");
+    const columns = ledger.querySelectorAll(".engagement-column");
+    columns.forEach(column => column.classList.add("is-lit"));
+    const split = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: ledger, start: "top 96%", end: "top 56%", scrub: true }
+    });
+    split.from(".ledger-rule--mid", { scaleY: 0, duration: .45 }, 0)
+        .from(".ledger-rule--top, .ledger-rule--bottom", { scaleX: 0, transformOrigin: "50% 50%", duration: .9 }, .1)
+        .to(".ledger-gleam", { opacity: .95, duration: .1 }, .1)
+        .to(".ledger-gleam", { xPercent: i => i ? 100 : -100, ease: "power1.out", duration: .9 }, .1)
+        .to(".ledger-gleam", { opacity: 0, duration: .24 }, .76)
+        .fromTo(columns, { clipPath: i => i ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: .9, ease: "power1.out" }, .1);
 
     // 6. Projects chapter gentle depth entry (keeps 3D book transforms untouched)
     const projectsContainer = document.querySelector("#projects > .container");
     if (projectsContainer) {
         gsap.fromTo(
             projectsContainer,
-            { y: 24 },
+            { y: 85, scale: .87, transformOrigin: "50% 0%" },
             {
-                y: 0,
+                y: 0, scale: 1,
                 ease: "none",
                 scrollTrigger: {
                     trigger: "#projects",
                     start: "top 95%",
                     end: "top 46%",
-                    scrub: 0.55
+                    scrub: true
                 }
             }
         );
@@ -356,7 +332,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
 }
 
 function initScrollFlow() {
-    const mobileReading = document.documentElement.classList.contains("mobile-reading");
+    const desktop = matchMedia("(pointer:fine) and (min-width:769px)");
     const { gsap, ScrollTrigger } = window;
     let context = null;
 
@@ -367,7 +343,7 @@ function initScrollFlow() {
     }
 
     function syncMotion() {
-        if (reducedMedia.matches || mobileReading || !gsap || !ScrollTrigger) {
+        if (reducedMedia.matches || !desktop.matches || !gsap || !ScrollTrigger) {
             context?.revert();
             context = null;
             markStaticLit();
@@ -380,6 +356,7 @@ function initScrollFlow() {
         }
     }
 
+    desktop.addEventListener("change", syncMotion);
     reducedMedia.addEventListener("change", syncMotion);
     syncMotion();
 }

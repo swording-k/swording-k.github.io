@@ -237,14 +237,31 @@ export function mountSwordSailingToc(chapterSpecs = []) {
         }
     }
 
+    function sweep(backwards) {
+        if (reduced() || !matchMedia("(min-width:769px) and (pointer:fine)").matches) return;
+        document.querySelector(".blade-sweep")?.remove();
+        const beam = document.createElement("div");
+        beam.className = "blade-sweep";
+        beam.setAttribute("aria-hidden", "true");
+        document.body.append(beam);
+        const flight = beam.animate([
+            { transform: "translateY(-35vh) rotate(-5deg)" },
+            { transform: "translateY(118vh) rotate(-5deg)" }
+        ], { duration: 490, easing: "cubic-bezier(.52,0,.17,1)", direction: backwards ? "reverse" : "normal" });
+        flight.onfinish = flight.oncancel = () => beam.remove();
+    }
+
     function navigate(index) {
         const chapter = chapters[index];
         if (!chapter?.el) return;
         const navHeight = document.getElementById("nav")?.offsetHeight || 76;
-        const dest = Math.max(0, chapter.el.offsetTop - navHeight + 2);
+        const dest = chapter.el.id === "hero" ? 0 : Math.max(0, chapter.el.offsetTop - navHeight + 2);
+        if (Math.abs(dest - window.scrollY) > 8) sweep(dest < window.scrollY);
         select(index);
         manualNavUntil = performance.now() + 750;
         window.__swordAudio?.playClick?.(index);
+        const request = new CustomEvent("hall-navigate", { detail: dest, cancelable: true });
+        if (!reduced() && !window.dispatchEvent(request)) return;
         window.scrollTo({
             top: dest,
             behavior: reduced() ? "auto" : "smooth"

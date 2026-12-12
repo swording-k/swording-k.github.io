@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <!-- Opt in before external stylesheets arrive on a cold navigation. -->
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="一把留在公开 Git 历史里的旧 Key，一夜之间出现集中异常调用。我顺着账单和日志，查到了叫 LLMjacking 的生意。">
   <title>原来真的有 API 小偷啊……这次疑似让我碰上了 | Killian 的 AI 产品手记</title>
@@ -10,14 +12,14 @@
   <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml">
   <link rel="stylesheet" href="/js/vendor/lenis.css">
   <link rel="stylesheet" href="/css/journal.css">
-  <link rel="stylesheet" href="/blog/style.css?v=20261212">
+  <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 <script src="/blog/assets/blog-engage.js?v=20261212" defer></script>
-  <script type="module" src="/blog/assets/journal.js"></script>
-  <script type="module" src="/js/journal-motion.js"></script>
+  <script type="module" src="/blog/assets/journal.js?v=2"></script>
+  <script type="module" src="/js/journal-motion.js?v=2"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -40,7 +42,7 @@
         <a class="folio" href="/blog/">AI 产品手记　/　Nº 009</a>
         <h1>原来真的有 API 小偷啊……这次疑似让我碰上了</h1>
         <p>一把留在公开 Git 历史里的旧 Key，一夜之间出现集中异常调用。我顺着账单和日志，查到了叫 LLMjacking 的生意。</p>
-        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30">杨锟 <div class="post-meta"><span>项目复盘</span><time datetime="2026-11-04">2026.11.04</time><span>6 分钟</span></div></div>
+        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30"><span>Killian Yang <small>杨锟</small></span> <div class="post-meta"><span>项目复盘</span><time datetime="2026-11-04">2026.11.04</time><span>6 分钟</span></div></div>
       </div>
       <span class="plate" style="view-transition-name:cover-api-key-theft-llmjacking"><img src="/blog/assets/api-key-theft-llmjacking/cover.png" alt="" fetchpriority="high" decoding="async"></span>
     </header>

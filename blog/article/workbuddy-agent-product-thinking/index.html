@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <!-- Opt in before external stylesheets arrive on a cold navigation. -->
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="从 WorkBuddy、Codex 和 Claude 的体验差异出发，聊聊为什么下一代产品需要 To Agent 的产品思维。">
   <title>Agent 时代，产品不能只做给人用了 | Killian 的 AI 产品手记</title>
@@ -10,14 +12,14 @@
   <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml">
   <link rel="stylesheet" href="/js/vendor/lenis.css">
   <link rel="stylesheet" href="/css/journal.css">
-  <link rel="stylesheet" href="/blog/style.css?v=20261212">
+  <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 <script src="/blog/assets/blog-engage.js?v=20261212" defer></script>
-  <script type="module" src="/blog/assets/journal.js"></script>
-  <script type="module" src="/js/journal-motion.js"></script>
+  <script type="module" src="/blog/assets/journal.js?v=2"></script>
+  <script type="module" src="/js/journal-motion.js?v=2"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -40,7 +42,7 @@
         <a class="folio" href="/blog/">AI 产品手记　/　Nº 004</a>
         <h1>Agent 时代，产品不能只做给人用了</h1>
         <p>从 WorkBuddy、Codex 和 Claude 的体验差异出发，聊聊为什么下一代产品需要 To Agent 的产品思维。</p>
-        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30">杨锟 <div class="post-meta"><span>产品思考</span><time datetime="2026-07-16">2026.07.16</time><span>9 分钟</span></div></div>
+        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30"><span>Killian Yang <small>杨锟</small></span> <div class="post-meta"><span>产品思考</span><time datetime="2026-07-16">2026.07.16</time><span>9 分钟</span></div></div>
       </div>
       <span class="plate" style="view-transition-name:cover-workbuddy-agent-product-thinking"><img src="/blog/assets/workbuddy-agent-product-thinking/cover.png" alt="" fetchpriority="high" decoding="async"></span>
     </header>

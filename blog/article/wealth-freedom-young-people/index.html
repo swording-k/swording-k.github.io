@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <!-- Opt in before external stylesheets arrive on a cold navigation. -->
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="听《财富自由革命之路》时，我开始重新思考财富自由、宏观经济和属于当下的机会。">
   <title>财富自由，是年轻人首先需要关注的事 | Killian 的 AI 产品手记</title>
@@ -10,14 +12,14 @@
   <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml">
   <link rel="stylesheet" href="/js/vendor/lenis.css">
   <link rel="stylesheet" href="/css/journal.css">
-  <link rel="stylesheet" href="/blog/style.css?v=20261212">
+  <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 <script src="/blog/assets/blog-engage.js?v=20261212" defer></script>
-  <script type="module" src="/blog/assets/journal.js"></script>
-  <script type="module" src="/js/journal-motion.js"></script>
+  <script type="module" src="/blog/assets/journal.js?v=2"></script>
+  <script type="module" src="/js/journal-motion.js?v=2"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -40,7 +42,7 @@
         <a class="folio" href="/blog/">AI 产品手记　/　Nº 011</a>
         <h1>财富自由，是年轻人首先需要关注的事</h1>
         <p>听《财富自由革命之路》时，我开始重新思考财富自由、宏观经济和属于当下的机会。</p>
-        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30">杨锟 <div class="post-meta"><span>项目复盘</span><time datetime="2026-11-18">2026.11.18</time><span>5 分钟</span></div></div>
+        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30"><span>Killian Yang <small>杨锟</small></span> <div class="post-meta"><span>项目复盘</span><time datetime="2026-11-18">2026.11.18</time><span>5 分钟</span></div></div>
       </div>
       <span class="plate" style="view-transition-name:cover-wealth-freedom-young-people"><img src="/blog/assets/wealth-freedom-young-people/cover.jpg" alt="" fetchpriority="high" decoding="async"></span>
     </header>
