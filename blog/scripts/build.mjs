@@ -92,7 +92,7 @@ const socialCards = socialLinks.map(link => link.qr
 const url = post => `/blog/article/${post.slug}/`
 const issue = post => String(posts.length - posts.indexOf(post)).padStart(3,'0')
 const date = post => `<time datetime="${esc(post.date)}">${esc(post.date.replaceAll('-', '.'))}</time>`
-const cover = (post, eager = false, shared = true) => `<span class="plate"${shared ? ` style="view-transition-name:cover-${post.slug}"` : ''}><img src="${esc(post.cover)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>`
+const cover = (post, eager = false, shared = true) => `<span class="plate" data-image-frame${shared ? ` style="view-transition-name:cover-${post.slug}"` : ''}><img src="${esc(post.cover)}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>`
 // Keep short editorial phrases on one line without changing the title in metadata or RSS.
 const typeset = text => esc(text).replace(/越来越|通才|ChatGPT|MacBook/g, '<span>$&</span>')
 const meta = post => `<div class="post-meta"><span>${esc(categories.get(post.category))}</span>${date(post)}<span>${post.minutes} 分钟</span></div>`
@@ -102,7 +102,7 @@ const theme = `<button class="theme" type="button" aria-label="剑阁夜读" ari
     <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
   </svg><span>夜读</span></button>`
 const shell = (title, body, post, toc = '') => `<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="journal-page">
 <head>
   <meta charset="utf-8">
   <!-- Opt in before external stylesheets arrive on a cold navigation. -->
@@ -117,12 +117,14 @@ const shell = (title, body, post, toc = '') => `<!doctype html>
   <link rel="stylesheet" href="/css/journal.css">
   <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
+  <link rel="stylesheet" href="/css/image-loading.css?v=1">
+  <script type="module" src="/js/image-loading.js?v=1"></script>
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 ${post ? '<script src="/blog/assets/blog-engage.js?v=20261212" defer></script>' : ''}
-  <script type="module" src="/blog/assets/journal.js?v=2"></script>
-  <script type="module" src="/js/journal-motion.js?v=2"></script>
+  <script type="module" src="/blog/assets/journal.js?v=3"></script>
+  <script type="module" src="/js/journal-motion.js?v=3"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -155,6 +157,10 @@ for (const post of posts) {
     const id = existing || `chapter-${links.length + 1}`
     links.push(`<a href="#${esc(id)}" class="depth-${level}">${label}</a>`)
     return existing ? match : `<h${level} id="${id}"${attrs}>${inner}</h${level}>`
+  }).replace(/<img\b(?:[^"'>]|"[^"]*"|'[^']*')*>/gi, image => {
+    const loading = /\sloading=/i.test(image) ? '' : ' loading="lazy"'
+    const decoding = /\sdecoding=/i.test(image) ? '' : ' decoding="async"'
+    return `<span class="article-image-frame" data-image-frame>${image.replace(/^<img/i, `<img${loading}${decoding}`)}</span>`
   })
   const toc = links.length ? `<nav id="contents" class="reading-toc" aria-label="文章目录">
     <h2>文章目录 <small>CONTENTS</small></h2>

@@ -17,18 +17,20 @@
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <meta name="theme-color" content="#050608">
     <link rel="preload" as="image" href="assets/cinematic/longclaw-hall-v1.webp" type="image/webp" fetchpriority="high">
-    <link rel="stylesheet" href="css/style.css?v=20261127-ink-v3">
-    <link rel="stylesheet" href="css/sword-background.css?v=20260724-three-armory-v1">
+    <link rel="stylesheet" href="css/style.css?v=speed-1">
+    <link rel="stylesheet" href="css/sword-background.css?v=20260724-three-armory-v1-speed-1">
     <link rel="stylesheet" href="css/cinematic-background.css?v=20261023">
-    <link rel="stylesheet" href="css/portfolio-book.css?v=native-reading-2">
+    <link rel="stylesheet" href="css/portfolio-book.css?v=speed-1">
     <link rel="stylesheet" href="css/sword-hall-home.css?v=native-reading-1">
-    <link rel="stylesheet" href="css/hero-startup.css?v=1">
+    <link rel="stylesheet" href="css/hero-startup.css?v=2">
     <link rel="stylesheet" href="css/leibox/border-beam.css?v=1">
     <link rel="stylesheet" href="css/leibox/sailing-toc.css?v=2">
     <link rel="stylesheet" href="css/sword-motion-upgrade.css?v=7">
     <link rel="stylesheet" href="/js/vendor/lenis.css">
     <link rel="stylesheet" href="/css/journal.css">
-    <noscript><style>.projects.epic-book-pending :is(.project-ledger,.featured-project,.showcase-rail){display:block!important}.projects.epic-book-pending .epic-book-boot{display:none!important}</style></noscript>
+    <link rel="stylesheet" href="/css/image-loading.css?v=1">
+    <script type="module" src="/js/image-loading.js?v=1"></script>
+    <noscript><style>.projects.epic-book-pending .epic-book-boot{display:none!important}</style></noscript>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -41,7 +43,7 @@
         </div>
         <div class="sword-camera">
             <div class="sword-flight">
-                <img class="cinematic-sword" data-sword-role="background" src="images/longclaw-screen-used-weathered-v2-transparent.png" alt="" width="853" height="1844" decoding="async">
+                <img class="cinematic-sword" data-sword-role="background" src="images/longclaw-screen-used-weathered-v2-transparent.webp" alt="" width="853" height="1844" decoding="async" fetchpriority="high">
                 <div class="sword-reflection"><i></i></div>
             </div>
         </div>
@@ -148,13 +150,13 @@
                         <div class="light-dust" aria-hidden="true"></div>
                         <div class="meridian" aria-hidden="true"><img src="assets/cinematic/meridian.svg" alt="" width="540" height="540"></div>
                         <div class="weapon-armory" role="listbox" tabindex="0" aria-label="选择个人藏剑">
-                            <button class="armory-weapon" type="button" role="option" aria-label="和道一文字" aria-selected="false" data-weapon-id="wado-ichimonji" data-slot="left">
+                            <button class="armory-weapon" data-image-frame type="button" role="option" aria-label="和道一文字" aria-selected="false" data-weapon-id="wado-ichimonji" data-slot="left">
                                 <img src="images/wado-ichimonji-armory-transparent.webp" alt="" draggable="false" decoding="async">
                             </button>
-                            <button class="armory-weapon" type="button" role="option" aria-label="长爪" aria-selected="true" data-weapon-id="wolf-longsword" data-slot="center">
-                                <img class="kunwu-sword-photo" data-sword-role="showcase" src="images/longclaw-screen-used-weathered-v2-transparent.png" alt="" draggable="false" decoding="async">
+                            <button class="armory-weapon" data-image-frame type="button" role="option" aria-label="长爪" aria-selected="true" data-weapon-id="wolf-longsword" data-slot="center">
+                                <img class="kunwu-sword-photo" data-sword-role="showcase" src="images/longclaw-screen-used-weathered-v2-transparent.webp" alt="" draggable="false" decoding="async" fetchpriority="high">
                             </button>
-                            <button class="armory-weapon" type="button" role="option" aria-label="越王勾践剑" aria-selected="false" data-weapon-id="goujian" data-slot="right">
+                            <button class="armory-weapon" data-image-frame type="button" role="option" aria-label="越王勾践剑" aria-selected="false" data-weapon-id="goujian" data-slot="right">
                                 <img src="images/goujian-armory-transparent.webp" alt="" draggable="false" decoding="async">
                             </button>
                         </div>
@@ -194,7 +196,9 @@
 
                 <div class="profile-grid">
                     <article class="profile-panel reveal">
-                        <div id="life-carousel" class="life-carousel" aria-label="生活照轮播：点击左右按钮切换照片，墨水从点击处晕开"></div>
+                        <div id="life-carousel" class="life-carousel" aria-label="生活照轮播：点击左右按钮切换照片，墨水从点击处晕开">
+                            <div class="life-stage" data-image-frame><img class="life-photo-img" src="images/life/life-20261006.webp" alt="山间溪畔徒步，肩上搭着衬衫" loading="lazy" decoding="async" draggable="false"></div>
+                        </div>
                         <div class="profile-caption">
                             <span class="profile-kicker">Portrait / Field Notes</span>
                             <h3>Killian Yang <small>杨锟</small></h3>
@@ -377,7 +381,7 @@
 
                 <div class="featured-project reveal" data-book-category="个人产品">
                     <span class="project-number" aria-hidden="true">01</span>
-                    <div class="featured-visual">
+                    <div class="featured-visual" data-image-frame>
                         <div class="fit-stage-glow" aria-hidden="true"></div>
                         <img loading="lazy" decoding="async" src="images/AppIcon_Light.png" alt="FitGenius App 图标">
                         <div class="orbit-label">App Store</div>
@@ -426,8 +430,8 @@
                     <div class="projects-grid">
                         <article class="project-card atoll-card reveal" data-book-category="开源贡献">
                             <span class="project-number" aria-hidden="true">02</span>
-                            <div class="project-card-head">
-                                <img loading="lazy" decoding="async" src="images/atoll-icon.png" alt="Atoll 应用图标">
+                            <div class="project-card-head" data-image-frame>
+                                <img loading="lazy" decoding="async" src="images/atoll-icon.webp" alt="Atoll 应用图标">
                                 <div>
                                     <span class="project-label">开源贡献 · macOS 灵动岛</span>
                                     <h3>Atoll</h3>
@@ -450,7 +454,7 @@
                         </article>
 
                         <article class="project-card mineradio-card reveal" data-book-category="开源贡献">
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/mineradio-app-icon.png" alt="MineRadio 官方 MR 标志">
                                 <div>
                                     <span class="project-label">开源协作 · iOS 音乐客户端</span>
@@ -474,8 +478,8 @@
 
                         <article class="project-card workisland-card reveal" data-book-category="个人产品">
                             <span class="project-number" aria-hidden="true">03</span>
-                            <div class="project-card-head">
-                                <img loading="lazy" decoding="async" src="images/workisland-icon.png?v=20260816" alt="WorkIsland 应用图标">
+                            <div class="project-card-head" data-image-frame>
+                                <img loading="lazy" decoding="async" src="images/workisland-icon.webp?v=20260816" alt="WorkIsland 应用图标">
                                 <div>
                                     <span class="project-label">开源协作 · macOS 灵动岛</span>
                                     <h3>WorkIsland</h3>
@@ -499,7 +503,7 @@
 
                         <article class="project-card memelab-card reveal" data-book-category="个人产品">
                             <span class="project-number" aria-hidden="true">04</span>
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/wechatmemelab-icon.svg" alt="怪相馆（MEME lab）图标">
                                 <div>
                                     <span class="project-label">怪相馆 · 动态表情包</span>
@@ -528,7 +532,7 @@
                         </article>
 
                         <article class="project-card youngmakers-card reveal" data-book-category="个人产品">
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/youngmakers-brand.png" alt="少年创想家品牌标志">
                                 <div>
                                     <span class="project-label">网站设计 · 青少年 AI 教育</span>
@@ -551,8 +555,8 @@
 
                         <article class="project-card codetheme-card reveal" data-book-category="个人产品">
                             <span class="project-number" aria-hidden="true">05</span>
-                            <div class="project-card-head">
-                                <img loading="lazy" decoding="async" src="images/codex-theme-creator-icon.png?v=20260722c" alt="Codex Theme Creator 图标">
+                            <div class="project-card-head" data-image-frame>
+                                <img loading="lazy" decoding="async" src="images/codex-theme-creator-icon.webp?v=20260722c" alt="Codex Theme Creator 图标">
                                 <div>
                                     <span class="project-label">macOS · 可视化主题管理</span>
                                     <h3>Codex Theme Creator</h3>
@@ -574,7 +578,7 @@
 
 
                         <article class="project-card jianshi-card reveal" data-book-category="个人产品">
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/desktop-portfolio-icon.svg" alt="桌面作品集图标">
                                 <div>
                                     <span class="project-label">个人产品 · 作品集展示</span>
@@ -593,8 +597,8 @@
 
                         <article class="project-card lastbook-card reveal" data-book-category="黑客松作品">
                             <span class="project-number" aria-hidden="true">06</span>
-                            <div class="project-card-head">
-                                <img loading="lazy" decoding="async" src="images/last-bookstore-icon.png?v=20260722" alt="最后的书店图标">
+                            <div class="project-card-head" data-image-frame>
+                                <img loading="lazy" decoding="async" src="images/last-bookstore-icon.webp?v=20260722" alt="最后的书店图标">
                                 <div>
                                     <span class="project-label">腾讯云 AI 黑客松 · 叙事游戏</span>
                                     <h3>最后的书店</h3>
@@ -619,8 +623,8 @@
 
                         <article class="project-card esports-card reveal" data-book-category="黑客松作品">
                             <span class="project-number" aria-hidden="true">07</span>
-                            <div class="project-card-head">
-                                <img loading="lazy" decoding="async" src="images/esports-talent-icon.png" alt="电竞天赋检测站图标">
+                            <div class="project-card-head" data-image-frame>
+                                <img loading="lazy" decoding="async" src="images/esports-talent-icon.webp" alt="电竞天赋检测站图标">
                                 <div>
                                     <span class="project-label">抖音互动空间</span>
                                     <h3>电竞天赋检测站</h3>
@@ -648,7 +652,7 @@
                         </article>
 
                         <article class="project-card lovecourt-card reveal" data-book-category="黑客松作品">
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/lovecourt-icon.svg" alt="LoveCourt 天平图标">
                                 <div>
                                     <span class="project-label">双人互动 · AI 恋爱法庭</span>
@@ -669,7 +673,7 @@
 
                         <article class="project-card pet-card reveal" data-book-category="工具与内容">
                             <span class="project-number" aria-hidden="true">08</span>
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/codex-buddy-frame.png" alt="Codex Buddy 健身小人桌宠形象">
                                 <div>
                                     <span class="project-label">Codex Pets</span>
@@ -688,9 +692,9 @@
                                 <span>Codex 自定义外观</span>
                             </div>
                             <div class="pet-representatives" aria-label="代表桌宠预览">
-                                <figure><img src="images/book/pet-buddy.webp" alt="原创健身小人"><figcaption>原创健身小人</figcaption></figure>
-                                <figure><img src="images/book/pet-zoro.webp" alt="索隆桌宠"><figcaption>索隆</figcaption></figure>
-                                <figure><img src="images/book/pet-spongebob.webp" alt="海绵宝宝桌宠"><figcaption>海绵宝宝</figcaption></figure>
+                                <figure class="image-load-frame" data-image-frame><img loading="lazy" decoding="async" src="images/book/pet-buddy.webp" alt="原创健身小人"><figcaption>原创健身小人</figcaption></figure>
+                                <figure class="image-load-frame" data-image-frame><img loading="lazy" decoding="async" src="images/book/pet-zoro.webp" alt="索隆桌宠"><figcaption>索隆</figcaption></figure>
+                                <figure class="image-load-frame" data-image-frame><img loading="lazy" decoding="async" src="images/book/pet-spongebob.webp" alt="海绵宝宝桌宠"><figcaption>海绵宝宝</figcaption></figure>
                             </div>
                             <div class="project-actions compact">
                                 <a class="button button-primary magnetic" href="https://github.com/swording-k/codex-pet" target="_blank" rel="noreferrer">打开 Pets 仓库</a>
@@ -699,7 +703,7 @@
 
                         <article class="project-card blog-card reveal" data-book-category="工具与内容" data-cursor-label="READ ESSAY" data-cursor-state="blog">
                             <span class="project-number" aria-hidden="true">09</span>
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/blog-project-icon.svg" alt="个人博客项目图标">
                                 <div>
                                     <span class="project-label">独立静态博客 · killian.com.cn/blog</span>
@@ -728,7 +732,7 @@
 
                         <article class="project-card notes-card reveal" data-book-category="工具与内容">
                             <span class="project-number" aria-hidden="true">10</span>
-                            <div class="project-card-head">
+                            <div class="project-card-head" data-image-frame>
                                 <img loading="lazy" decoding="async" src="images/ai-job-notes-icon.svg" alt="AI Job Notes 求职笔记图标">
                                 <div>
                                     <span class="project-label">求职知识库</span>
@@ -760,15 +764,15 @@
                 <div class="essay-heading"><h2>近期手记</h2><em>Latest Essays</em><a href="/blog/">全部 15 篇　↗</a></div>
                 <div class="essay-strip">
                 <a href="/blog/article/generalist-product-talk/" data-cursor-label="READ ESSAY" data-cursor-state="blog">
-                    <span class="plate" style="view-transition-name:cover-generalist-product-talk"><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-09">2026.12.09</time>
+                    <span class="plate" data-image-frame style="view-transition-name:cover-generalist-product-talk"><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-09">2026.12.09</time>
                     <h3>AI 时代，我为什么<span>越来越</span>相信<span>通才</span>的价值</h3><p>一场产品分享，让我重新思考通才、跨领域学习和个人判断。</p>
                 </a>
                 <a href="/blog/article/high-agency-dan-koe/" data-cursor-label="READ ESSAY" data-cursor-state="blog">
-                    <span class="plate" style="view-transition-name:cover-high-agency-dan-koe"><img src="/blog/assets/plates/high-agency-dan-koe.webp" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-04">2026.12.04</time>
+                    <span class="plate" data-image-frame style="view-transition-name:cover-high-agency-dan-koe"><img src="/blog/assets/plates/high-agency-dan-koe.webp" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-04">2026.12.04</time>
                     <h3>读完这篇爆火的推文，我更加坚定了 AI 时代该培养什么能力</h3><p>读完 Dan Koe 关于高能动性的文章，我重新想了想职业选择、通才和 AI 带来的不确定性。</p>
                 </a>
                 <a href="/blog/article/ai-education-and-value/" data-cursor-label="READ ESSAY" data-cursor-state="blog">
-                    <span class="plate" style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-02">2026.12.02</time>
+                    <span class="plate" data-image-frame style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" loading="lazy" decoding="async"></span><time datetime="2026-12-02">2026.12.02</time>
                     <h3>连 AI 都没用明白，怎么就开始卖课了？</h3><p>接触 AI 教培后，我想聊聊什么样的课程值得卖，以及如何教会人解决自己的问题。</p>
                 </a>
                 </div>
@@ -1006,20 +1010,20 @@
     <script>
         const siteScripts = document.documentElement.classList.contains('mobile-reading')
             ? [] : ['js/gsap.min.js', 'js/ScrollTrigger.min.js', 'js/vendor/lenis.min.js'];
-        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1-hall-flight-3']) {
+        for (const src of [...siteScripts, 'js/main.js?v=api-domain-1-hall-flight-3-speed-1']) {
             const script = document.createElement('script');
             script.async = false;
             script.src = src;
             document.body.append(script);
         }
     </script>
-    <script type="module" src="js/portfolio-book.js?v=native-reading-2" onerror="var p=document.getElementById('projects');if(p){p.classList.remove('epic-book-pending','epic-book-loading')}"></script>
+    <script type="module" src="js/portfolio-book.js?v=speed-1" onerror="var p=document.getElementById('projects');if(p){p.classList.remove('epic-book-pending','epic-book-loading')}"></script>
     <script type="module" src="js/sword-wake.js?v=2"></script>
-    <script type="module" src="js/life-carousel.js?v=4"></script>
+    <script type="module" src="js/life-carousel.js?v=speed-1"></script>
     <script type="module" src="js/sword-audio.js?v=3"></script>
     <script type="module" src="js/sword-cursor.js?v=4"></script>
     <script type="module" src="js/sword-ai-native.js?v=2"></script>
-    <script type="module" src="js/sword-scroll-motion.js?v=7"></script>
-    <script type="module" src="/js/journal-motion.js?v=2"></script>
+    <script type="module" src="js/sword-scroll-motion.js?v=speed-1"></script>
+    <script type="module" src="/js/journal-motion.js?v=3"></script>
 </body>
 </html>

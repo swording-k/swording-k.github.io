@@ -21,7 +21,7 @@ export const WEAPONS = Object.freeze([
         name: "长爪",
         eyebrow: "LONGCLAW · THE NORTH / 01",
         description: "《权力的游戏》中琼恩·雪诺使用的瓦利利亚钢佩剑。冷灰钢与旧皮革，一把经历过风霜的守誓之剑。",
-        image: "images/longclaw-screen-used-weathered-v2-transparent.png",
+        image: "images/longclaw-screen-used-weathered-v2-transparent.webp",
         showcase: Object.freeze({ scale: 1, rotation: 0, yPercent: 0 }),
         cameraStops: freezeStops([
             [0, [28, 6, 1, -1, 0.88]],

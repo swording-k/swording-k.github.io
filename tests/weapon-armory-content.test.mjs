@@ -22,7 +22,7 @@ test("armory includes the three approved weapon assets", async () => {
     const html = await load("../index.html");
 
     for (const image of [
-        "images/longclaw-screen-used-weathered-v2-transparent.png",
+        "images/longclaw-screen-used-weathered-v2-transparent.webp",
         "images/goujian-armory-transparent.webp",
         "images/wado-ichimonji-armory-transparent.webp",
     ]) {

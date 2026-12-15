@@ -1,11 +1,15 @@
 import { chapterPage, pageChapter } from './portfolio-book-state.mjs?v=2';
+import { watchImages } from './image-loading.js?v=1';
 import { BOOK_CATEGORIES, orderChapters, matchesChapter } from './portfolio-catalog.mjs?v=2';
 
 function initBook() {
   const section = document.querySelector('#projects');
   if (!section) return;
   const source = [...section.querySelectorAll('.featured-project,.project-card')];
-  if (!source.length) return;
+  if (!source.length) {
+    section.classList.remove('epic-book-pending');
+    return;
+  }
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const mobileReading = document.documentElement.classList.contains('mobile-reading');
   if(mobileReading) section.querySelectorAll('a[target="_blank"]').forEach(link=>link.removeAttribute('target'));
@@ -47,7 +51,12 @@ function initBook() {
     const small=make('span','',String(ch.index+1).padStart(2,'0'));b.prepend(small);groups.get(ch.category).append(b);
     const left=page('epic-project-face');left.parentElement.dataset.chapter=ch.index;
     left.append(make('span','epic-running-head','杨锟 / 作品集'));
-    if(ch.icon){const icon=ch.icon.cloneNode();icon.removeAttribute('style');icon.className='epic-project-icon';icon.loading='lazy';left.append(icon);}
+    if(ch.icon){
+      const icon=ch.icon.cloneNode();
+      icon.removeAttribute('style');icon.className='epic-project-icon';icon.loading='lazy';
+      const frame=make('div','image-load-frame epic-project-image');frame.dataset.imageFrame='';
+      frame.append(icon);left.append(frame);watchImages(frame);
+    }
     left.append(make('p','epic-project-kind',ch.label),make('h4','epic-project-title',ch.title));
     if(ch.notes) left.append(make('p','epic-project-notes',ch.notes));
     const read=make('button','epic-read', '完整项目与细节 ↗');read.type='button';read.dataset.read=ch.index;left.append(read);
@@ -83,13 +92,17 @@ function initBook() {
   function readChapter(index, trigger) {
     returnFocus=trigger;
     const copy=chapters[index].article.cloneNode(true);
-    copy.querySelectorAll('.project-number,.fit-stage-glow,.orbit-label').forEach(e=>e.remove());
+    copy.querySelectorAll('.project-number,.fit-stage-glow,.orbit-label,.image-load-status').forEach(e=>e.remove());
     [copy,...copy.querySelectorAll('*')].forEach(e=>{
       e.removeAttribute('id');e.removeAttribute('style');e.removeAttribute('class');
       e.removeAttribute('data-lightbox-image');
       if(e.tagName==='IMG') e.loading='eager';
     });
     const content=dialog.querySelector('.epic-details-content');content.replaceChildren(copy);
+    copy.querySelectorAll('[data-image-frame]').forEach(frame=>{
+      frame.classList.add('image-load-frame');
+      watchImages(frame);
+    });
     document.body.classList.add('epic-dialog-open');dialog.showModal();dialog.scrollTop=0;
   }
   let fallbackPage=0;
@@ -165,8 +178,7 @@ function initBook() {
     if(!listMode)flip.update();
     window.ScrollTrigger?.refresh();
   });
-  // One deliberate loading state: the source list and the flat fallback book stay hidden
-  // until the interactive scene is ready (or WebGL is unavailable and the fallback wins).
+  // The static project list remains readable until the interactive shell mounts.
   const wrap=shell.querySelector('.epic-book-wrap');
   const loadingBoot=make('div','epic-book-loading-boot');
   loadingBoot.setAttribute('role','status');loadingBoot.setAttribute('aria-live','polite');
@@ -175,47 +187,74 @@ function initBook() {
   section.classList.add('epic-book-ready','epic-book-loading');
   section.classList.remove('epic-book-pending');
   section.querySelector('.epic-book-boot')?.remove();
-  section.setAttribute('aria-busy','true');
+  bookEl.setAttribute('aria-busy','true');
   let loadingGuard=0;
   const finishLoading=()=>{
+    if(!section.classList.contains('epic-book-loading'))return;
     if(loadingGuard){clearTimeout(loadingGuard);loadingGuard=0;}
     section.classList.remove('epic-book-loading');
-    section.removeAttribute('aria-busy');
+    bookEl.removeAttribute('aria-busy');
     loadingBoot.classList.add('is-done');
     window.setTimeout(()=>loadingBoot.remove(),300);
   };
-  // Never leave the section spinning forever: after 12s reveal the complete flat-paper fallback.
-  loadingGuard=window.setTimeout(()=>{
-    if(!section.classList.contains('epic-book-loading'))return;
-    finishLoading();flip.update();window.ScrollTrigger?.refresh();
-  },12000);
+  function startLoadingGuard() {
+    loadingGuard=window.setTimeout(()=>{
+      finishLoading();
+      flip.update();
+      window.ScrollTrigger?.refresh();
+    },12000);
+  }
   window.ScrollTrigger?.refresh();
   const liveActions=make('div','epic-live-actions');shell.querySelector('.epic-book-controls').after(liveActions);
-  let lightBook;
   async function loadFullBook(){
     try {
-      const {createBookScene}=await import('./portfolio-book-3d.js?v=native-reading-2');
+      const {createBookScene}=await import('./portfolio-book-3d.js?v=speed-1');
       const scene=await createBookScene(wrap,chapters,{initialPage:currentPage,onPage:sync,readChapter,mobileReading,onLoss(){
         flip=fallback;wrap.classList.remove('epic-3d-active');shell.classList.remove('epic-spatial');
         finishLoading();fallbackTurn(currentPage);
       }});
-      lightBook?.dispose();lightBook=null;
+      scene.turnToPage(currentPage);
       flip=scene;wrap.classList.add('epic-3d-active');
       shell.classList.add('epic-spatial');finishLoading();sync(currentPage);window.ScrollTrigger?.refresh();
     } catch(error){console.warn('[portfolio book] WebGL unavailable; keeping HTML paper:',error);finishLoading();flip.update();}
   }
   if(mobileReading){
-    import('./mobile-book.js?v=native-reading-2').then(({createMobileBook})=>{
+    startLoadingGuard();
+    import('./mobile-book.js?v=speed-1').then(({createMobileBook})=>{
       wrap.classList.add('mobile-bound');
-      lightBook=createMobileBook(wrap,chapters,{initialPage:currentPage,onPage:sync,readChapter});
-      flip=lightBook;finishLoading();sync(currentPage);
+      flip=createMobileBook(wrap,chapters,{initialPage:currentPage,onPage:sync,readChapter});finishLoading();sync(currentPage);
     }).catch(()=>{wrap.classList.remove('mobile-bound');finishLoading();flip.update();});
   }else{
-    const upgrade=new IntersectionObserver(entries=>{
-      if(!entries.some(e=>e.isIntersecting))return;
-      upgrade.disconnect();loadFullBook();
-    },{rootMargin:'300px'});
-    upgrade.observe(shell);
+    const desktop=matchMedia('(min-width: 769px)');
+    const clickEvents=new AbortController();
+    let started=false;
+    let upgrade;
+    function startDesktopBook() {
+      if(started)return;
+      if(!desktop.matches){
+        finishLoading();
+        return;
+      }
+      started=true;
+      upgrade?.disconnect();
+      clickEvents.abort();
+      startLoadingGuard();
+      loadFullBook();
+    }
+    document.addEventListener('click',event=>{
+      if(event.target.closest?.('a[href="#projects"]'))startDesktopBook();
+    },{signal:clickEvents.signal});
+    desktop.addEventListener('change',event=>{
+      if(!event.matches)finishLoading();
+    },{signal:clickEvents.signal});
+    if('IntersectionObserver' in window && desktop.matches){
+      upgrade=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))startDesktopBook();
+      },{rootMargin:'700px'});
+      upgrade.observe(section);
+    }else{
+      finishLoading();
+    }
   }
 }
 
@@ -223,7 +262,6 @@ try { initBook(); } catch(error) {
   console.warn('[portfolio book] Keeping original project list:',error);
   const p=document.querySelector('#projects');
   p?.classList.remove('epic-book-ready','epic-book-loading','epic-book-pending');
-  p?.removeAttribute('aria-busy');
   document.querySelector('.epic-library')?.remove();
   document.querySelector('.epic-book-boot')?.remove();
 }

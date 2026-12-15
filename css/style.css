@@ -1782,20 +1782,7 @@ button.social-link-card {
 }
 
 .reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-}
-
-.reveal.visible {
     opacity: 1;
-    transform: translateY(0);
-}
-
-.gsap-motion .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
 }
 
 .gsap-motion .hero-copy,
@@ -3487,7 +3474,7 @@ body::after,
     mask: var(--affiliation-image) center / contain no-repeat;
 }
 
-.affiliation-mark--csu { --affiliation-image: url('../images/affiliation-csu.png'); }
+.affiliation-mark--csu { --affiliation-image: url('../images/affiliation-csu.webp'); }
 .affiliation-mark--lev0 { --affiliation-image: url('../images/affiliation-lev0.svg'); }
 .affiliation-mark--ignai { width: 48px; height: 48px; --affiliation-image: url('../images/affiliation-ignai.svg'); }
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="journal-page">
 <head>
   <meta charset="utf-8">
   <!-- Opt in before external stylesheets arrive on a cold navigation. -->
@@ -14,12 +14,14 @@
   <link rel="stylesheet" href="/css/journal.css">
   <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
+  <link rel="stylesheet" href="/css/image-loading.css?v=1">
+  <script type="module" src="/js/image-loading.js?v=1"></script>
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 <script src="/blog/assets/blog-engage.js?v=20261212" defer></script>
-  <script type="module" src="/blog/assets/journal.js?v=2"></script>
-  <script type="module" src="/js/journal-motion.js?v=2"></script>
+  <script type="module" src="/blog/assets/journal.js?v=3"></script>
+  <script type="module" src="/js/journal-motion.js?v=3"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -44,7 +46,7 @@
         <p>接触 AI 教培后，我想聊聊什么样的课程值得卖，以及如何教会人解决自己的问题。</p>
         <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30"><span>Killian Yang <small>杨锟</small></span> <div class="post-meta"><span>个人成长</span><time datetime="2026-12-02">2026.12.02</time><span>4 分钟</span></div></div>
       </div>
-      <span class="plate" style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" fetchpriority="high" decoding="async"></span>
+      <span class="plate" data-image-frame style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" fetchpriority="high" decoding="async"></span>
     </header>
     <div class="reading">
       <nav id="contents" class="reading-toc" aria-label="文章目录">

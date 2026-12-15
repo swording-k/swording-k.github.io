@@ -111,31 +111,22 @@
     }
 
     function initReveal() {
-        if (hasGsap && !prefersReducedMotion) return;
-
-        const revealItems = document.querySelectorAll(".reveal");
-
-        if (mobileReading || prefersReducedMotion || !("IntersectionObserver" in window)) {
-            revealItems.forEach((item) => item.classList.add("visible"));
-            return;
-        }
+        if (prefersReducedMotion || mobileReading || !("IntersectionObserver" in window)) return;
 
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add("visible");
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
                 observer.unobserve(entry.target);
-            });
-        }, {
-            root: null,
-            rootMargin: "0px 0px -12% 0px",
-            threshold: 0.14
+                entry.target.animate([{ translate: "0 12px" }, { translate: "0 0" }], {
+                    duration: 420,
+                    easing: "ease-out"
+                });
+            }
         });
 
-        revealItems.forEach((item, index) => {
-            item.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
-            observer.observe(item);
-        });
+        for (const item of document.querySelectorAll(".reveal")) {
+            if (item.animate && item.getBoundingClientRect().top >= window.innerHeight) observer.observe(item);
+        }
     }
 
     function splitMotionText(selector) {
@@ -204,7 +195,7 @@
         // Layered section-header / capability / life choreography is owned by js/sword-scroll-motion.js.
 
         gsap.fromTo(".featured-project",
-            { y: 88, scale: 0.94, autoAlpha: 0 },
+            { y: 24, scale: 0.98 },
             {
                 y: 0,
                 scale: 1,
@@ -220,10 +211,9 @@
         );
 
         gsap.fromTo(".launch-strip span",
-            { y: 24, autoAlpha: 0 },
+            { y: 12 },
             {
                 y: 0,
-                autoAlpha: 1,
                 duration: 0.68,
                 stagger: 0.08,
                 scrollTrigger: {

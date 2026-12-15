@@ -4,7 +4,7 @@
 
 | 标识 | 官方来源 | 本地文件 |
 | --- | --- | --- |
-| 中南大学 | https://www.csu.edu.cn/zjzn/xxbs/xh.htm ，图片 https://www.csu.edu.cn/__local/5/85/66/A8DA6D0E8DD76C7FDDB81792C28_F0410DE8_8BDF4.png | `images/affiliation-csu.png` |
+| 中南大学 | https://www.csu.edu.cn/zjzn/xxbs/xh.htm ，图片 https://www.csu.edu.cn/__local/5/85/66/A8DA6D0E8DD76C7FDDB81792C28_F0410DE8_8BDF4.png | `images/affiliation-csu.webp` |
 | LEV0 | https://lev0.cn/ 的 `/favicon.png` | `images/affiliation-lev0.svg` |
 | 洋来社 / IGNAI | https://www.ignai.cn/ 官方运行配置 `BLOG_FAVICON` 指定 `/brand/ignai/favicon-512.png` | `images/affiliation-ignai.svg` |
 

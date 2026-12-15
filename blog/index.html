@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="journal-page">
 <head>
   <meta charset="utf-8">
   <!-- Opt in before external stylesheets arrive on a cold navigation. -->
@@ -14,12 +14,14 @@
   <link rel="stylesheet" href="/css/journal.css">
   <link rel="stylesheet" href="/blog/style.css?v=20261213">
   <link rel="stylesheet" href="/blog/fontawesome.css">
+  <link rel="stylesheet" href="/css/image-loading.css?v=1">
+  <script type="module" src="/js/image-loading.js?v=1"></script>
   <script defer src="/js/gsap.min.js"></script>
   <script defer src="/js/ScrollTrigger.min.js"></script>
   <script defer src="/js/vendor/lenis.min.js"></script>
 
-  <script type="module" src="/blog/assets/journal.js?v=2"></script>
-  <script type="module" src="/js/journal-motion.js?v=2"></script>
+  <script type="module" src="/blog/assets/journal.js?v=3"></script>
+  <script type="module" src="/js/journal-motion.js?v=3"></script>
 </head>
 <body>
 <header class="journal-bar">
@@ -46,7 +48,7 @@
 </section>
 <article class="feature">
   <a href="/blog/article/generalist-product-talk/">
-    <span class="plate" style="view-transition-name:cover-generalist-product-talk"><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" fetchpriority="high" decoding="async"></span>
+    <span class="plate" data-image-frame style="view-transition-name:cover-generalist-product-talk"><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" fetchpriority="high" decoding="async"></span>
     <div class="post-copy">
       <div class="folio">本期精选　 /　 Nº 015</div>
       <h2>AI 时代，我为什么<span>越来越</span>相信<span>通才</span>的价值</h2>
@@ -67,77 +69,77 @@
   </div>
   <output class="result-count" aria-live="polite"></output>
   <div class="entries" data-layout="shelf"><article class="post-card" data-lead hidden data-category="Personal IP" data-tags="AI,个人IP">
-  <a href="/blog/article/generalist-product-talk/"><span class="plate"><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/generalist-product-talk/"><span class="plate" data-image-frame><img src="/blog/assets/plates/generalist-product-talk.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>个人成长</span><time datetime="2026-12-09">2026.12.09</time><span>7 分钟</span></div><h2>AI 时代，我为什么越来越相信通才的价值</h2><p>一场产品分享，让我重新思考通才、跨领域学习和个人判断。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI,个人IP">
-  <a href="/blog/article/high-agency-dan-koe/"><span class="plate" style="view-transition-name:cover-high-agency-dan-koe"><img src="/blog/assets/plates/high-agency-dan-koe.webp" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/high-agency-dan-koe/"><span class="plate" data-image-frame style="view-transition-name:cover-high-agency-dan-koe"><img src="/blog/assets/plates/high-agency-dan-koe.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-12-04">2026.12.04</time><span>7 分钟</span></div><h2>读完这篇爆火的推文，我更加坚定了 AI 时代该培养什么能力</h2><p>读完 Dan Koe 关于高能动性的文章，我重新想了想职业选择、通才和 AI 带来的不确定性。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Personal IP" data-tags="AI,个人IP">
-  <a href="/blog/article/ai-education-and-value/"><span class="plate" style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/ai-education-and-value/"><span class="plate" data-image-frame style="view-transition-name:cover-ai-education-and-value"><img src="/blog/assets/ai-education-and-value.jpg" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>个人成长</span><time datetime="2026-12-02">2026.12.02</time><span>4 分钟</span></div><h2>连 AI 都没用明白，怎么就开始卖课了？</h2><p>接触 AI 教培后，我想聊聊什么样的课程值得卖，以及如何教会人解决自己的问题。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI">
-  <a href="/blog/article/chatgpt-plus-warning/"><span class="plate" style="view-transition-name:cover-chatgpt-plus-warning"><img src="/blog/assets/plates/chatgpt-plus-warning.webp" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/chatgpt-plus-warning/"><span class="plate" data-image-frame style="view-transition-name:cover-chatgpt-plus-warning"><img src="/blog/assets/plates/chatgpt-plus-warning.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-12-01">2026.12.01</time><span>6 分钟</span></div><h2>我都准备换 Gemini 了，ChatGPT 一边给我续命，一边警告我</h2><p>ChatGPT Plus 到期后权益仍在，Codex 又发来一封警告邮件，我开始重新考虑自己的 AI 工具选择。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Project Review" data-tags="AI">
-  <a href="/blog/article/wealth-freedom-young-people/"><span class="plate" style="view-transition-name:cover-wealth-freedom-young-people"><img src="/blog/assets/wealth-freedom-young-people/cover.jpg" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/wealth-freedom-young-people/"><span class="plate" data-image-frame style="view-transition-name:cover-wealth-freedom-young-people"><img src="/blog/assets/0ec7d21318b72be637e2.jpg" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>项目复盘</span><time datetime="2026-11-18">2026.11.18</time><span>5 分钟</span></div><h2>财富自由，是年轻人首先需要关注的事</h2><p>听《财富自由革命之路》时，我开始重新思考财富自由、宏观经济和属于当下的机会。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI,自媒体">
-  <a href="/blog/article/magpie-aihot-token-freedom/"><span class="plate" style="view-transition-name:cover-magpie-aihot-token-freedom"><img src="/blog/assets/magpie-aihot-token-freedom/cover.png" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/magpie-aihot-token-freedom/"><span class="plate" data-image-frame style="view-transition-name:cover-magpie-aihot-token-freedom"><img src="/blog/assets/magpie-aihot-token-freedom/cover.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-11-15">2026.11.15</time><span>8 分钟</span></div><h2>这样搭配，轻松实现 Token 自由：Magpie + AIHOT</h2><p>把常用模型来源接进 Magpie 统一管理，再用 AIHOT 的 Token 羊毛页面找免费额度；这套搭配对个人开发者意味着什么，边界和风险在哪。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Project Review" data-tags="AI">
-  <a href="/blog/article/api-key-theft-llmjacking/"><span class="plate" style="view-transition-name:cover-api-key-theft-llmjacking"><img src="/blog/assets/api-key-theft-llmjacking/cover.png" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/api-key-theft-llmjacking/"><span class="plate" data-image-frame style="view-transition-name:cover-api-key-theft-llmjacking"><img src="/blog/assets/f64c9fa075b6b166c79a.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>项目复盘</span><time datetime="2026-11-04">2026.11.04</time><span>6 分钟</span></div><h2>原来真的有 API 小偷啊……这次疑似让我碰上了</h2><p>一把留在公开 Git 历史里的旧 Key，一夜之间出现集中异常调用。我顺着账单和日志，查到了叫 LLMjacking 的生意。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="AI Product" data-tags="AI,自媒体">
-  <a href="/blog/article/workisland/"><span class="plate" style="view-transition-name:cover-workisland"><img src="/blog/assets/plates/workisland.webp" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/workisland/"><span class="plate" data-image-frame style="view-transition-name:cover-workisland"><img src="/blog/assets/plates/workisland.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>AI 产品</span><time datetime="2026-08-16">2026.08.16</time><span>4 分钟</span></div><h2>agent 时代的工作台：把 Mac 的刘海，变成 AI 智能体的「灵动岛」</h2><p>Mac 刘海变灵动岛，15+ AI 编程助手后台状态一屏掌控——只在需要你时才打断你。开源、本地优先、隐私底线。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="AI Product" data-tags="AI">
-  <a href="/blog/article/deepseek-harness/"><span class="plate" style="view-transition-name:cover-deepseek-harness"><img src="/blog/assets/deepseek-harness/cover.png" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/deepseek-harness/"><span class="plate" data-image-frame style="view-transition-name:cover-deepseek-harness"><img src="/blog/assets/deepseek-harness/cover.png" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>AI 产品</span><time datetime="2026-08-14">2026.08.14</time><span>7 分钟</span></div><h2>当 Agent 变成“插件市场”：DeepSeek Harness 到底特别在哪</h2><p>DeepSeek 把 Agent 的每一块能力都做成可插拔的“积木”，开源、能自己改。它不一定跑得最快，但很可能是最“你能管得住”的那一个。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Personal IP" data-tags="个人IP,自媒体">
-  <a href="/blog/article/national-fitness-plan-thoughts/"><span class="plate" style="view-transition-name:cover-national-fitness-plan-thoughts"><img src="/blog/assets/plates/national-fitness-plan-thoughts.webp" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/national-fitness-plan-thoughts/"><span class="plate" data-image-frame style="view-transition-name:cover-national-fitness-plan-thoughts"><img src="/blog/assets/plates/national-fitness-plan-thoughts.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>个人成长</span><time datetime="2026-07-24">2026.07.24</time><span>5 分钟</span></div><h2>国务院刚发的全民健身计划，我健身两年的一些真心话</h2><p>《全民健身计划(2026—2030年)》写进十五五，我举双手赞成——因为我自己已经健身两年，也早就开始转向更科学的生活方式了。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI">
-  <a href="/blog/article/ai-digital-employee-workflow-gap/"><span class="plate" style="view-transition-name:cover-ai-digital-employee-workflow-gap"><img src="/blog/assets/ai-digital-employee-workflow-gap/cover.png" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/ai-digital-employee-workflow-gap/"><span class="plate" data-image-frame style="view-transition-name:cover-ai-digital-employee-workflow-gap"><img src="/blog/assets/ai-digital-employee-workflow-gap/cover.png" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-07-17">2026.07.17</time><span>9 分钟</span></div><h2>把 AI 培养成数字员工，才是真正的提效</h2><p>很多组织已经买了 AI，却还没有把它放进工作流、知识库和交付闭环里。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI">
-  <a href="/blog/article/workbuddy-agent-product-thinking/"><span class="plate" style="view-transition-name:cover-workbuddy-agent-product-thinking"><img src="/blog/assets/workbuddy-agent-product-thinking/cover.png" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/workbuddy-agent-product-thinking/"><span class="plate" data-image-frame style="view-transition-name:cover-workbuddy-agent-product-thinking"><img src="/blog/assets/workbuddy-agent-product-thinking/cover.png" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-07-16">2026.07.16</time><span>9 分钟</span></div><h2>Agent 时代，产品不能只做给人用了</h2><p>从 WorkBuddy、Codex 和 Claude 的体验差异出发，聊聊为什么下一代产品需要 To Agent 的产品思维。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI">
-  <a href="/blog/article/big-tech-high-salary-filter/"><span class="plate" style="view-transition-name:cover-big-tech-high-salary-filter"><img src="/blog/assets/plates/big-tech-high-salary-filter.webp" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/big-tech-high-salary-filter/"><span class="plate" data-image-frame style="view-transition-name:cover-big-tech-high-salary-filter"><img src="/blog/assets/plates/big-tech-high-salary-filter.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-07-07">2026.07.07</time><span>9 分钟</span></div><h2>入职金融圈第一天，我第一次开始怀疑：我们是不是都被互联网大厂的高薪滤镜骗了？</h2><p>入职一家金融机构的第一天，楼下停着的埃尔法和迈巴赫让我重新算了一遍职业这笔账——前五年还是后三十年？</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI">
-  <a href="/blog/article/apple-price-macbook-worth/"><span class="plate" style="view-transition-name:cover-apple-price-macbook-worth"><img src="/blog/assets/apple-price-macbook-worth/cover.png" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/apple-price-macbook-worth/"><span class="plate" data-image-frame style="view-transition-name:cover-apple-price-macbook-worth"><img src="/blog/assets/apple-price-macbook-worth/cover.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-06-27">2026.06.27</time><span>8 分钟</span></div><h2>苹果涨价之后，我反而更确定 MacBook 是值得的</h2><p>贵不贵不只看标价，还要看一台设备能不能把你的时间从消耗里拉回创造。</p></div>
   </a>
 </article>
 <article class="post-card" data-category="Product Notes" data-tags="AI">
-  <a href="/blog/article/ai-personal-ip-three-layer-system/"><span class="plate" style="view-transition-name:cover-ai-personal-ip-three-layer-system"><img src="/blog/assets/plates/site-cover.webp" alt="" loading="lazy" decoding="async"></span>
+  <a href="/blog/article/ai-personal-ip-three-layer-system/"><span class="plate" data-image-frame style="view-transition-name:cover-ai-personal-ip-three-layer-system"><img src="/blog/assets/plates/site-cover.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="post-copy"><div class="post-meta"><span>产品思考</span><time datetime="2026-06-25">2026.06.25</time><span>4 分钟</span></div><h2>AI 时代个人 IP 的三层结构：自媒体账号、个人主页与知识库</h2><p>AI 时代做个人 IP，不应该只盯着某一个平台涨粉。更稳定的结构是：自媒体账号负责被看见，个人主页负责建立信任，知识库、博客和作品集负责长期沉淀。</p></div>
   </a>
 </article></div>

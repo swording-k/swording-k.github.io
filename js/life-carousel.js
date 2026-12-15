@@ -1,3 +1,5 @@
+import { watchImages } from "./image-loading.js?v=1";
+
 /* =========================================================================
  * Life Moments Carousel — Instant real-IMG rendering + click-origin ink reveal
  * Eliminates 24MB Promise.all blocking and ShadowDOM intrinsic-width overflow.
@@ -5,13 +7,13 @@
  * ========================================================================= */
 
 const PHOTOS = [
-    { src: "images/life/life-20261006.jpg", alt: "山间溪畔徒步，肩上搭着衬衫" },
-    { src: "images/life/life-20260711.jpg", alt: "夏日优衣库试衣镜前的穿搭自拍" },
-    { src: "images/life/life-20260726.jpg", alt: "傍晚街头路口的出行随拍" },
-    { src: "images/life/life-20260809.jpg", alt: "夏夜运动后的户外随拍" },
-    { src: "images/life/life-20261031.jpg", alt: "黄昏湖畔远眺城市天际线" },
-    { src: "images/life/life-20261107.jpg", alt: "纸灯旁深夜写代码的房间" },
-    { src: "images/life/life-20261127.jpg", alt: "绿水河畔观景台前的留念" }
+    { src: "images/life/life-20261006.webp", alt: "山间溪畔徒步，肩上搭着衬衫" },
+    { src: "images/life/life-20260711.webp", alt: "夏日优衣库试衣镜前的穿搭自拍" },
+    { src: "images/life/life-20260726.webp", alt: "傍晚街头路口的出行随拍" },
+    { src: "images/life/life-20260809.webp", alt: "夏夜运动后的户外随拍" },
+    { src: "images/life/life-20261031.webp", alt: "黄昏湖畔远眺城市天际线" },
+    { src: "images/life/life-20261107.webp", alt: "纸灯旁深夜写代码的房间" },
+    { src: "images/life/life-20261127.webp", alt: "绿水河畔观景台前的留念" }
 ];
 
 const preloaded = new Set();
@@ -31,20 +33,10 @@ function initLifeCarousel() {
 
     mountNode.setAttribute("role", "region");
     mountNode.setAttribute("aria-label", "生活照轮播");
-    mountNode.innerHTML = "";
-
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const stage = document.createElement("div");
-    stage.className = "life-stage";
-
-    const baseImg = document.createElement("img");
-    baseImg.className = "life-photo-img";
-    baseImg.src = PHOTOS[0].src;
-    baseImg.alt = PHOTOS[0].alt;
-    baseImg.loading = "eager";
-    baseImg.decoding = "async";
-    baseImg.draggable = false;
+    const stage = mountNode.querySelector(".life-stage");
+    const baseImg = stage.querySelector(".life-photo-img");
+    watchImages(stage, [baseImg]);
 
     const overlayImg = document.createElement("img");
     overlayImg.className = "life-photo-img life-photo-incoming";
@@ -75,8 +67,7 @@ function initLifeCarousel() {
     counter.className = "life-counter";
     counter.setAttribute("aria-live", "polite");
 
-    stage.append(baseImg, overlayImg, hitArea, prevBtn, nextBtn, counter);
-    mountNode.appendChild(stage);
+    stage.append(overlayImg, hitArea, prevBtn, nextBtn, counter);
 
     let currentIndex = 0;
     let requestedIndex = currentIndex;
@@ -88,8 +79,6 @@ function initLifeCarousel() {
         counter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(PHOTOS.length).padStart(2, "0")}`;
         hitArea.setAttribute("aria-label", `下一张生活照（当前：${current.alt}）`);
         stage.dataset.index = String(currentIndex);
-        // Gently warm up adjacent photos after initial load
-        preloadPhoto(currentIndex + 1);
     }
 
     function hideOverlay() {
@@ -105,6 +94,8 @@ function initLifeCarousel() {
         baseImg.src = item.src;
         baseImg.alt = item.alt;
         hideOverlay();
+        watchImages(stage, [baseImg]);
+        preloadPhoto(currentIndex + 1);
         syncMeta();
     }
 
@@ -113,7 +104,10 @@ function initLifeCarousel() {
         const nextIndex = requestedIndex;
         const token = ++generation;
         hideOverlay();
-        if (nextIndex === currentIndex) return;
+        if (nextIndex === currentIndex) {
+            watchImages(stage, [baseImg]);
+            return;
+        }
 
         if (!overlayImg.decode) {
             commit(nextIndex);
@@ -121,6 +115,7 @@ function initLifeCarousel() {
         }
 
         overlayImg.src = PHOTOS[nextIndex].src;
+        watchImages(stage, [overlayImg]);
         try {
             await overlayImg.decode();
         } catch {
@@ -198,12 +193,9 @@ function initLifeCarousel() {
         }
     });
 
-    baseImg.addEventListener("load", () => {
-        stage.dataset.loaded = "true";
-    }, { once: true });
-    if (baseImg.complete && baseImg.naturalWidth > 0) {
-        stage.dataset.loaded = "true";
-    }
+    // Lazy-load the first frame. Warm its neighbor only once it actually arrives.
+    if (baseImg.complete && baseImg.naturalWidth) preloadPhoto(1);
+    else baseImg.addEventListener("load", () => preloadPhoto(currentIndex + 1), { once: true });
 
     syncMeta();
 }

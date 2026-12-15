@@ -1,0 +1,92 @@
+[data-image-frame] {
+    --image-load-ink: #ecd4a1;
+    --image-load-background: #211911ed;
+}
+html.journal-page:not([data-theme="night"]) [data-image-frame] {
+    --image-load-ink: #79582d;
+    --image-load-background: #f5ebd8ed;
+}
+[data-image-frame][data-image-state="loading"],
+[data-image-frame][data-image-state="error"] {
+    background-image: radial-gradient(ellipse at center, #b88c4825, transparent 72%);
+}
+[data-image-frame] img[data-image-state] {
+    transition-property: opacity, transform, translate, scale, filter;
+}
+[data-image-frame] img[data-image-state="loading"],
+[data-image-frame] img[data-image-state="error"] {
+    opacity: 0;
+}
+[data-image-frame] img[data-image-state="ready"] {
+    animation: image-arrive .22s ease-out;
+}
+@keyframes image-arrive {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+.image-load-status {
+    position: absolute;
+    z-index: 4;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    padding: .45em .7em;
+    border: 1px solid #b88c484d;
+    border-radius: 4px;
+    background: var(--image-load-background);
+    color: var(--image-load-ink);
+    font: 500 12px/1.4 system-ui, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+}
+[data-image-state="loading"] > .image-load-status::before {
+    content: "";
+    width: .95em;
+    height: .95em;
+    border: 1px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: image-load-spin .85s linear infinite;
+}
+@keyframes image-load-spin {
+    to { rotate: 1turn; }
+}
+.image-load-frame,
+.article-image-frame {
+    position: relative;
+    display: block;
+}
+.epic-project-image {
+    flex-shrink: 0;
+}
+.article-image-frame:is([data-image-state="loading"], [data-image-state="error"]) {
+    min-height: 9rem;
+}
+.project-card-head > .image-load-status {
+    left: 26px;
+    padding: 5px;
+    font-size: 0;
+}
+.project-card-head > .image-load-status::before {
+    width: 13px;
+    height: 13px;
+}
+.project-card-head[data-image-state="error"] > .image-load-status::before {
+    content: "—";
+    font-size: 12px;
+    text-align: center;
+}
+.life-stage > .image-load-status {
+    z-index: 5;
+}
+.crisp-visual > .image-load-status {
+    font-size: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-image-frame] img[data-image-state],
+    [data-image-state="loading"] > .image-load-status::before {
+        animation: none;
+    }
+}

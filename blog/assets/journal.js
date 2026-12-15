@@ -87,7 +87,9 @@ for (const img of document.querySelectorAll(".article-body img")) {
     img.tabIndex = 0;
     img.setAttribute("role","button");
     img.setAttribute("aria-label", "查看大图 " + caption);
-    img.addEventListener("click", () => preview(img.currentSrc, caption));
+    img.addEventListener("click", () => {
+        if (img.complete && img.naturalWidth) preview(img.currentSrc, caption);
+    });
     img.addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

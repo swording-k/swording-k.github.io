@@ -190,10 +190,9 @@
 }
 
 /* One deliberate loading state instead of flashing the source list and the flat fallback book. */
-:where(html:not(.mobile-reading)) .projects.epic-book-pending :is(.project-ledger,.featured-project,.showcase-rail),
 .projects.epic-book-loading :is(.project-ledger,.featured-project,.showcase-rail) { display:none!important; }
-.epic-book-boot { display:none; min-height:620px; align-items:center; justify-content:center; flex-direction:column; gap:18px; text-align:center; color:#a99c83; }
-:where(html:not(.mobile-reading)) .projects.epic-book-pending .epic-book-boot { display:flex; }
+.epic-book-boot { display:none; min-height:104px; margin-block:0 28px; align-items:center; justify-content:center; flex-direction:column; gap:12px; text-align:center; color:#a99c83; }
+.projects.epic-book-pending .epic-book-boot { display:flex; }
 html.mobile-reading, .mobile-reading body { overscroll-behavior-y:contain; }
 .mobile-reading .epic-book { grid-template-columns:minmax(0,1fr); }
 .mobile-reading .reveal { opacity:1; visibility:visible; transform:none; }
@@ -255,7 +254,6 @@ html.mobile-reading, .mobile-reading body { overscroll-behavior-y:contain; }
 .epic-book-loading-boot.is-done { opacity:0;pointer-events:none; }
 .epic-book-loading-title { font:400 34px/1.4 'Songti SC',Georgia,serif;letter-spacing:.22em;text-indent:.22em;color:#dcc79e; }
 @keyframes epic-book-spin { to { transform:rotate(360deg); } }
-@media(max-width:900px){ .epic-book-boot { min-height:520px; } }
 @media(prefers-reduced-motion:reduce){ .epic-book-boot-mark { animation:none; } }
 
 /* Mobile reading keeps native lettering on the final compositing layer throughout a turn. */

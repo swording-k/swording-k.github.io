@@ -53,7 +53,7 @@ function startMotion() {
         moving(".article-heading", ".article-head", -22);
         for (const block of document.querySelectorAll(".post-copy, .article-heading, .mast-copy")) {
             gsap.from(block.children, {
-                y:16, opacity:0, stagger:.055, duration:.65, ease:"power3.out", clearProps:"opacity,transform",
+                y:12, stagger:.055, duration:.65, ease:"power3.out", clearProps:"transform",
                 scrollTrigger:{ trigger:block, start:"top 98%", once:true }
             });
         }

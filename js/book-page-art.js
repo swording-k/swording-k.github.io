@@ -1,3 +1,5 @@
+import { watchImages } from "./image-loading.js?v=1";
+
 // Canvas is only the ink on the physical paper, never a substitute for geometry.
 const PW=768, PH=1056;
 const serif='"Songti SC", "Noto Serif CJK SC", Georgia, serif';
@@ -8,7 +10,7 @@ const visuals=[
   [/atoll/i,'images/book/atoll-stats.webp','产品界面','images/book/atoll-media.webp'],
   [/workisland/i,'images/book/workisland-approval.webp','产品界面示例'],
   [/theme/i,'images/book/theme-studio.webp','主题工作台'],
-  [/最后的书店/,'images/last-bookstore-poster.png','作品海报'],
+  [/最后的书店/,'images/last-bookstore-poster.webp','作品海报'],
   [/lovecourt/i,'images/book/lovecourt-home.webp','产品界面']
 ];
 const petPortraits=[['images/book/pet-buddy.webp','原创健身小人'],['images/book/pet-zoro.webp','索隆'],['images/book/pet-spongebob.webp','海绵宝宝']];
@@ -168,6 +170,9 @@ export function createCrispPage(index,count,chapters) {
     el.querySelector('.crisp-visual').replaceChildren(...portraits);
   }
   if(spec?.[3]){const detail=document.createElement('img');detail.src=spec[3];detail.alt='Atoll 媒体控制';detail.className='crisp-image-detail';detail.draggable=false;el.querySelector('.crisp-visual').append(detail);}
+  const visualFrame=el.querySelector('.crisp-visual');
+  visualFrame.dataset.imageFrame='';
+  watchImages(visualFrame);
   const actions=el.querySelector('.crisp-actions');
   for(const {label,link,x,y,width,height} of pageActions(ch,visual)){
     const control=link?link.cloneNode(false):document.createElement('button');

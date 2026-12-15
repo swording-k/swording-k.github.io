@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { paintBookPage, preloadBookImages } from '../js/book-page-art.js';
 
 const titles=['FitGenius','Atoll','WorkIsland','MEME lab','Codex Theme Creator','最后的书店','电竞天赋检测站','LoveCourt','Codex Pet Collection','个人博客','AI Job Notes'];
-const chapters=titles.map(title=>({title,label:'',intro:'',notes:'',links:[],icon:{getAttribute:()=> 'images/atoll-icon.png'}}));
+const chapters=titles.map(title=>({title,label:'',intro:'',notes:'',links:[],icon:{getAttribute:()=> 'images/atoll-icon.webp'}}));
 test('every book image is present in the publishable tree',()=>{
   preloadBookImages(chapters,src=>assert.ok(existsSync(new URL('../'+src,import.meta.url)),src));
 });
@@ -18,6 +18,6 @@ test('an unavailable screenshot retains the product icon instead of an empty mou
   const icon={naturalWidth:128,naturalHeight:128},drawn=[];
   const ctx={canvas:{width:768,height:1056},save(){},restore(){},scale(){},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},
     createLinearGradient:()=>({addColorStop(){}}),measureText:v=>({width:v.length*20}),fillText(){},drawImage:(...args)=>drawn.push(args)};
-  paintBookPage(ctx,1,4,chapters,src=>src==='images/atoll-icon.png'?icon:null);
+  paintBookPage(ctx,1,4,chapters,src=>src==='images/atoll-icon.webp'?icon:null);
   assert.ok(drawn.some(([img,,,w])=>img===icon&&w>300),'large product identity must survive screenshot failure');
 });

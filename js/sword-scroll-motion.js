@@ -108,8 +108,8 @@ function animateScrollFlow(gsap, ScrollTrigger) {
     });
 
     gsap.from(".essay-strip :is(time,h3,p)", {
-        opacity: 0, ease: "none",
-        scrollTrigger: { trigger: ".essay-strip", start: "top 69%", end: "top 49%", scrub: true }
+        opacity: .65, ease: "none",
+        scrollTrigger: { trigger: ".essay-strip", start: "top 84%", end: "top 64%", scrub: true }
     });
 
     // 1. Scrubbed chapter-bridge axis hairlines drawing smoothly on scroll
@@ -148,7 +148,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         if (kicker) {
             tl.fromTo(
                 kicker,
-                { x: -16, autoAlpha: 0 },
+                { x: -16 },
                 { x: 0, autoAlpha: 1, duration: 0.48, ease: "power2.out" },
                 0
             );
@@ -156,7 +156,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         if (title) {
             tl.fromTo(
                 title,
-                { y: 26, autoAlpha: 0 },
+                { y: 26 },
                 { y: 0, autoAlpha: 1, duration: 0.72, ease: "power3.out" },
                 0.06
             );
@@ -164,7 +164,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
         if (intro) {
             tl.fromTo(
                 intro,
-                { y: 18, autoAlpha: 0 },
+                { y: 18 },
                 { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" },
                 0.16
             );
@@ -176,7 +176,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
     if (profilePanel) {
         gsap.fromTo(
             profilePanel,
-            { y: 28, autoAlpha: 0 },
+            { y: 28 },
             {
                 y: 0,
                 autoAlpha: 1,
@@ -195,7 +195,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
     if (capCards.length) {
         gsap.fromTo(
             capCards,
-            { y: 22, autoAlpha: 0 },
+            { y: 22 },
             {
                 y: 0,
                 autoAlpha: 1,
@@ -221,7 +221,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
     if (credItems.length) {
         gsap.fromTo(
             credItems,
-            { y: 14, autoAlpha: 0 },
+            { y: 14 },
             {
                 y: 0,
                 autoAlpha: 1,
@@ -290,12 +290,12 @@ function animateScrollFlow(gsap, ScrollTrigger) {
             }
         });
         if (lifeCopy) {
-            tl.fromTo(lifeCopy, { x: -18, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.68, ease: "power3.out" }, 0);
+            tl.fromTo(lifeCopy, { x: -18 }, { x: 0, autoAlpha: 1, duration: 0.68, ease: "power3.out" }, 0);
         }
         if (lifeCards.length) {
             tl.fromTo(
                 lifeCards,
-                { x: 20, autoAlpha: 0 },
+                { x: 20 },
                 { x: 0, autoAlpha: 1, duration: 0.6, stagger: 0.11, ease: "power3.out" },
                 0.1
             );
@@ -307,7 +307,7 @@ function animateScrollFlow(gsap, ScrollTrigger) {
     if (socialCards.length) {
         gsap.fromTo(
             socialCards,
-            { y: 16, autoAlpha: 0 },
+            { y: 16 },
             {
                 y: 0,
                 autoAlpha: 1,
