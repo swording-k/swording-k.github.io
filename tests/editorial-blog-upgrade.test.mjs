@@ -54,7 +54,7 @@ test("hero affiliation order remains strictly 01 中南大学 -> 02 洋来社 ->
     assert.ok(idxCSU < idxIgnai && idxIgnai < idxLev0, "hero affiliation order must be 中南大学 -> 洋来社 -> LEV0");
 });
 
-test("projects ordering matches 69db543 and AI Job Notes stays public", async () => {
+test("projects ordering keeps Gaze third in 开源贡献 and AI Job Notes stays public", async () => {
     const html = await load("index.html");
     const projectsSection = html.match(/<section class="projects[\s\S]*?<\/section>/)?.[0] ?? "";
     const headings = [...projectsSection.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1].trim());
@@ -63,6 +63,7 @@ test("projects ordering matches 69db543 and AI Job Notes stays public", async ()
         "FitGenius",
         "Atoll",
         "MineRadio",
+        "Gaze",
         "WorkIsland",
         "MEME lab",
         "少年创想家",
@@ -78,6 +79,15 @@ test("projects ordering matches 69db543 and AI Job Notes stays public", async ()
 
     const notesCard = projectsSection.match(/<article class="project-card notes-card\b[\s\S]*?<\/article>/)?.[0] ?? "";
     assert.match(notesCard, /href="https:\/\/killian\.com\.cn\/notes\/"/);
+
+    const openSourceCards = [...projectsSection.matchAll(/<article class="project-card [^"]*" data-book-category="开源贡献">[\s\S]*?<h3>([^<]+)<\/h3>/g)]
+        .map((m) => m[1].trim());
+    assert.deepEqual(openSourceCards, ["Atoll", "MineRadio", "Gaze"]);
+
+    const gazeCard = projectsSection.match(/<article class="project-card gaze-card\b[\s\S]*?<\/article>/)?.[0] ?? "";
+    assert.match(gazeCard, /data-book-category="开源贡献"/);
+    assert.match(gazeCard, /href="https:\/\/github\.com\/OwenCope\/Gaze\/pull\/105"/);
+    assert.match(gazeCard, /href="https:\/\/github\.com\/OwenCope\/Gaze\/pull\/106"/);
 });
 
 test("editorial engagement ledger replaces dark service-strip and preserves FDE copy", async () => {

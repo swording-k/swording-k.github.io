@@ -6,6 +6,10 @@
 
 分类为个人产品、开源贡献、黑客松作品、工具与内容。新增作品时，沿用原文章结构并填写分类即可加入；未知分类暂归工具与内容。
 
+## 2026-12-24 Gaze 开源贡献
+
+新增 Gaze（Mac 人脸解锁应用，[OwenCope/Gaze](https://github.com/OwenCope/Gaze)），归类为开源贡献，排在 Atoll、MineRadio 之后第三位。只写已合并的两个修复 PR，不冒充自己作品：[#105](https://github.com/OwenCope/Gaze/pull/105) 修新克隆构建（可选虹膜模型占位导致 coremlc 中断，改走像素瞳孔兜底）；[#106](https://github.com/OwenCope/Gaze/pull/106) 修刘海胶囊尺寸 / 形状切换时几何不刷新。均于 2026-12-20 合并。卡片按钮依次为 PR #105、PR #106、GitHub 仓库；未新增图标素材，书页左页只显示类目、标题与标签。
+
 ## 2026-11-27 少年创想家官网
 
 新增少年创想家官网，展示青少年 AI 教育网站的品牌、交互和动效设计；品牌图来自本机官网仓库的 `site/public/assets/brand-wave.png`，官网入口为 https://youngmakers.com.cn/。前端动效经验整理在 [前端设计与动效工作流](frontend-motion-workflow.md)。
@@ -37,6 +41,7 @@
 - FitGenius：工程 README、AGENTS 中的训练/饮食、Apple Vision、Watch、CloudBase；产品事实以已上架版本为准，不再写开发流程自述。
 - WorkIsland：当前 README 的本地工作界面、审批/提问/完成及回源功能；团队核心成员，不写成独立创建。
 - Atoll：README、本人 git 历史与已有 PR #544/#566 贡献说明；保留带日期的历史规模数据，不冒充实时统计。
+- Gaze：OwenCope/Gaze 仓库与本人已合并 PR #105/#106（2026-12-20 合并）；只写这两个修复，不写成自己作品。
 - Codex Theme Creator：codex-skins/AGENTS 与 README，架构为 Electron 主题管理器、创作 Skill、平台运行时；修正旧 Swift 标签。
 - 怪相馆 / MEME lab：WechatMemeLab/README 与 AGENTS 的照片/视频编辑、14 种预设、自由捏图、本地 GIF 导出；小程序入口与搜索名称由所有者本轮确认。
 - 最后的书店：当前 README 的七天叙事、24 本书、四种结局、自由书库与书中剧场；删除旧“尚未跑通”概括。
