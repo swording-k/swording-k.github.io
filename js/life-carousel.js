@@ -8,6 +8,7 @@ import { watchImages } from "./image-loading.js?v=1";
 
 const PHOTOS = [
     { src: "images/life/life-20261006.webp", alt: "山间溪畔徒步，肩上搭着衬衫" },
+    { src: "images/life/life-20261223.webp", alt: "深蓝西装白衬衫的证件照" },
     { src: "images/life/life-20260711.webp", alt: "夏日优衣库试衣镜前的穿搭自拍" },
     { src: "images/life/life-20260726.webp", alt: "傍晚街头路口的出行随拍" },
     { src: "images/life/life-20260809.webp", alt: "夏夜运动后的户外随拍" },

@@ -81,7 +81,7 @@ test('homepage and blog use the shared loader with motion-safe styling', () => {
 test('compressed assets meet homepage and blog image budgets', () => {
     const size = path => statSync(file(path)).size;
     const life = readdirSync(file('images/life'));
-    assert.equal(life.length, 7);
+    assert.equal(life.length, 8);
     for (const photo of life) {
         assert.match(photo, /^life-\d{8}\.webp$/);
         assert.ok(size('images/life/' + photo) <= 260 * 1024, photo);
