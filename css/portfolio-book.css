@@ -20,8 +20,20 @@
 .epic-chapters { display:grid;gap:3px;margin-top:20px;max-height:min(640px,calc(100svh - 330px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7c6b49 #15130f; }
 .epic-chapter-group { min-width:0;margin:0 0 20px; }
 .epic-chapter-group h4 { display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 17px/1.5 'Songti SC',Georgia,serif;color:#dfcda7;margin:0 0 7px;padding:0 7px; }
-.epic-chapter-group h4 span { color:#aa9a7e;font:12px/1.5 inherit;font-variant-numeric:tabular-nums; }
+.epic-chapter-group h4 .epic-group-count { color:#aa9a7e;font:12px/1.5 inherit;font-variant-numeric:tabular-nums; }
 .epic-chapter-items { display:grid;gap:3px; }
+.epic-chapters-wrap { position:relative; }
+.epic-group-toggle { display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left; }
+.epic-group-toggle:hover { color:#f1ddaf; }
+.epic-group-tri { font-size:10px;display:inline-block;transition:transform .2s; }
+.epic-chapter-group.collapsed .epic-group-tri { transform:rotate(-90deg); }
+.epic-chapter-group.collapsed .epic-chapter-items { display:none; }
+.epic-group-name { flex:1; }
+.epic-nav-hint { position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;pointer-events:none;color:#aa9a7e;background:linear-gradient(to bottom,transparent,#15130f 78%);opacity:0;transition:opacity .25s; }
+.epic-nav-hint.show { opacity:1; }
+.epic-nav-hint svg { animation:epic-nav-bob 1.6s ease-in-out infinite; }
+@keyframes epic-nav-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)} }
+@media(prefers-reduced-motion:reduce){.epic-nav-hint svg{animation:none}.epic-group-tri{transition:none}}
 .epic-chapter-group .epic-chapter { width:100%; }
 .pet-representatives { display:flex;gap:16px;align-items:end;margin:22px 0; }
 .pet-representatives figure { flex:1;min-width:0;margin:0;text-align:center; }

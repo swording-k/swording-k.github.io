@@ -28,17 +28,36 @@ function initBook() {
     notes:[...article.querySelectorAll('.project-notes span,.launch-strip span')].map(text).join(' · ') || text(article.querySelector('.project-notes,.launch-strip'))
   })));
   const shell=make('div','epic-library');
-  shell.innerHTML=`<div class="epic-library-top"><div><h3>锻造之书</h3><p>翻过一页，走进一个作品。</p></div><div class="epic-view-tools"><button type="button" class="epic-catalog-toggle" aria-expanded="false">目录</button><button type="button" class="epic-list-toggle" aria-pressed="false">列表阅读</button></div></div><div class="epic-library-layout"><aside class="epic-catalog" aria-label="锻造之书目录"><label class="epic-search-label">查找作品<input type="search" placeholder="搜索项目名称" aria-label="搜索项目名称"></label><nav class="epic-chapters"></nav><p class="epic-no-results" hidden>没有匹配的作品</p><p class="epic-catalog-note">目录可以直接跳转，<br>不必从第一页开始。</p></aside><div class="epic-desk"><div class="epic-book-wrap"><div class="epic-book" aria-label="可翻阅的项目作品册"></div></div><div class="epic-book-controls"><button type="button" data-book-action="prev" aria-label="上一页">←</button><div><output class="epic-page-status" aria-live="polite"></output><span>拖动页角 · 点击箭头翻页</span></div><button type="button" data-book-action="next" aria-label="下一页">→</button></div><div class="epic-chapter-controls"><button type="button" data-book-action="previous-chapter">上一作品</button><button type="button" data-book-action="cover">查看封面</button><button type="button" data-book-action="next-chapter">下一作品</button></div></div></div>`;
+  shell.innerHTML=`<div class="epic-library-top"><div><h3>锻造之书</h3><p>翻过一页，走进一个作品。</p></div><div class="epic-view-tools"><button type="button" class="epic-catalog-toggle" aria-expanded="false">目录</button><button type="button" class="epic-list-toggle" aria-pressed="false">列表阅读</button></div></div><div class="epic-library-layout"><aside class="epic-catalog" aria-label="锻造之书目录"><label class="epic-search-label">查找作品<input type="search" placeholder="搜索项目名称" aria-label="搜索项目名称"></label><div class="epic-chapters-wrap"><nav class="epic-chapters"></nav><div class="epic-nav-hint" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 3 12 9 20 3"/><polyline points="4 10 12 16 20 10"/></svg></div></div><p class="epic-no-results" hidden>没有匹配的作品</p><p class="epic-catalog-note">目录可以直接跳转，<br>不必从第一页开始。</p></aside><div class="epic-desk"><div class="epic-book-wrap"><div class="epic-book" aria-label="可翻阅的项目作品册"></div></div><div class="epic-book-controls"><button type="button" data-book-action="prev" aria-label="上一页">←</button><div><output class="epic-page-status" aria-live="polite"></output><span>拖动页角 · 点击箭头翻页</span></div><button type="button" data-book-action="next" aria-label="下一页">→</button></div><div class="epic-chapter-controls"><button type="button" data-book-action="previous-chapter">上一作品</button><button type="button" data-book-action="cover">查看封面</button><button type="button" data-book-action="next-chapter">下一作品</button></div></div></div>`;
   section.querySelector('.section-header').after(shell);
   const bookEl=shell.querySelector('.epic-book'), nav=shell.querySelector('.epic-chapters');
   const groups=new Map();
   for(const category of BOOK_CATEGORIES){
     const members=chapters.filter(ch=>ch.category===category);if(!members.length)continue;
-    const group=make('section','epic-chapter-group'),heading=make('h4','',category);
-    heading.append(make('span','',String(members.length)));
+    const group=make('section','epic-chapter-group collapsed'),heading=make('h4');
+    const toggle=make('button','epic-group-toggle');toggle.type='button';toggle.setAttribute('aria-expanded','false');
+    toggle.append(make('span','epic-group-tri','▾'),make('span','epic-group-name',category),make('span','epic-group-count',String(members.length)));
+    heading.append(toggle);
     const items=make('div','epic-chapter-items');group.append(heading,items);nav.append(group);groups.set(category,items);
   }
   const returnCover=make('button','epic-return-cover','返回封面');returnCover.type='button';returnCover.dataset.bookAction='cover';nav.before(returnCover);
+  const navHint=shell.querySelector('.epic-nav-hint');
+  function updateNavHint(){
+    const can=nav.scrollHeight>nav.clientHeight+4;
+    const atBottom=nav.scrollTop+nav.clientHeight>=nav.scrollHeight-4;
+    navHint.classList.toggle('show',can&&!atBottom);
+  }
+  nav.addEventListener('scroll',updateNavHint,{passive:true});
+  window.addEventListener('resize',updateNavHint);
+  function setGroupOpen(group,open){
+    group.classList.toggle('collapsed',!open);
+    group.querySelector('.epic-group-toggle').setAttribute('aria-expanded',String(open));
+    requestAnimationFrame(updateNavHint);
+  }
+  nav.querySelectorAll('.epic-group-toggle').forEach(btn=>{
+    btn.addEventListener('click',()=>setGroupOpen(btn.closest('.epic-chapter-group'),btn.closest('.epic-chapter-group').classList.contains('collapsed')));
+  });
+  requestAnimationFrame(updateNavHint);
   const pageNodes=[];
   function page(cls) {
     const p=make('section','epic-paper '+cls);
@@ -120,6 +139,7 @@ function initBook() {
     currentPage=pageNumber;currentChapter=pageChapter(pageNumber,chapters.length);
     const coverState=pageNumber===0||pageNumber===pageNodes.length-1;
     nav.querySelectorAll('.epic-chapter').forEach(b=>{b.setAttribute('aria-current',String(!coverState&&Number(b.dataset.chapter)===currentChapter));});
+    if(!coverState){const cur=nav.querySelector(`.epic-chapter[data-chapter="${currentChapter}"]`);const g=cur?.closest('.epic-chapter-group');if(g&&g.classList.contains('collapsed'))setGroupOpen(g,true);}
     shell.querySelector('.epic-page-status').textContent=coverState?'锻造之书':`${chapters[currentChapter].title} · ${currentChapter+1} / ${chapters.length}`;
     shell.querySelector('[data-book-action="prev"]').disabled=pageNumber===0;
     shell.querySelector('[data-book-action="next"]').disabled=pageNumber>=pageNodes.length-1;
@@ -169,7 +189,8 @@ function initBook() {
   shell.querySelector('input').addEventListener('input',e=>{
     const q=e.target.value.toLowerCase().trim();let found=0;
     nav.querySelectorAll('.epic-chapter').forEach(b=>{b.hidden=!matchesChapter(chapters[Number(b.dataset.chapter)],q);if(!b.hidden)found++;});
-    nav.querySelectorAll('.epic-chapter-group').forEach(group=>{group.hidden=![...group.querySelectorAll('.epic-chapter')].some(b=>!b.hidden);});
+    nav.querySelectorAll('.epic-chapter-group').forEach(group=>{group.hidden=![...group.querySelectorAll('.epic-chapter')].some(b=>!b.hidden);if(q&&!group.hidden)setGroupOpen(group,true);});
+    requestAnimationFrame(updateNavHint);
     shell.querySelector('.epic-no-results').hidden=found>0;
   });
   shell.querySelector('.epic-list-toggle').addEventListener('click',e=>{
