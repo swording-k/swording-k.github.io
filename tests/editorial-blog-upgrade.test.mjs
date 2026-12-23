@@ -71,13 +71,13 @@ test("projects ordering matches 69db543 and AI Job Notes stays public", async ()
         "最后的书店",
         "电竞天赋检测站",
         "LoveCourt",
-        "Codex Pet Collection",
+        "AI Job Notes",
         "个人博客",
-        "AI Job Notes"
+        "Codex Pet Collection"
     ]);
 
     const notesCard = projectsSection.match(/<article class="project-card notes-card\b[\s\S]*?<\/article>/)?.[0] ?? "";
-    assert.match(notesCard, /href="https:\/\/github\.com\/swording-k\/notes\/tree\/main\/notes\/ai-job-notes"/);
+    assert.match(notesCard, /href="https:\/\/killian\.com\.cn\/notes\/"/);
 });
 
 test("editorial engagement ledger replaces dark service-strip and preserves FDE copy", async () => {

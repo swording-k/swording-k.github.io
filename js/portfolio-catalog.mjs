@@ -1,4 +1,4 @@
-export const BOOK_CATEGORIES=['个人产品','开源贡献','黑客松作品','工具与内容'];
+export const BOOK_CATEGORIES=['工具与内容','个人产品','开源贡献','黑客松作品'];
 
 // Keep the article as the content source; only reorder its book projection.
 export function orderChapters(chapters) {
