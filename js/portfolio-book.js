@@ -6,7 +6,7 @@ import {
   createRendererStateMachine,
   applySingleRendererInvariant,
   computeBookControlState
-} from './book-renderer-state.js?v=apple-curl-2';
+} from './book-renderer-state.js?v=apple-curl-3';
 
 function initBook() {
   const section = document.querySelector('#projects');
@@ -496,7 +496,7 @@ function initBook() {
   async function loadFullBook() {
     const token = rendererState.beginAsyncUpgrade();
     try {
-      const { createBookScene } = await import('./portfolio-book-3d.js?v=apple-curl-2');
+      const { createBookScene } = await import('./portfolio-book-3d.js?v=apple-curl-3');
       const scene = await createBookScene(wrap, chapters, {
         initialPage: currentPage,
         onPage: sync,
@@ -531,7 +531,7 @@ function initBook() {
 
   if(mobileReading){
     startLoadingGuard();
-    import('./mobile-book.js?v=apple-curl-2')
+    import('./mobile-book.js?v=apple-curl-3')
       .then(({ createMobileBook }) => {
         const token = rendererState.beginAsyncUpgrade();
         const mobileBook = createMobileBook(wrap, chapters, {

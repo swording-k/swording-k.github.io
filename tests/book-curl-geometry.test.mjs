@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { restingPaperZ } from '../js/book-surface.mjs';
 import {
   MAX_CURL_ANGLE,
+  RESTING_SHEET_BASE_Z,
+  CURL_CLEARANCE_Z,
+  restingSheetWorldZ,
   computeObliqueCurlAngle,
   dampCurlAngle,
   computeCurlProfile,
@@ -77,19 +80,18 @@ test('curl starts flat on origin page, ends flat on destination page, and preser
         }
       }
 
-      // Every vertex clears both resting pages (0.009 + 0.04*sin(pi*u)) across the entire turn
-      for (const q of [0, 0.02, 0.15, 0.35, 0.5, 0.72, 0.9, 0.99, 1]) {
+      // Every vertex clears the exact restingSheetWorldZ(x) arch across the entire turn by >= 0.004
+      for (const q of [0, 0.01, 0.02, 0.05, 0.08, 0.12, 0.15, 0.35, 0.5, 0.72, 0.9, 0.99, 1]) {
         const profile = computeCurlProfile(q, theta, W, H);
-        for (let r = 0; r <= 12; r++) {
-          for (let c = 0; c <= 16; c++) {
-            const x0 = (c / 16) * W;
-            const y0 = H / 2 - (r / 12) * H;
+        for (let r = 0; r <= 16; r++) {
+          for (let c = 0; c <= 24; c++) {
+            const x0 = (c / 24) * W;
+            const y0 = H / 2 - (r / 16) * H;
             const v = evaluateCurlVertex(x0, y0, profile, { width: W, height: H, reverse });
-            const uRest = Math.min(1, Math.abs(v.x) / W);
-            const floorZ = restingPaperZ(uRest, 0.009);
+            const floorZ = restingSheetWorldZ(v.x, W, RESTING_SHEET_BASE_Z);
             assert.ok(
-              v.z > floorZ + 0.002,
-              `interpenetration at q=${q}, theta=${theta}, (${x0},${y0}): z=${v.z} <= ${floorZ}`
+              v.z - floorZ >= 0.004,
+              `interpenetration at q=${q}, theta=${theta}, (${x0},${y0}): z_curl=${v.z}, z_rest=${floorZ}, diff=${v.z - floorZ}`
             );
           }
         }
@@ -171,4 +173,52 @@ test('drag release physics and interactive corner peek respond accurately', () =
 
   const centerNoPeek = computeCornerPeek({ bx: 0.2, by: 0, width: W, height: H });
   assert.equal(centerNoPeek.active, false);
+});
+
+test('micro-peels (q = 0.01, 0.05, 0.12) and Corner Peek strictly clear the inner-spine arch crown without Z-fighting', () => {
+  const peekTop = computeCornerPeek({ bx: W * 0.94, by: H * 0.44, width: W, height: H });
+  const peekBottom = computeCornerPeek({ bx: W * 0.94, by: -H * 0.44, width: W, height: H });
+  const cases = [
+    { q: peekTop.progress, theta: peekTop.theta, label: 'corner-peek-top' },
+    { q: peekBottom.progress, theta: peekBottom.theta, label: 'corner-peek-bottom' },
+    { q: 0.01, theta: MAX_CURL_ANGLE, label: 'micro-peel-1%' },
+    { q: 0.05, theta: MAX_CURL_ANGLE, label: 'micro-peel-5%' },
+    { q: 0.08, theta: 0.42, label: 'micro-peel-8%' },
+    { q: 0.12, theta: MAX_CURL_ANGLE, label: 'micro-peel-12%' },
+    { q: 0.15, theta: -MAX_CURL_ANGLE, label: 'micro-peel-15%' }
+  ];
+
+  // Exact analytical arch crown of 0.04 * sin(pi * u^0.85) sits at u = 0.5^(1/0.85) ≈ 0.4424
+  const uCrown = Math.pow(0.5, 1 / 0.85);
+  const xCrown = uCrown * W;
+
+  // Dense sampling across the inner spine arch (including exact crown xCrown) and full page
+  for (const { q, theta, label } of cases) {
+    const profile = computeCurlProfile(q, theta, W, H);
+    for (const reverse of [false, true]) {
+      for (const yCrown of [-H * 0.4, 0, H * 0.4]) {
+        const vCrown = evaluateCurlVertex(xCrown, yCrown, profile, { width: W, height: H, reverse });
+        const crownRestZ = restingSheetWorldZ(vCrown.x, W, RESTING_SHEET_BASE_Z);
+        const crownClearance = vCrown.z - crownRestZ;
+        assert.ok(
+          crownClearance >= CURL_CLEARANCE_Z - 1e-6 && crownClearance >= 0.004,
+          `${label} reverse=${reverse} exact arch crown (${xCrown.toFixed(3)},${yCrown.toFixed(3)}): z_curl=${vCrown.z} vs z_rest=${crownRestZ} (clearance=${crownClearance})`
+        );
+      }
+
+      for (let col = 0; col <= 44; col++) {
+        for (let row = 0; row <= 32; row++) {
+          const x0 = (col / 44) * W;
+          const y0 = H / 2 - (row / 32) * H;
+          const v = evaluateCurlVertex(x0, y0, profile, { width: W, height: H, reverse });
+          const restingWorldZ = restingSheetWorldZ(v.x, W, RESTING_SHEET_BASE_Z);
+          const clearance = v.z - restingWorldZ;
+          assert.ok(
+            clearance >= CURL_CLEARANCE_Z - 1e-6 && clearance >= 0.004,
+            `${label} reverse=${reverse} (${x0.toFixed(3)},${y0.toFixed(3)}): z_curl=${v.z} vs z_rest=${restingWorldZ} (clearance=${clearance})`
+          );
+        }
+      }
+    }
+  }
 });

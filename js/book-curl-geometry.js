@@ -3,6 +3,8 @@
 // and strict clearance above both resting page arches.
 
 export const MAX_CURL_ANGLE = (35 * Math.PI) / 180;
+export const RESTING_SHEET_BASE_Z = 0.008;
+export const CURL_CLEARANCE_Z = 0.006;
 
 export function clamp(value, min, max) {
   return value < min ? min : value > max ? max : value;
@@ -13,8 +15,22 @@ export function smootherstep(edge0, edge1, x) {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
-export function restingArchZ(u, base = 0.013) {
-  return base + 0.04 * Math.sin(Math.PI * clamp(u, 0, 1));
+/**
+ * Canonical arch height offset above RESTING_SHEET_BASE_Z as a function of normalized
+ * distance from the center spine uSpine in [0, 1] (0 = spine x=0, 1 = outer fore-edge x=±W).
+ * Shared identically by resting Three.js meshes and curlMesh so unpeeled regions are strictly isomorphic.
+ */
+export function restingSheetArchOffset(uSpine) {
+  return 0.04 * Math.sin(Math.PI * Math.pow(clamp(uSpine, 0, 1), 0.85));
+}
+
+export function restingSheetWorldZ(x, width = 2.65, baseZ = RESTING_SHEET_BASE_Z) {
+  const uSpine = clamp(Math.abs(x) / width, 0, 1);
+  return baseZ + restingSheetArchOffset(uSpine);
+}
+
+export function restingArchZ(u, base = RESTING_SHEET_BASE_Z + CURL_CLEARANCE_Z) {
+  return base + restingSheetArchOffset(u);
 }
 
 /**
@@ -205,10 +221,12 @@ export function evaluateCurlVertex(
     nz = invLen;
   }
 
-  // Spine gutter ambient occlusion + monotone arch fade so elevated rolls never dip over the gutter.
+  // Isomorphic resting arch + strict positive CURL_CLEARANCE_Z (+0.006) + monotone lift fade:
+  // guarantees z_curl(x, y) - restingSheetWorldZ(x) >= 0.006 > 0.004 everywhere, including micro-peels & Corner Peek.
   const uCurr = clamp(Math.abs(xf) / width, 0, 1);
-  const archFade = Math.max(0, 1 - lift / 0.25);
-  const z = 0.013 + 0.04 * Math.sin(Math.PI * uCurr) * archFade + lift;
+  const archOffset = restingSheetArchOffset(uCurr);
+  const archFade = Math.max(0, 1 - lift / 0.28);
+  const z = RESTING_SHEET_BASE_Z + CURL_CLEARANCE_Z + archOffset * archFade + lift;
   const spineAO = 1 - 0.045 * Math.exp(-uCurr * 12) * archFade;
   ao *= spineAO;
 

@@ -1,7 +1,8 @@
 import * as THREE from './vendor/three.module.min.js';
-import { restingPaperZ } from './book-surface.mjs?v=5';
 import {
   MAX_CURL_ANGLE,
+  RESTING_SHEET_BASE_Z,
+  restingSheetArchOffset,
   clamp,
   computeObliqueCurlAngle,
   dampCurlAngle,
@@ -9,9 +10,9 @@ import {
   deformCurlBuffers,
   decideDragRelease,
   computeCornerPeek
-} from './book-curl-geometry.js?v=apple-curl-2';
-import { classifyBookPointerTap } from './book-renderer-state.js?v=apple-curl-2';
-import { paintBookPage, createCrispPage, preloadBookImages } from './book-page-art.js?v=apple-curl-2';
+} from './book-curl-geometry.js?v=apple-curl-3';
+import { classifyBookPointerTap } from './book-renderer-state.js?v=apple-curl-3';
+import { paintBookPage, createCrispPage, preloadBookImages } from './book-page-art.js?v=apple-curl-3';
 import { pageMatrix } from './book-projection.mjs';
 import { dragBookView, bookGesture } from './book-view-state.mjs?v=3';
 import { adjacentPage } from './portfolio-book-state.mjs?v=2';
@@ -306,9 +307,10 @@ export async function createBookScene(
     deskShadow.receiveShadow = true;
     scene.add(deskShadow);
 
-    // Shared real-time oblique curl shadow uniforms projected onto both resting sheets.
+    // Shared real-time oblique curl shadow & unpeeled-region occlusion uniforms for resting sheets.
     const curlShadowUniforms = {
       uCurlActive: { value: 0 },
+      uCurlVisible: { value: 0 },
       uCurlMirror: { value: 1 },
       uCreaseDir: { value: new THREE.Vector2(1, 0) },
       uCreasePos: { value: W },
@@ -318,11 +320,13 @@ export async function createBookScene(
 
     function resetShadowUniforms() {
       curlShadowUniforms.uCurlActive.value = 0;
+      curlShadowUniforms.uCurlVisible.value = 0;
     }
 
-    function updateShadowUniforms(profile, meshReverse, intensity = 1) {
+    function updateShadowUniforms(profile, meshReverse, intensity = 1, maskUnpeeled = true) {
       const fade = Math.pow(Math.sin(Math.PI * clamp(profile.q, 0, 1)), 0.38);
       curlShadowUniforms.uCurlActive.value = fade * intensity;
+      curlShadowUniforms.uCurlVisible.value = maskUnpeeled && curlMesh.visible ? 1 : 0;
       curlShadowUniforms.uCurlMirror.value = meshReverse ? -1 : 1;
       curlShadowUniforms.uCreaseDir.value.set(profile.cosT, profile.sinT);
       curlShadowUniforms.uCreasePos.value = profile.crease;
@@ -331,16 +335,20 @@ export async function createBookScene(
     }
 
     const mats = [0, 1].map((slot) => {
-      const offsetX = slot === 0 ? -W / 2 : W / 2;
+      const offsetX = slot === 0 ? -W / 2 + 0.001 : W / 2 - 0.001;
       const mat = new THREE.MeshStandardMaterial({
         color: 0xffffff,
         roughness: 0.96,
         bumpMap: grain,
-        bumpScale: 0.004
+        bumpScale: 0.004,
+        polygonOffset: true,
+        polygonOffsetFactor: 2,
+        polygonOffsetUnits: 2
       });
       mat.onBeforeCompile = (shader) => {
         shader.uniforms.uPageOffsetX = { value: offsetX };
         shader.uniforms.uCurlActive = curlShadowUniforms.uCurlActive;
+        shader.uniforms.uCurlVisible = curlShadowUniforms.uCurlVisible;
         shader.uniforms.uCurlMirror = curlShadowUniforms.uCurlMirror;
         shader.uniforms.uCreaseDir = curlShadowUniforms.uCreaseDir;
         shader.uniforms.uCreasePos = curlShadowUniforms.uCreasePos;
@@ -362,6 +370,7 @@ export async function createBookScene(
             '#include <common>',
             `#include <common>
             uniform float uCurlActive;
+            uniform float uCurlVisible;
             uniform float uCurlMirror;
             uniform vec2 uCreaseDir;
             uniform float uCreasePos;
@@ -372,6 +381,19 @@ export async function createBookScene(
           .replace(
             '#include <map_fragment>',
             `#include <map_fragment>
+            if (uCurlVisible > 0.5) {
+              float mxMask = vBookXY.x * uCurlMirror;
+              float myMask = vBookXY.y;
+              float distMask = mxMask * uCreaseDir.x + myMask * uCreaseDir.y - uCreasePos;
+              if (
+                mxMask > 0.025 &&
+                mxMask < ${(W - 0.025).toFixed(3)} &&
+                abs(myMask) < ${(H * 0.5 - 0.025).toFixed(3)} &&
+                distMask < -0.028
+              ) {
+                discard;
+              }
+            }
             if (uCurlActive > 0.001) {
               float mx = vBookXY.x * uCurlMirror;
               float my = vBookXY.y;
@@ -396,31 +418,35 @@ export async function createBookScene(
             }`
           );
       };
-      mat.customProgramCacheKey = () => `epic-resting-paper-${slot}-v1`;
+      mat.customProgramCacheKey = () => `epic-resting-paper-${slot}-v2`;
       return mat;
     });
 
-    function restingPaper(isLeft) {
-      const g = new THREE.PlaneGeometry(W, H, 40, 14);
+    function restingPaper(meshOffsetX) {
+      const g = new THREE.PlaneGeometry(W, H, 44, 16);
       const p = g.attributes.position;
       for (let i = 0; i < p.count; i++) {
-        // uSpine = 0 right at x = 0 (center spine seam), 1 at outer fore-edge:
-        // Both sheets meet seamlessly at z_local = 0 and arch gently upward from a soft center gutter fold.
-        const uLocal = p.getX(i) / W + 0.5;
-        const uSpine = isLeft ? 1 - uLocal : uLocal;
-        p.setZ(i, restingPaperZ(Math.pow(clamp(uSpine, 0, 1), 0.85), 0));
+        // Exact book-space X -> canonical restingSheetArchOffset(uSpine), strictly isomorphic with curlMesh!
+        const bookX = meshOffsetX + p.getX(i);
+        const uSpine = clamp(Math.abs(bookX) / W, 0, 1);
+        p.setZ(i, restingSheetArchOffset(uSpine));
       }
       g.computeVertexNormals();
       return g;
     }
 
-    const left = new THREE.Mesh(restingPaper(true), mats[0]);
-    left.position.set(-W / 2 + 0.001, 0, 0.008);
+    const leftOffsetX = -W / 2 + 0.001;
+    const rightOffsetX = W / 2 - 0.001;
+
+    const left = new THREE.Mesh(restingPaper(leftOffsetX), mats[0]);
+    left.position.set(leftOffsetX, 0, RESTING_SHEET_BASE_Z);
+    left.renderOrder = 1;
     left.receiveShadow = true;
     book.add(left);
 
-    const right = new THREE.Mesh(restingPaper(false), mats[1]);
-    right.position.set(W / 2 - 0.001, 0, 0.008);
+    const right = new THREE.Mesh(restingPaper(rightOffsetX), mats[1]);
+    right.position.set(rightOffsetX, 0, RESTING_SHEET_BASE_Z);
+    right.renderOrder = 1;
     right.receiveShadow = true;
     book.add(right);
 
@@ -497,6 +523,7 @@ export async function createBookScene(
     curlMat.customProgramCacheKey = () => 'epic-oblique-curl-sheet-v1';
 
     const curlMesh = new THREE.Mesh(curlGeom, curlMat);
+    curlMesh.renderOrder = 3;
     curlMesh.castShadow = !mobileReading;
     curlMesh.receiveShadow = false;
     curlMesh.visible = false;
@@ -536,7 +563,14 @@ export async function createBookScene(
     }
 
     function positionCrispPages() {
-      const busy = Boolean(animation || peekState.progress > 0.002);
+      const busy = Boolean(
+        animation ||
+          drag?.active ||
+          curlMesh.visible ||
+          peekState.active ||
+          peekState.progress > 0 ||
+          peekTarget.active
+      );
       crisp.hidden = busy;
       if (busy) return;
       if (!mobileReading && (current === 0 || current === count - 1)) {
@@ -658,7 +692,7 @@ export async function createBookScene(
       const texture = new THREE.CanvasTexture(texCanvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.minFilter = THREE.LinearMipmapLinearFilter;
-      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
       texture.userData.pageIndex = safeIndex;
       textures.set(safeIndex, texture);
       return texture;
@@ -678,8 +712,8 @@ export async function createBookScene(
       spine.scale.z = closed ? 0.79 / 0.31 : 1;
       spine.position.set(closed ? -0.04 : 0, 0, closed ? 0 : -0.22);
       frontBoard.visible = coverCorners.visible = closed;
-      right.position.x = closed || portrait ? W / 2 : W / 2 - 0.001;
-      right.position.z = closed ? 0.386 : 0.008;
+      right.position.x = closed || portrait ? W / 2 : rightOffsetX;
+      right.position.z = closed ? 0.386 : RESTING_SHEET_BASE_Z;
       leftWing.visible = !portrait && !closed;
       leftWing.rotation.y = 0;
       rightStack.position.x = closed || portrait ? W / 2 : W / 2 - 0.014;
@@ -742,7 +776,7 @@ export async function createBookScene(
       }
     }
 
-    function applyObliqueCurl(q, theta, meshReverse, shadowIntensity = 1) {
+    function applyObliqueCurl(q, theta, meshReverse, shadowIntensity = 1, maskUnpeeled = true) {
       const profile = computeCurlProfile(q, theta, W, H);
       deformCurlBuffers(
         curlGeom.attributes.position.array,
@@ -758,7 +792,7 @@ export async function createBookScene(
       curlGeom.attributes.position.needsUpdate = true;
       curlGeom.attributes.normal.needsUpdate = true;
       curlGeom.attributes.aCurlShade.needsUpdate = true;
-      updateShadowUniforms(profile, meshReverse, shadowIntensity);
+      updateShadowUniforms(profile, meshReverse, shadowIntensity, maskUnpeeled);
     }
 
     function coverPose(p) {
@@ -790,7 +824,7 @@ export async function createBookScene(
         coverPose(p);
       } else {
         const curlQ = animation.portraitUnroll ? 1 - p : p;
-        applyObliqueCurl(curlQ, animation.theta, animation.meshReverse, 1);
+        applyObliqueCurl(curlQ, animation.theta, animation.meshReverse, 1, !animation.portraitUnroll);
       }
     }
 
@@ -884,8 +918,9 @@ export async function createBookScene(
         peekState.boundReverse = peekState.reverse;
       }
       curlMesh.visible = true;
-      const curlQ = portrait && peekState.reverse ? 1 - peekState.progress : peekState.progress;
-      applyObliqueCurl(curlQ, peekState.theta, !portrait && peekState.reverse, 0.85);
+      const isPortraitUnroll = Boolean(portrait && peekState.reverse);
+      const curlQ = isPortraitUnroll ? 1 - peekState.progress : peekState.progress;
+      applyObliqueCurl(curlQ, peekState.theta, !portrait && peekState.reverse, 0.85, !isPortraitUnroll);
       draw();
 
       if (
@@ -1100,6 +1135,9 @@ export async function createBookScene(
       camera.aspect = width / height;
       frameCamera();
       book.rotation.set(0, -0.08, portrait ? -0.015 : -0.045);
+      if (!animation && (peekState.active || peekState.progress > 0)) {
+        cancelPeek(false);
+      }
       staticPages(current);
       if (animation) {
         if (animation.kind === 'paper') curlMesh.visible = true;

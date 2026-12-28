@@ -1,4 +1,4 @@
-import { createCrispPage } from './book-page-art.js?v=apple-curl-2';
+import { createCrispPage } from './book-page-art.js?v=apple-curl-3';
 import { mobileTurnFrames, shouldTurnByGesture } from './mobile-book-state.mjs';
 
 export function createMobileBook(host, chapters, { initialPage, onPage, readChapter }) {
