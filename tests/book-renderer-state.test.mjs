@@ -110,18 +110,20 @@ test('applySingleRendererInvariant enforces display:none + hidden + inert on .ep
   assert.deepEqual(removed, ['canvas', 'tools']);
 });
 
-test('real index.html catalog flips smoothly from Cover -> MineRadio -> icon-less Gaze -> Back Cover and back with zero errors', async () => {
+test('real index.html catalog wires official Gaze icon, eliminates fake AI icons, and flips Cover -> Back Cover -> Cover with zero errors', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const projectsSection = html.slice(html.indexOf('id="projects"'), html.indexOf('<!-- latest-essays:start -->'));
-  const cardRegex = /<(?:div|article)\s+class="([^"]*(?:featured-project|project-card)[^"]*)"[^>]*data-book-category="([^"]+)"[^>]*>([\s\S]*?)<\/(?:div|article)>/g;
-  const parsed = [];
-  for (const match of projectsSection.matchAll(cardRegex)) {
-    const [, , category, body] = match;
-    const title = body.match(/<h3>([^<]+)<\/h3>/)?.[1]?.trim() || '';
-    // Match icon only inside featured-visual or project-card-head, mirroring portfolio-book.js
-    const headMatch = body.match(/class="(?:featured-visual|project-card-head)"[^>]*>([\s\S]*?)<\/div>/);
+  const featuredChunk = projectsSection.slice(
+    projectsSection.indexOf('<div class="featured-project'),
+    projectsSection.indexOf('<div class="showcase-rail">')
+  );
+  const articleChunks = [...projectsSection.matchAll(/<article\s+class="[^"]*project-card[^"]*"[\s\S]*?<\/article>/g)].map((m) => m[0]);
+  const parsed = [featuredChunk, ...articleChunks].map((chunk) => {
+    const category = chunk.match(/data-book-category="([^"]+)"/)?.[1] || '';
+    const title = chunk.match(/<h3>([^<]+)<\/h3>/)?.[1]?.trim() || '';
+    const headMatch = chunk.match(/class="(?:featured-visual|project-card-head)"[^>]*>([\s\S]*?)<\/div>/);
     const iconSrc = headMatch?.[1]?.match(/<img[^>]+src="([^"]+)"/)?.[1] || null;
-    parsed.push({
+    return {
       title,
       category,
       label: '项目标签',
@@ -129,16 +131,26 @@ test('real index.html catalog flips smoothly from Cover -> MineRadio -> icon-les
       notes: '项目备注',
       links: [],
       icon: iconSrc ? { getAttribute: (attr) => (attr === 'src' ? iconSrc : null) } : null
-    });
-  }
+    };
+  });
 
   assert.ok(parsed.length >= 15, `expected >= 15 projects in index.html, found ${parsed.length}`);
   const chapters = orderChapters(parsed);
   const mineRadio = chapters.find((ch) => ch.title === 'MineRadio');
   const gaze = chapters.find((ch) => ch.title === 'Gaze');
+  const notes = chapters.find((ch) => ch.title === 'AI Job Notes');
   assert.ok(mineRadio, 'MineRadio must exist in ordered chapters');
   assert.ok(gaze, 'Gaze must exist in ordered chapters');
-  assert.equal(gaze.icon, null, 'Gaze has no img icon in index.html (the exact live crash trigger)');
+  assert.equal(
+    gaze.icon?.getAttribute('src'),
+    'images/gaze-icon.webp',
+    'Gaze must wire its authentic official App Icon instead of a placeholder'
+  );
+  assert.equal(notes?.icon, null, 'Pure knowledge-base / blog / web-only entries use Swiss chapter numbering without fake icons');
+  assert.doesNotMatch(
+    html,
+    /esports-talent-icon\.webp|ai-job-notes-icon\.svg|blog-project-icon\.svg|desktop-portfolio-icon\.svg/
+  );
   assert.equal(gaze.index, mineRadio.index + 1, 'Gaze sits immediately after MineRadio');
 
   const totalPages = chapters.length * 2 + 2;

@@ -15,10 +15,18 @@ const iconSrc = (chapter) => chapter?.icon?.getAttribute?.('src') || '';
 
 const visuals = [
   [/fit\s?genius/i, 'images/book/fitgenius-promo.webp', '产品界面'],
-  [/atoll/i, 'images/book/atoll-stats.webp', '产品界面', 'images/book/atoll-media.webp'],
   [/workisland/i, 'images/book/workisland-approval.webp', '产品界面示例'],
+  [/meme\s?lab/i, 'images/book/memelab-home.webp', '网页工作台'],
+  [/少年创想家/, 'images/book/youngmakers-home.webp', '品牌官网首页'],
   [/theme/i, 'images/book/theme-studio.webp', '主题工作台'],
-  [/最后的书店/, 'images/last-bookstore-poster.webp', '作品海报'],
+  [/桌面作品集/, 'images/book/desktop-portfolio-home.webp', '桌面系统界面'],
+  [/atoll/i, 'images/book/atoll-stats.webp', '产品界面', 'images/book/atoll-media.webp'],
+  [/mineradio/i, 'images/book/mineradio-home.webp', '可视化播放器'],
+  [/gaze/i, 'images/book/gaze-home.webp', 'macOS 产品界面'],
+  [/ai\s*job\s*notes/i, 'images/book/ai-job-notes-home.webp', '公开知识库界面'],
+  [/个人博客/, 'images/book/personal-blog-home.webp', '手记首页界面'],
+  [/最后的书店/, 'images/book/last-bookstore-home.webp', '叙事游戏界面'],
+  [/电竞天赋检测站/, 'images/book/esports-talent-home.webp', '六维检测 HUD'],
   [/lovecourt/i, 'images/book/lovecourt-home.webp', '产品界面']
 ];
 
@@ -75,31 +83,48 @@ function image(ctx, img, x, y, w, h) {
 }
 
 function pageActions(chapter, face) {
+  if (face) {
+    return [{ label: '完整介绍', x: 58, y: 954, width: 204, height: 50, isMarginalia: true }];
+  }
   const links = Array.isArray(chapter?.links) ? chapter.links : [];
-  const entries = face ? [] : links.slice(0, 3).map((link) => ({ link, label: link.textContent.trim() }));
-  entries.push({ label: '完整介绍' });
-  const columns = entries.length > 3 ? 2 : entries.length;
-  const width = Math.min(240, (652 - (columns - 1) * 14) / columns);
+  const entries = links.slice(0, 3).map((link, idx) => ({
+    link,
+    label: link.textContent.trim(),
+    isPrimary: idx === 0
+  }));
+  entries.push({ label: '完整介绍', isPrimary: false });
+  const columns = entries.length > 2 ? 2 : entries.length;
+  const gapX = 32;
+  const width = columns === 1 ? 308 : (652 - (columns - 1) * gapX) / columns;
   const rows = Math.ceil(entries.length / columns);
   return entries.map((entry, i) => ({
     ...entry,
-    x: 58 + (i % columns) * (width + 14),
-    y: 920 - (rows - 1 - Math.floor(i / columns)) * 76,
+    x: 58 + (i % columns) * (width + gapX),
+    y: 932 - (rows - 1 - Math.floor(i / columns)) * 60,
     width,
-    height: 68
+    height: 50
   }));
 }
 
-function rule(ctx, x, y, w, color) {
+function rule(ctx, x, y, w, color, lineWidth = 0.85) {
   ctx.strokeStyle = color;
-  ctx.lineWidth = 1;
+  ctx.lineWidth = lineWidth;
   ctx.beginPath();
   ctx.moveTo(x, y);
   ctx.lineTo(x + w, y);
   ctx.stroke();
 }
 
-function boxFrame(ctx, x, y, w, h, color, lineWidth = 1) {
+function vRule(ctx, x, y, h, color, lineWidth = 0.85) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x, y + h);
+  ctx.stroke();
+}
+
+function boxFrame(ctx, x, y, w, h, color, lineWidth = 0.85) {
   ctx.strokeStyle = color;
   ctx.lineWidth = lineWidth;
   ctx.beginPath();
@@ -112,25 +137,62 @@ function boxFrame(ctx, x, y, w, h, color, lineWidth = 1) {
   ctx.stroke();
 }
 
-function paintMonogramEmblem(ctx, chapter) {
-  const bx = 194, by = 368, bw = 380, bh = 380;
-  ctx.fillStyle = '#211c16';
+function paintEditorialCallout(ctx, entry) {
+  const { label, link, x, y, width, height, isPrimary, isMarginalia } = entry;
+  const baselineY = y + 34;
+  const lineY = y + height - 4;
+
+  if (isPrimary) {
+    // Taschen / Apple Design Archive style fine brass diamond marker + crisp archival ink + delicate hairline
+    ctx.fillStyle = '#9a7638';
+    ctx.fillRect(x + 1, baselineY - 12, 5, 5);
+    ctx.fillStyle = '#221c13';
+    ctx.font = `25px ${serif}`;
+    ctx.fillText(label, x + 16, baselineY, width - 48);
+    ctx.fillStyle = '#8b6a32';
+    ctx.font = `20px ${serif}`;
+    ctx.fillText('↗', x + width - 22, baselineY - 1);
+    rule(ctx, x, lineY, width, '#9e814f88', 1);
+  } else {
+    // Quiet typographic index entry with paper-blended hairline (zero solid rectangle background)
+    if (!isMarginalia) {
+      ctx.fillStyle = '#9c855e99';
+      ctx.fillRect(x + 2, baselineY - 10, 3, 3);
+    }
+    const textOffset = isMarginalia ? 0 : 14;
+    ctx.fillStyle = isMarginalia ? '#5c4e38' : '#3e3425';
+    ctx.font = `${isMarginalia ? 23 : 24}px ${serif}`;
+    ctx.fillText(label, x + textOffset, baselineY, width - textOffset - 28);
+    ctx.fillStyle = '#8a7249';
+    ctx.font = `19px ${serif}`;
+    ctx.fillText(link ? '↗' : '→', x + width - 22, baselineY - 1);
+    rule(ctx, x, lineY, width, isMarginalia ? '#9c855e44' : '#9c855e4d', 0.75);
+  }
+}
+
+function paintSwissChapterNumber(ctx, chapterNumStr, yTop) {
+  ctx.fillStyle = '#8a7147';
+  ctx.font = `28px ${serif}`;
+  ctx.fillText(chapterNumStr, 58, yTop + 34);
+  vRule(ctx, 104, yTop + 6, 36, '#9c855e55', 0.9);
+}
+
+function paintEditorialDirectoryCard(ctx, chapter, chapterNumStr) {
+  const bx = 54, by = 344, bw = 660, bh = 454;
+  ctx.fillStyle = '#f8f2e4';
   ctx.fillRect(bx, by, bw, bh);
-  boxFrame(ctx, bx + 12, by + 12, bw - 24, bh - 24, '#a68b5b88', 1.5);
-  boxFrame(ctx, bx + 20, by + 20, bw - 40, bh - 40, '#a68b5b38', 1);
+  boxFrame(ctx, bx, by, bw, bh, '#9c855e40', 1);
+  boxFrame(ctx, bx + 10, by + 10, bw - 20, bh - 20, '#9c855e22', 0.75);
 
-  const glyph = ((chapter?.title || '✦').trim().charAt(0) || '✦').toUpperCase();
-  const prevAlign = ctx.textAlign;
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#dec596';
-  ctx.font = `148px ${serif}`;
-  ctx.fillText(glyph, bx + bw / 2, by + 226);
-
-  rule(ctx, bx + 110, by + 266, bw - 220, '#a68b5b66');
-  ctx.fillStyle = '#a89471';
+  ctx.fillStyle = '#8c744c';
   ctx.font = `22px ${serif}`;
-  ctx.fillText(chapter?.category || '精选作品', bx + bw / 2, by + 312);
-  ctx.textAlign = prevAlign;
+  ctx.fillText(`ARCHIVE  ·  NO. ${chapterNumStr}`, bx + 36, by + 58);
+  rule(ctx, bx + 36, by + 76, bw - 72, '#9c855e38', 0.75);
+
+  ctx.fillStyle = '#282219';
+  text(ctx, chapter?.title || '', bx + 36, by + 144, bw - 72, 46, 60, 2);
+  ctx.fillStyle = '#5a4e3b';
+  text(ctx, chapter?.intro || '', bx + 36, by + 236, bw - 72, 26, 42, 4);
 }
 
 export function paintBookPage(ctx, index, count, chapters, load) {
@@ -147,23 +209,20 @@ export function paintBookPage(ctx, index, count, chapters, load) {
     if (!cover) {
       const stock = load('images/book/laid-paper-v1.webp');
       if (stock) ctx.drawImage(stock, 0, 0, PW, PH);
-      // Warm cotton-ivory laid paper grain & subtle deckle frame.
       for (let y = 0; y < PH; y += 4) {
-        ctx.fillStyle = y % 12 ? '#00000003' : '#ffffff06';
+        ctx.fillStyle = y % 12 ? '#00000002' : '#ffffff06';
         ctx.fillRect(0, y, PW, 1);
       }
-      boxFrame(ctx, 26, 26, PW - 52, PH - 52, '#8b775326', 1);
 
-      // Multi-stop bound spine gutter shadow + subtle arched paper ridge highlight.
-      const gutterWidth = 74;
+      // Warm sandstone-ivory paper fold AO (never pure black) so left & right sheets form one continuous spread.
+      const gutterWidth = 60;
       const gx0 = face ? PW : 0;
       const gx1 = face ? PW - gutterWidth : gutterWidth;
       const gutter = ctx.createLinearGradient(gx0, 0, gx1, 0);
-      gutter.addColorStop(0, '#1a120944');
-      gutter.addColorStop(0.28, '#2b1f1122');
-      gutter.addColorStop(0.62, '#3d2e1b0a');
-      gutter.addColorStop(0.84, '#fffcf41a');
-      gutter.addColorStop(1, '#00000000');
+      gutter.addColorStop(0, 'rgba(142, 121, 89, 0.14)');
+      gutter.addColorStop(0.26, 'rgba(156, 136, 102, 0.06)');
+      gutter.addColorStop(0.62, 'rgba(255, 252, 244, 0.18)');
+      gutter.addColorStop(1, 'rgba(255, 252, 244, 0)');
       ctx.fillStyle = gutter;
       ctx.fillRect(face ? PW - gutterWidth : 0, 0, gutterWidth, PH);
     }
@@ -224,28 +283,33 @@ export function paintBookPage(ctx, index, count, chapters, load) {
       return;
     }
 
-    const ch = chapters?.[Math.floor((index - 1) / 2)];
+    const chapterIdx = Math.floor((index - 1) / 2);
+    const ch = chapters?.[chapterIdx];
     if (!ch) return;
 
+    const chapterNumStr = String((ch.index ?? chapterIdx) + 1).padStart(2, '0');
     const spec = visuals.find((v) => v[0].test(ch.title || ''));
-    const ink = '#28231a', muted = '#73654c';
+    const ink = '#262017', muted = '#75674e';
     ctx.fillStyle = muted;
-    ctx.font = `25px ${sans}`;
-    ctx.fillText(face ? '锻造之书 / 杨锟' : '项目手记', 58, 75);
-    rule(ctx, 58, 94, 652, '#8b77532e');
+    ctx.font = `23px ${sans}`;
+    ctx.fillText(face ? `锻造之书  ·  NO. ${chapterNumStr}` : `项目手记  ·  ${ch.category || '作品集'}`, 58, 74);
+    rule(ctx, 58, 93, 652, '#9c855e30', 0.75);
 
     const src = iconSrc(ch);
     const productIcon = src ? load(src) : null;
-    if (productIcon) {
-      image(ctx, productIcon, 58, face ? 130 : 181, 48, 48);
+    if (src) {
+      if (productIcon) image(ctx, productIcon, 58, face ? 131 : 182, 46, 46);
+    } else {
+      paintSwissChapterNumber(ctx, chapterNumStr, face ? 132 : 183);
     }
-    const titleX = src ? 124 : 58;
+    const titleX = 122;
 
     if (face) {
       ctx.fillStyle = ink;
-      text(ctx, ch.title, titleX, 178, 714 - titleX, 54, 66, 2);
+      text(ctx, ch.title, titleX, 176, 714 - titleX, 52, 64, 2);
       ctx.fillStyle = muted;
-      text(ctx, ch.label, 54, 290, 660, 25, 36, 2);
+      text(ctx, ch.label, 58, 286, 652, 24, 35, 2);
+
       if (/pet/i.test(ch.title || '')) {
         petPortraits.forEach(([petSrc, label], i) => {
           image(ctx, load(petSrc), 60 + i * 226, 375, 188, 328);
@@ -257,11 +321,11 @@ export function paintBookPage(ctx, index, count, chapters, load) {
         ctx.textAlign = 'left';
       } else if (spec) {
         const img = load(spec[1]) || productIcon;
-        const tall = img && img.naturalHeight / img.naturalWidth > 1.15;
-        ctx.fillStyle = '#fbf6ea';
-        ctx.fillRect(48, 338, 670, 466);
-        boxFrame(ctx, 48, 338, 670, 466, '#8b775330', 1);
-        image(ctx, img, tall ? 110 : 60, 350, tall ? 546 : 646, 442);
+        const tall = img && img.naturalHeight / img.naturalWidth > 1.12;
+        ctx.fillStyle = '#faf5e9';
+        ctx.fillRect(48, 336, 672, 468);
+        boxFrame(ctx, 48, 336, 672, 468, '#9c855e38', 0.9);
+        image(ctx, img, tall ? 106 : 58, 348, tall ? 556 : 652, 444);
         const detail = spec[3] && load(spec[3]);
         if (detail) {
           ctx.fillStyle = '#080d0b';
@@ -271,35 +335,33 @@ export function paintBookPage(ctx, index, count, chapters, load) {
       } else if (productIcon) {
         image(ctx, productIcon, 205, 380, 358, 358);
       } else {
-        paintMonogramEmblem(ctx, ch);
+        paintEditorialDirectoryCard(ctx, ch, chapterNumStr);
       }
+
       const notes = bookNotes(ch.notes);
-      ctx.fillStyle = ink;
-      text(ctx, notes, 56, 874, 620, 24, 34, 2);
+      ctx.fillStyle = '#433828';
+      text(ctx, notes, 58, 868, 640, 23, 33, 2);
     } else {
       ctx.fillStyle = ink;
-      text(ctx, ch.title, titleX, 229, 714 - titleX, 54, 66, 2);
-      ctx.fillStyle = '#2d322a';
+      text(ctx, ch.title, titleX, 228, 714 - titleX, 52, 64, 2);
+      ctx.fillStyle = '#2d3129';
       const linksCount = Array.isArray(ch.links) ? ch.links.length : 0;
-      text(ctx, ch.intro, 58, 390, 644, 40, 62, linksCount > 2 ? 7 : 8);
+      text(ctx, ch.intro, 58, 386, 648, 39, 61, linksCount > 2 ? 7 : 8);
     }
 
-    for (const { label, link, x, y, width, height } of pageActions(ch, face)) {
-      const primary = link && x === 58;
-      ctx.fillStyle = primary ? '#5a4b33' : '#94713d1e';
-      ctx.fillRect(x, y + 10, width, height - 20);
-      rule(ctx, x, y + height - 10, width, '#a88f64');
-      ctx.fillStyle = primary ? '#fff7e7' : '#453926';
-      ctx.font = `28px ${serif}`;
-      ctx.fillText(label, x + 10, y + 46, width - 44);
-      ctx.fillStyle = primary ? '#ebd9b9' : '#7e6336';
-      ctx.font = `22px ${serif}`;
-      ctx.fillText(link ? '↗' : '›', x + width - 25, y + 45);
+    const actions = pageActions(ch, face);
+    if (!face && actions.length) {
+      const topActionY = Math.min(...actions.map((a) => a.y));
+      rule(ctx, 58, topActionY - 14, 652, '#9c855e3a', 0.75);
     }
+    for (const entry of actions) {
+      paintEditorialCallout(ctx, entry);
+    }
+
     ctx.fillStyle = muted;
-    ctx.font = `24px ${sans}`;
+    ctx.font = `23px ${sans}`;
     ctx.textAlign = 'right';
-    ctx.fillText(String(index).padStart(2, '0'), 710, 1026);
+    ctx.fillText(String(index).padStart(2, '0'), 710, 1002);
   } finally {
     ctx.restore();
   }
@@ -322,22 +384,31 @@ export function createCrispPage(index, count, chapters) {
     return el;
   }
 
-  const ch = chapters?.[Math.floor((index - 1) / 2)];
+  const chapterIdx = Math.floor((index - 1) / 2);
+  const ch = chapters?.[chapterIdx];
   if (!ch) return el;
 
+  const chapterNumStr = String((ch.index ?? chapterIdx) + 1).padStart(2, '0');
   const visual = index % 2 === 1;
   const linksCount = Array.isArray(ch.links) ? ch.links.length : 0;
   el.classList.toggle('is-visual', visual);
   el.classList.toggle('has-many-actions', !visual && linksCount > 2);
   el.innerHTML =
     '<p class="crisp-running"></p><h4></h4><p class="crisp-kind"></p><div class="crisp-visual"></div><p class="crisp-intro"></p><p class="crisp-notes"></p><div class="crisp-actions"></div><span class="crisp-folio"></span>';
-  el.querySelector('.crisp-running').textContent = visual ? '锻造之书 / 杨锟' : '项目手记';
+  el.querySelector('.crisp-running').textContent = visual
+    ? `锻造之书  ·  NO. ${chapterNumStr}`
+    : `项目手记  ·  ${ch.category || '作品集'}`;
   el.querySelector('h4').textContent = ch.title || '';
   if (ch.icon?.cloneNode) {
     const titleIcon = ch.icon.cloneNode(false);
     titleIcon.className = 'crisp-title-icon';
     titleIcon.alt = '';
     el.querySelector('h4').prepend(titleIcon);
+  } else {
+    const numBadge = document.createElement('span');
+    numBadge.className = 'crisp-swiss-num';
+    numBadge.textContent = chapterNumStr;
+    el.querySelector('h4').prepend(numBadge);
   }
   el.querySelector('.crisp-kind').textContent = ch.label || '';
   el.querySelector('.crisp-intro').textContent = ch.intro || '';
@@ -372,26 +443,22 @@ export function createCrispPage(index, count, chapters) {
       detail.draggable = false;
       visualFrame.append(detail);
     }
-  } else {
-    const emblem = document.createElement('div');
-    emblem.className = 'crisp-monogram';
-    emblem.setAttribute('aria-hidden', 'true');
-    const glyph = ((ch.title || '✦').trim().charAt(0) || '✦').toUpperCase();
-    emblem.innerHTML = `<span>${glyph}</span><small>${ch.category || '精选作品'}</small>`;
-    visualFrame.append(emblem);
   }
 
   visualFrame.dataset.imageFrame = '';
   watchImages(visualFrame);
 
   const actions = el.querySelector('.crisp-actions');
-  for (const { label, link, x, y, width, height } of pageActions(ch, visual)) {
+  for (const entry of pageActions(ch, visual)) {
+    const { label, link, x, y, width, height, isPrimary, isMarginalia } = entry;
     const control = link ? link.cloneNode(false) : document.createElement('button');
     if (!link) {
       control.type = 'button';
       control.dataset.surfaceAction = 'read';
     }
     control.removeAttribute('class');
+    if (isPrimary) control.dataset.editorialPrimary = 'true';
+    if (isMarginalia) control.dataset.editorialMarginalia = 'true';
     control.textContent = label;
     control.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px`;
     actions.append(control);

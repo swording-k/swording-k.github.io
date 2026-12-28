@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { paintBookPage, preloadBookImages } from '../js/book-page-art.js';
 
-const titles=['FitGenius','Atoll','WorkIsland','MEME lab','Codex Theme Creator','最后的书店','电竞天赋检测站','LoveCourt','Codex Pet Collection','个人博客','AI Job Notes'];
+const titles=['FitGenius','WorkIsland','MEME lab','少年创想家','Codex Theme Creator','桌面作品集','Atoll','MineRadio','Gaze','AI Job Notes','个人博客','Codex Pet Collection','最后的书店','电竞天赋检测站','LoveCourt'];
 const chapters=titles.map(title=>({title,label:'',intro:'',notes:'',links:[],icon:{getAttribute:()=> 'images/atoll-icon.webp'}}));
 test('every book image is present in the publishable tree',()=>{
   preloadBookImages(chapters,src=>assert.ok(existsSync(new URL('../'+src,import.meta.url)),src));

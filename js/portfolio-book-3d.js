@@ -9,9 +9,9 @@ import {
   deformCurlBuffers,
   decideDragRelease,
   computeCornerPeek
-} from './book-curl-geometry.js?v=apple-curl-1';
-import { classifyBookPointerTap } from './book-renderer-state.js?v=apple-curl-1';
-import { paintBookPage, createCrispPage, preloadBookImages } from './book-page-art.js?v=apple-curl-1';
+} from './book-curl-geometry.js?v=apple-curl-2';
+import { classifyBookPointerTap } from './book-renderer-state.js?v=apple-curl-2';
+import { paintBookPage, createCrispPage, preloadBookImages } from './book-page-art.js?v=apple-curl-2';
 import { pageMatrix } from './book-projection.mjs';
 import { dragBookView, bookGesture } from './book-view-state.mjs?v=3';
 import { adjacentPage } from './portfolio-book-state.mjs?v=2';
@@ -176,7 +176,7 @@ export async function createBookScene(
       metalness: 0.72
     });
     const paperBlockMat = new THREE.MeshStandardMaterial({
-      color: 0xc8bda3,
+      color: 0xd9cfba,
       roughness: 0.96,
       bumpMap: grain,
       bumpScale: 0.005
@@ -217,16 +217,10 @@ export async function createBookScene(
 
     const leftBase = box(W + 0.12, H + 0.14, 0.078, -W / 2, -0.34, leather);
     const rightBase = box(W + 0.12, H + 0.14, 0.078, W / 2, -0.34, leather);
-    const leftStack = box(W - 0.028, H - 0.032, 0.275, -W / 2, -0.15, paperBlockMat);
-    const rightStack = box(W - 0.028, H - 0.032, 0.275, W / 2, -0.15, paperBlockMat);
-    const spine = box(0.15, H + 0.11, 0.33, 0, -0.21, leather);
-    // Deep recessed spine gutter valley strip between left and right page blocks.
-    const spineValley = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.036, 0.036, H - 0.02, 12),
-      new THREE.MeshStandardMaterial({ color: 0x1a1510, roughness: 0.95 })
-    );
-    spineValley.position.set(0, 0, -0.012);
-    book.add(spineValley);
+    // Paper blocks meet flush at x = 0 so no dark leather spine ever leaks between open pages.
+    const leftStack = box(W - 0.028, H - 0.032, 0.275, -W / 2 + 0.014, -0.15, paperBlockMat);
+    const rightStack = box(W - 0.028, H - 0.032, 0.275, W / 2 - 0.014, -0.15, paperBlockMat);
+    const spine = box(0.15, H + 0.11, 0.31, 0, -0.22, leather);
 
     const frontBoard = box(W + 0.12, H + 0.14, 0.072, W / 2, 0.34, leather);
     frontBoard.visible = false;
@@ -406,23 +400,27 @@ export async function createBookScene(
       return mat;
     });
 
-    function restingPaper() {
-      const g = new THREE.PlaneGeometry(W, H, 36, 14);
+    function restingPaper(isLeft) {
+      const g = new THREE.PlaneGeometry(W, H, 40, 14);
       const p = g.attributes.position;
       for (let i = 0; i < p.count; i++) {
-        p.setZ(i, restingPaperZ(p.getX(i) / W + 0.5, 0));
+        // uSpine = 0 right at x = 0 (center spine seam), 1 at outer fore-edge:
+        // Both sheets meet seamlessly at z_local = 0 and arch gently upward from a soft center gutter fold.
+        const uLocal = p.getX(i) / W + 0.5;
+        const uSpine = isLeft ? 1 - uLocal : uLocal;
+        p.setZ(i, restingPaperZ(Math.pow(clamp(uSpine, 0, 1), 0.85), 0));
       }
       g.computeVertexNormals();
       return g;
     }
 
-    const left = new THREE.Mesh(restingPaper(), mats[0]);
-    left.position.set(-W / 2, 0, 0.006);
+    const left = new THREE.Mesh(restingPaper(true), mats[0]);
+    left.position.set(-W / 2 + 0.001, 0, 0.008);
     left.receiveShadow = true;
     book.add(left);
 
-    const right = new THREE.Mesh(restingPaper(), mats[1]);
-    right.position.set(W / 2, 0, 0.009);
+    const right = new THREE.Mesh(restingPaper(false), mats[1]);
+    right.position.set(W / 2 - 0.001, 0, 0.008);
     right.receiveShadow = true;
     book.add(right);
 
@@ -677,13 +675,14 @@ export async function createBookScene(
       rightBase.visible = rightStack.visible = true;
       edges.visible = !closed;
       spine.visible = true;
-      spineValley.visible = !portrait && !closed;
-      spine.scale.z = closed ? 0.79 / 0.33 : 1;
-      spine.position.set(closed ? -0.04 : 0, 0, closed ? 0 : -0.21);
+      spine.scale.z = closed ? 0.79 / 0.31 : 1;
+      spine.position.set(closed ? -0.04 : 0, 0, closed ? 0 : -0.22);
       frontBoard.visible = coverCorners.visible = closed;
-      right.position.z = closed ? 0.386 : 0.009;
+      right.position.x = closed || portrait ? W / 2 : W / 2 - 0.001;
+      right.position.z = closed ? 0.386 : 0.008;
       leftWing.visible = !portrait && !closed;
       leftWing.rotation.y = 0;
+      rightStack.position.x = closed || portrait ? W / 2 : W / 2 - 0.014;
       rightStack.scale.z = closed ? 2 : 1;
       rightStack.position.z = closed ? 0 : -0.15;
 
@@ -767,11 +766,10 @@ export async function createBookScene(
       leftWing.rotation.y = Math.PI * p;
       left.visible = leftBase.visible = leftStack.visible = backBindings[0].visible = true;
       frontBoard.visible = coverCorners.visible = false;
-      spineValley.visible = p < 0.85;
       const compressed = THREE.MathUtils.smoothstep(p, 0.84, 1);
       spine.visible = true;
-      spine.scale.z = (0.33 + 0.46 * compressed) / 0.33;
-      spine.position.set(-0.04 * compressed, 0, -0.21 * (1 - compressed));
+      spine.scale.z = (0.31 + 0.48 * compressed) / 0.31;
+      spine.position.set(-0.04 * compressed, 0, -0.22 * (1 - compressed));
       rightStack.scale.z = 1 + compressed;
       rightStack.position.z = -0.15 * (1 - compressed);
       const denom = animation.final - animation.initial || 1;

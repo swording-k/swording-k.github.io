@@ -209,7 +209,7 @@ export function evaluateCurlVertex(
   const uCurr = clamp(Math.abs(xf) / width, 0, 1);
   const archFade = Math.max(0, 1 - lift / 0.25);
   const z = 0.013 + 0.04 * Math.sin(Math.PI * uCurr) * archFade + lift;
-  const spineAO = 1 - 0.13 * Math.exp(-uCurr * 14) * archFade;
+  const spineAO = 1 - 0.045 * Math.exp(-uCurr * 12) * archFade;
   ao *= spineAO;
 
   if (reverse) {
