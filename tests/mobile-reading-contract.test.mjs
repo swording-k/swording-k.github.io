@@ -66,13 +66,13 @@ test('mobile publishing uses distinct script versions and the dated resume', asy
     const publishedResume = await readFile(new URL('../files/resume-yangkun-ai-product-engineer.pdf', import.meta.url));
     const resumeHash = createHash('sha256').update(publishedResume).digest('hex');
 
-    assert.match(html, /href="files\/resume-yangkun-ai-product-engineer\.pdf\?v=20261029"/);
+    assert.match(html, /href="files\/resume-yangkun-ai-product-engineer\.pdf\?v=20261223"/);
     assert.match(html, /js\/main\.js\?v=api-domain-1/);
-    assert.match(html, /js\/portfolio-book\.js\?v=speed-1/);
-    assert.match(html, /css\/portfolio-book\.css\?v=speed-1/);
+    assert.match(html, /js\/portfolio-book\.js\?v=apple-curl-1/);
+    assert.match(html, /css\/portfolio-book\.css\?v=apple-curl-1/);
     assert.match(html, /css\/sword-hall-home\.css\?v=native-reading-1/);
-    assert.match(portfolio, /import\('\.\/mobile-book\.js\?v=speed-1'/);
-    assert.match(portfolio, /import\('\.\/portfolio-book-3d\.js\?v=speed-1'/);
-    assert.match(mobile, /from '\.\/book-page-art\.js\?v=speed-1'/);
-    assert.equal(resumeHash, '67206b2df9e1110bcc09cf4f1c7048e6166cf45590b6734a6c36c313f49e72c4', 'the published PDF must match the approved 10.29 resume');
+    assert.match(portfolio, /import\('\.\/mobile-book\.js\?v=apple-curl-1'/);
+    assert.match(portfolio, /import\('\.\/portfolio-book-3d\.js\?v=apple-curl-1'/);
+    assert.match(mobile, /from '\.\/book-page-art\.js\?v=apple-curl-1'/);
+    assert.equal(resumeHash, 'd5293c56bf2dfd6225f468cd472ed5d3ae31c4354672bdd0e96769f2be4f64a6', 'the published PDF must match the approved 12.23 resume');
 });

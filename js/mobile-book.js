@@ -1,4 +1,4 @@
-import { createCrispPage } from './book-page-art.js?v=speed-1';
+import { createCrispPage } from './book-page-art.js?v=apple-curl-1';
 import { mobileTurnFrames, shouldTurnByGesture } from './mobile-book-state.mjs';
 
 export function createMobileBook(host, chapters, { initialPage, onPage, readChapter }) {
@@ -30,10 +30,19 @@ export function createMobileBook(host, chapters, { initialPage, onPage, readChap
     }
 
     function turn(page, animate = true) {
-        page = Math.max(0, Math.min(count - 1, page));
-        if (leaf && page === current) return;
-        moving?.finish();
+        page = Math.max(0, Math.min(count - 1, Math.trunc(Number(page) || 0)));
+        if (leaf && page === current) {
+            leaf.style.transform = '';
+            return;
+        }
+        try {
+            moving?.finish();
+        } catch {
+            moving?.cancel();
+        }
+        moving = null;
         const old = leaf;
+        if (old) old.style.transform = '';
         const forward = page > previousPage;
         previousPage = current = page;
         leaf = paint(page);
@@ -67,20 +76,36 @@ export function createMobileBook(host, chapters, { initialPage, onPage, readChap
         if (action === 'open') turn(1);
         if (action === 'prev') turn(current - 1);
         if (action === 'next') turn(current + 1);
-        if (action === 'read') readChapter(Math.floor((current - 1) / 2), event.target);
+        if (action === 'read') readChapter(Math.max(0, Math.floor((current - 1) / 2)), event.target);
     });
 
     stage.addEventListener('pointerdown', (event) => {
         gesture = event.isPrimary && !event.target.closest('a,button')
-            ? { x: event.clientX, y: event.clientY, id: event.pointerId }
+            ? { x: event.clientX, y: event.clientY, id: event.pointerId, tracking: false }
             : null;
     });
-    stage.addEventListener('pointercancel', () => { gesture = null; });
+    stage.addEventListener('pointermove', (event) => {
+        if (!gesture || gesture.id !== event.pointerId || reduced.matches || !leaf) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        if (!gesture.tracking && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            gesture.tracking = true;
+        }
+        if (gesture.tracking) {
+            const bounded = Math.max(-140, Math.min(140, dx * 0.42));
+            leaf.style.transform = `translate3d(${bounded}px,0,0)`;
+        }
+    });
+    stage.addEventListener('pointercancel', () => {
+        if (leaf) leaf.style.transform = '';
+        gesture = null;
+    });
     stage.addEventListener('pointerup', (event) => {
         if (!gesture || gesture.id !== event.pointerId) return;
         const dx = event.clientX - gesture.x;
         const dy = event.clientY - gesture.y;
         gesture = null;
+        if (leaf) leaf.style.transform = '';
         if (shouldTurnByGesture(dx, dy)) turn(current + (dx < 0 ? 1 : -1));
     });
 

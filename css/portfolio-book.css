@@ -51,7 +51,7 @@
 .epic-book-wrap::before { content:'';position:absolute;z-index:-1;inset:24px 1px 12px;background:#302b22;border-radius:4px 8px 9px 4px;box-shadow:0 8px 0 #aba087,0 11px 0 #534a3b,0 25px 38px #000a; }
 .epic-book { margin:auto;max-width:100%;display:grid;grid-template-columns:1fr 1fr;min-height:510px; }
 .epic-paper[hidden] { display:none; }
-.epic-3d-active .epic-book { position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(50%);pointer-events:none; }
+.epic-3d-active .epic-book { display:none!important;width:0!important;height:0!important;min-height:0!important;overflow:hidden!important;pointer-events:none!important; }
 .epic-3d-active::before { display:none; }
 .epic-3d-active { padding:0; }
 .epic-webgl { display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;border-radius:4px; }
@@ -64,8 +64,7 @@
 .epic-model-tools button { color:#b9aa8c;border:0;background:transparent;padding:8px 10px;font-size:12px; }
 .epic-model-tools button[aria-pressed=true] { color:#f0dbb4;background:#b9a2751a; }
 .epic-crisp-page,.epic-crisp-page :is(h4,p,a,button,span) { font-family:'Songti SC','Noto Serif CJK SC',Georgia,serif!important;font-weight:400!important; }
-.epic-spatial .epic-book-controls { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
-.epic-spatial :is(.epic-live-actions,.epic-chapter-controls) { display:none; }
+.epic-spatial:not(.mobile-reading) .epic-live-actions { display:none; }
 .epic-crisp-layer { position:absolute;inset:0;pointer-events:none;overflow:hidden; }
 .epic-crisp-page { position:absolute;left:0;top:0;width:768px;height:1056px;transform-origin:0 0;background:#eee5d2;color:#30372f;overflow:hidden;font-family:-apple-system,'PingFang SC',sans-serif; }
 .epic-crisp-page p,.epic-crisp-page h4 { margin:0;position:absolute;left:58px;width:648px; }
@@ -87,6 +86,9 @@
 .crisp-visual img { display:block;position:absolute;width:100%;height:100%;object-fit:contain; }
 .crisp-visual img.crisp-image-detail { top:395px;left:26px;width:620px;height:98px;object-fit:contain;background:#0c1110; }
 .crisp-visual img.crisp-icon-only { top:42px;left:157px;width:358px;height:358px; }
+.crisp-monogram { position:absolute;top:30px;left:145px;width:380px;height:380px;background:#211c16;border:1.5px solid #a68b5b99;box-shadow:inset 0 0 0 8px #211c16,inset 0 0 0 9px #a68b5b40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#dec596; }
+.crisp-monogram span { font-size:142px;line-height:1; }
+.crisp-monogram small { font-size:22px;color:#a89471;border-top:1px solid #a68b5b66;padding-top:14px; }
 .crisp-actions { position:absolute;left:58px;right:58px;bottom:82px;display:flex;align-items:center;gap:32px;flex-wrap:wrap; }
 .crisp-actions :is(button,a),.crisp-open { pointer-events:auto;background:none;border:0;color:#72572c;padding:8px 0;font:28px/40px -apple-system,'PingFang SC',sans-serif;text-decoration:none; }
 .is-visual .crisp-actions button { color:#dfcda5; }
@@ -107,6 +109,7 @@
 .epic-crisp-page.is-hit-surface::after { display:none; }
 .is-hit-surface > :not(.crisp-actions):not(.crisp-page-edge) { opacity:0; }
 .is-hit-surface .crisp-actions :is(a,button),.is-hit-surface .crisp-page-edge { color:transparent!important; }
+.is-hit-surface .crisp-page-edge,.is-hit-surface [data-surface-action] { pointer-events:none!important; }
 .is-hit-surface :is(a,button):focus-visible { outline:4px solid #806b43;outline-offset:4px; }
 .epic-crisp-layer:not([data-mode='read']) .crisp-page-edge { pointer-events:none; }
 .epic-return-cover { background:none;border:0;color:#cdb78e;padding:12px 0;text-align:left;font-size:13px; }
