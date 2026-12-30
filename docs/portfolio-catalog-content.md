@@ -6,6 +6,10 @@
 
 分类为个人产品、开源贡献、黑客松作品、工具与内容。新增作品时，沿用原文章结构并填写分类即可加入；未知分类暂归工具与内容。
 
+## 2026-12-30 艾志恒 Asen 人物档案
+
+新增《人物开荒》互动人物志 Vol.01「艾志恒 Asen 人物档案」（https://killian.com.cn/asen/，仓库 https://github.com/swording-k/asen），归类为「工具与内容」，位于 Codex Pet Collection 之后。内容整理源自抖音 / B 站博主「阿菲是Afee」《人物开荒》54 页图文与六集长视频，卡片图标 `images/asen-archive-icon.jpg` 取自网易云音乐官方艺人页肖像。
+
 ## 2026-12-24 Gaze 开源贡献
 
 新增 Gaze（Mac 人脸解锁应用，[OwenCope/Gaze](https://github.com/OwenCope/Gaze)），归类为开源贡献，排在 Atoll、MineRadio 之后第三位。只写已合并的两个修复 PR，不冒充自己作品：[#105](https://github.com/OwenCope/Gaze/pull/105) 修新克隆构建（可选虹膜模型占位导致 coremlc 中断，改走像素瞳孔兜底）；[#106](https://github.com/OwenCope/Gaze/pull/106) 修刘海胶囊尺寸 / 形状切换时几何不刷新。均于 2026-12-20 合并。卡片按钮依次为 PR #105、PR #106、GitHub 仓库；未新增图标素材，书页左页只显示类目、标题与标签。

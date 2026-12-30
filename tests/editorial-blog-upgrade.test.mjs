@@ -74,7 +74,8 @@ test("projects ordering keeps Gaze third in 开源贡献 and AI Job Notes stays 
         "LoveCourt",
         "AI Job Notes",
         "个人博客",
-        "Codex Pet Collection"
+        "Codex Pet Collection",
+        "艾志恒 Asen 人物档案"
     ]);
 
     const notesCard = projectsSection.match(/<article class="project-card notes-card\b[\s\S]*?<\/article>/)?.[0] ?? "";
