@@ -52,6 +52,8 @@ test("hero affiliation order remains strictly 01 中南大学 -> 02 洋来社 ->
 
     assert.ok(idxCSU > -1 && idxIgnai > -1 && idxLev0 > -1, "all three hero affiliations must exist");
     assert.ok(idxCSU < idxIgnai && idxIgnai < idxLev0, "hero affiliation order must be 中南大学 -> 洋来社 -> LEV0");
+    assert.match(dossier, /href="https:\/\/yanglaishe\.cn\/"[^>]*>yanglaishe\.cn<\/a>/);
+    assert.doesNotMatch(html, /ignai\.cn/i);
 });
 
 test("projects ordering keeps Gaze third in 开源贡献 and AI Job Notes stays public", async () => {
