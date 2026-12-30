@@ -8,7 +8,7 @@
 
 ## 2026-12-30 艾志恒 Asen 人物档案
 
-新增《人物开荒》互动人物志 Vol.01「艾志恒 Asen 人物档案」（https://killian.com.cn/asen/，仓库 https://github.com/swording-k/asen），归类为「工具与内容」，位于 Codex Pet Collection 之后。内容整理源自抖音 / B 站博主「阿菲是Afee」《人物开荒》54 页图文与六集长视频，卡片图标 `images/asen-archive-icon.jpg` 取自网易云音乐官方艺人页肖像。
+新增《人物开荒》互动人物志 Vol.01「艾志恒 Asen 人物档案」（https://killian.com.cn/asen/，仓库 https://github.com/swording-k/asen），归类为「个人产品」，紧跟「少年创想家」之后。内容整理源自抖音 / B 站博主「阿菲是Afee」《人物开荒》54 页图文与六集长视频，卡片图标 `images/asen-archive-icon.jpg` 取自网易云音乐官方艺人页肖像。
 
 ## 2026-12-24 Gaze 开源贡献
 

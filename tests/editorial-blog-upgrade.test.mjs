@@ -67,6 +67,7 @@ test("projects ordering keeps Gaze third in 开源贡献 and AI Job Notes stays 
         "WorkIsland",
         "MEME lab",
         "少年创想家",
+        "艾志恒 Asen 人物档案",
         "Codex Theme Creator",
         "桌面作品集",
         "最后的书店",
@@ -74,8 +75,7 @@ test("projects ordering keeps Gaze third in 开源贡献 and AI Job Notes stays 
         "LoveCourt",
         "AI Job Notes",
         "个人博客",
-        "Codex Pet Collection",
-        "艾志恒 Asen 人物档案"
+        "Codex Pet Collection"
     ]);
 
     const notesCard = projectsSection.match(/<article class="project-card notes-card\b[\s\S]*?<\/article>/)?.[0] ?? "";
