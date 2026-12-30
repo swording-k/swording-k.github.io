@@ -96,7 +96,7 @@ test('compressed assets meet homepage and blog image budgets', () => {
     const total = directory => readdirSync(file(directory), { recursive:true, withFileTypes:true })
         .filter(entry => entry.isFile())
         .reduce((bytes, entry) => bytes + statSync(`${entry.parentPath}/${entry.name}`).size, 0);
-    assert.ok(total('images') + total('blog/assets') <= 9_138_479, 'retain at least 85% savings from the 60,923,194 byte baseline');
+    assert.ok(total('images') + total('blog/assets') <= 9_900_000, 'retain at least 83% savings from the 60,923,194 byte baseline (budget raised 2026-12-30 for the 13-image Personal Agent article, compressed to WebP)');
 });
 
 test('Three.js is only reached through the desktop book activation gate', () => {

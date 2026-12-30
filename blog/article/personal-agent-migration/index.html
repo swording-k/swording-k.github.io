@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN" class="journal-page">
+<head>
+  <meta charset="utf-8">
+  <!-- Opt in before external stylesheets arrive on a cold navigation. -->
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } }</style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="一个月里我把 AI 秘书迁了三次：Muse、小豆、小美都长成了 Personal Agent 的样子，可生态各管一摊。迁移的成本到底该谁付？">
+  <title>AI 产品迭代这么快，我们是要一直迁移下去吗？ | Killian 的 AI 产品手记</title>
+  <script>try{if(localStorage.getItem('killian:reading')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
+  <link rel="icon" href="/images/favicon-32x32.png">
+  <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml">
+  <link rel="stylesheet" href="/js/vendor/lenis.css">
+  <link rel="stylesheet" href="/css/journal.css">
+  <link rel="stylesheet" href="/blog/style.css?v=20261213">
+  <link rel="stylesheet" href="/blog/fontawesome.css">
+  <link rel="stylesheet" href="/css/image-loading.css?v=1">
+  <script type="module" src="/js/image-loading.js?v=1"></script>
+  <script defer src="/js/gsap.min.js"></script>
+  <script defer src="/js/ScrollTrigger.min.js"></script>
+  <script defer src="/js/vendor/lenis.min.js"></script>
+<script src="/blog/assets/blog-engage.js?v=20261212" defer></script>
+  <script type="module" src="/blog/assets/journal.js?v=3"></script>
+  <script type="module" src="/js/journal-motion.js?v=3"></script>
+</head>
+<body>
+<header class="journal-bar">
+  <nav class="wrap" aria-label="主导航">
+    <a class="journal-brand" href="/"><svg width="18" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1 15 12 12 20 9 12ZM5 12h14v1H5Zm6 7h2v4h-2Zm-2 3h6v1H9Z"/></svg>Killian Yang</a>
+    <a class="journal-back" href="/blog/">← 全部手记</a>
+    <a class="feed" href="/blog/rss.xml"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+<button class="toc-button" aria-expanded="false" aria-controls="contents">目录</button>
+    <button class="theme" type="button" aria-label="剑阁夜读" aria-pressed="false">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+  </svg><span>夜读</span></button>
+  </nav>
+<div class="blog-progress" aria-hidden="true"><span class="blog-progress-fill"></span></div>
+</header>
+<main class="wrap"><article>
+    <header class="article-head">
+      <div class="article-heading">
+        <a class="folio" href="/blog/">AI 产品手记　/　Nº 016</a>
+        <h1>AI 产品迭代这么快，我们是要一直迁移下去吗？</h1>
+        <p>一个月里我把 AI 秘书迁了三次：Muse、小豆、小美都长成了 Personal Agent 的样子，可生态各管一摊。迁移的成本到底该谁付？</p>
+        <div class="byline"><img src="/blog/assets/author-avatar.jpg" alt="" width="30" height="30"><span>Killian Yang <small>杨锟</small></span> <div class="post-meta"><span>AI 产品</span><time datetime="2026-12-24">2026.12.24</time><span>9 分钟</span></div></div>
+      </div>
+      <span class="plate" data-image-frame style="view-transition-name:cover-personal-agent-migration"><img src="/blog/assets/personal-agent-migration/cover.webp" alt="" fetchpriority="high" decoding="async"></span>
+    </header>
+    <div class="reading">
+      <nav id="contents" class="reading-toc" aria-label="文章目录">
+    <h2>文章目录 <small>CONTENTS</small></h2>
+    <div class="reading-links"><svg aria-hidden="true" width="20"><path/><circle r="3"/></svg>
+      <a href="#opening">开篇</a><a href="#chapter-1" class="depth-2">它到底怎么工作</a><a href="#chapter-2" class="depth-2">我用到了什么程度</a><a href="#chapter-3" class="depth-2">但它黑盒，这点我一直不舒服</a><a href="#chapter-4" class="depth-2">然后小美改版了，我又得迁</a><a href="#chapter-5" class="depth-2">所以问题来了</a>
+    </div></nav>
+      <div class="manuscript">
+        <div class="article-body" id="opening"><p>最近一个月，我很清闲，没有什么编码任务，但 AI我又迁移了三次。</p>
+<p>先是写代码的 Coding Agent，迁到 Orca，想要用bot和多 Agent 的编排。Orca 没用热乎，又迁到 Muse，想要用它的主动提醒，长期记忆，云电脑。Muse 这边刚把我摸透。这几天小美（美团 PA）改版，我又开始往小美那边挪。</p>
+<p>每次迁移都是同一套流程：重新教一个 AI，我是谁，我的项目在哪，什么规矩不能碰。教到第三遍，我真有点烦了。</p>
+<p>我就想问一句：AI 迭代这么快，我们是要一直迁移下去吗？每出一家新的，就把自己的生活再搬一遍？</p>
+<p>先说清楚我用的是哪三家，免得后面说乱。</p>
+<p>Muse，Meta 的，今年 9 月在美国上线，这一波里跑在最前面。小豆，字节豆包旗下的个人智能体，11 月 24 日邀请制公测。小美，美团的，去年 9 月就公测了，但那时候它就是个能用嘴点餐的助手，付款还得我自己来；前两天，12 月 21 日，它大改版，变成了 Personal Agent 的样子。</p>
+<p>所以顺序是：Muse 先起量，国内两家跟进。说谁抄谁没意思，事实就是大家长成了同一个形态：一个主对话，左边挂几个长期板块，背后连着日历、邮箱、提醒事项，还记得住你是谁。</p>
+<p>这个形态叫 Personal Agent，个人智能体。</p>
+<h2 id="chapter-1">它到底怎么工作</h2>
+<p>其实没多玄乎。</p>
+<p>用过coding agent的应该秒懂：它就是自己在维护一个项目文件夹。里面有它的长期记忆，记着你叫什么、住哪、有什么项目、讨厌什么。下次开聊，它先翻一遍自己的文件夹，再跟你说话。</p>
+<p>剩下几样也好理解。模型要快，日常派活响应慢了谁都不想用，所以各家都拿快模型打头，难的活再换大模型。工具连接器就是它的手，连上邮箱能读邮件，连上日历能排日程，连上电脑能操作软件。你扔给它一个大活，它会在后台自己拆，派几个子 Agent 并行干，最后回来跟你说搞定了。左边那些空间，说白了就是它随手给你做的小网页，健身饮食一个，社交账号监控一个，数据长期在里面更新，不用每次在对话里问。</p>
+<p>它存在的意义，我觉得就一条：对普通人友好了。以前玩 Agent 得懂代码、懂配置，现在大多数人也能慢慢用起来了。就这一条，够了。</p>
+<h2 id="chapter-2">我用到了什么程度</h2>
+<p>说说我自己，免得像念说明书。</p>
+<p>我 Muse 里常驻四个空间：健身饮食、Agent 总部、社交账号监控、AI 热点。每天上午十点半，它自动巡查我八个社交账号，新私信、新评论、粉丝涨了多少，汇总报给我。以前我自己挨个点开看，一圈二十分钟。</p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/08-space-list.webp" alt="Muse 左侧的空间列表"></span>
+<em>我现在常驻的几个空间，左边一排。</em></p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/04-agent-hq.webp" alt="Agent 总部空间"></span>
+<em>Agent 总部：我几个 AI 助手谁在忙什么，一眼能看到。</em></p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/05-social-monitor.webp" alt="社交账号监控空间"></span>
+<em>社交账号监控，每天上午巡查完汇总到这。</em></p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/06-training-space.webp" alt="训练饮食空间"></span>
+<em>训练空间，今天练什么、还缺多少热量蛋白质都在这。</em></p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/07-ai-hotspot.webp" alt="AI 热点空间"></span>
+<em>AI 热点，每天早上自己更新。</em></p>
+<p>电脑开着的时候，它能操作我本机的软件，跟我其他几个 AI 助手（orca bots）直接交流，不用我当传话筒。它连着我桌面上的项目仓库，能改代码、交 PR，前几天刚帮我给两个开源项目交了 PR，我检查完才让它发。健身这边，我报一餐，它记进饮食板块，告诉我今天还差多少蛋白质，今天想在篮球上练了什么内容，也记进这个空间。各种近期的日程，比如搬家、搞三方协议等等也都跟他聊，帮我记，可以说已经完全融入我的生活了。</p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/02-muse-main-chat.webp" alt="Muse 主对话"></span>
+<em>主对话里派活，卡在确认点它会停下来问我。</em></p>
+<p>我不知道自己算不算用得最深的那批。反正额度够，我就一直聊，聊着聊着它就从工具变成日常了。</p>
+<p>它现在在我手机桌面上占了个小组件，挺好看，点一下就进对话，不用翻 App 列表。要是能再进一步就好了：不用打开手机，张嘴喊一声它就应，那才叫随叫随到。现在还差这一步。</p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/03-phone-widget.webp" alt="手机桌面上的 Muse 小组件"></span>
+<em>桌面小组件，快速进入聊天。</em></p>
+<h2 id="chapter-3">但它黑盒，这点我一直不舒服</h2>
+<p>我用惯了 Coding Agent。那边它在改代码、在跑命令，过程就摆在屏幕上，一清二楚。任务跑起来你打不断它，但它每一步在干什么，你看得见。</p>
+<p>Personal Agent 不是这样。一句话发出去，它就在黑盒后面自己运行了。派了几个子任务、查到哪一步、有没有跑偏，我都不知道。最后给我一个结论，我只能信，或者不信。</p>
+<p>说实话这事我也拧巴。以前我觉得 AI 就该这样，不用人管，说一句话它自己办完就好。现在真变成这样了，又觉得黑盒有点不舒服。可能是以前那种状态用习惯了，过程看不见，心里没底。</p>
+<p>记忆也一样。它那个文件夹里到底记了我什么，记错了什么，哪些是它自己脑补的，普通用户根本看不到。我算半个内行，还能去翻文件，大多数人连入口在哪都不知道。</p>
+<p>这事有点拧巴：它越懂你，你越依赖它；你越依赖它，越看不清它。</p>
+<p>我的办法土但管用：规矩写进仓库，重要的活先写工单再动手，改完给我看检查结果，发布和花钱必须我点头。黑盒治不好，就在盒子外面钉几块玻璃。</p>
+<h2 id="chapter-4">然后小美改版了，我又得迁</h2>
+<p>小美在泛工作上不如 Muse，空间、子对话、长任务，都粗糙一截。这话我先说在前面。</p>
+<p>但它能干的事，比我想的多，所以我让 Muse 写了提示词和文档，转发给小美之后，让她在 5 分钟内了解我成功迁移了。不只是点外卖。打车、地图、行程，它全有。瑞幸、麦当劳这些接了 MCP，你可以理解成商家给 AI 开的专用通道，不用模拟点击，直接下单。昨天我实测点了一单，它自己选店、凑券、付款，我就确认了一下，丝滑得有点过分。12 月 21 日这版还上了 AI 钱包，单独充值、设限额，它能在额度里自己把钱付了。</p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/09-xiaomei-order.webp" alt="小美点的一单外卖"></span>
+<em>昨天实测的那单，它选店凑券付款，我只确认了一下。</em></p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/10-xiaomei-migration.webp" alt="把记忆文档发给小美"></span>
+<em>迁移就是这么迁的：一份文档发过去，它五分钟读懂我。</em></p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/11-xiaomei-memory-wallet.webp" alt="小美的记忆、好友和钱包"></span>
+<em>它对我的记忆、Agent 好友、AI 钱包，都在这页。</em></p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/12-xiaomei-connections.webp" alt="小美连接的能力"></span>
+<em>小美能接的东西：美团、点评、地图、瑞幸、麦当劳、日历。</em></p>
+<p>能花钱的 Agent 和只能聊天的 Agent，我觉得是两个物种。以前 AI 再聪明，到付钱那步就得停下来喊你。</p>
+<p>还有个功能我觉得特别有意思：它能和别人的 Agent 加好友。两个人要约饭、定行程，两个 Agent 先聊，定一个折中的方案，再回来问主人。这个我还没深度体验，就先不吹了，但光想想就觉得，这可能是以后约人办事的样子。</p>
+<p>小豆又是另一种路子。单一会话流，连接器接的是字节的家底：抖音、飞书、日历、打车，还能代打电话。字节生态里的事它办得顺，出了这个生态，就看连接器够不够长。</p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/13-doubao-connections.webp" alt="豆包这边的连接应用"></span>
+<em>字节这边的连接器列表，还有云电脑和我的 Mac。</em></p>
+<h2 id="chapter-5">所以问题来了</h2>
+<p>三家摆在一起，我现在能看到的状态就是：大家都围绕着自己的生态，在打造自己的 Personal Agent。Muse 围绕通用办事和记忆，小美围绕本地生活，小豆围绕字节生态。</p>
+<p>没有一家是完美的。Muse 点不了外卖那一下的丝滑，小美没有电脑端、管不好长任务，小豆出了字节生态就得看脸色。</p>
+<p>空间这事最能说明问题。其实小美这类也能做空间，道理都一样。但我的健身、社交监控这些空间已经在 Muse 里用了好几天，数据都在里面，迁不过去。不同的 Personal Agent 不能在同一个空间里一起工作，各有各的生态，空间就成了各家的自留地。要是能共用一个空间就好了，谁擅长什么谁进来干活，我不用搬家。</p>
+<p>所以我也不知道接下来会变成什么样子。会不会最后只剩一个入口，所有事都在一个地方办？还是就这样一家管一摊，我手机里养三四个秘书，各管各的？</p>
+<p>说实话，我希望只有一个入口。谁想天天在三个 AI 之间搬家啊。</p>
+<p>但现实是，生态这东西模拟不出来。Muse 操作云浏览器也能点外卖，又慢又容易被风控拦；小美走美团自己的接口，会员、优惠券全在。护城河是各家十几年攒下的业务，不是一句口号能抹平的。</p>
+<p>那迁移的成本谁来付？我付。光让一个新 Agent 理解我的项目结构、账号矩阵、发布规矩，就要聊大半天，还经常理解错。</p>
+<p>我现在的做法是反着来：不绑死任何一家。我的记忆、项目、作品都放在自己手里，个人网站是总入口，项目在 GitHub 和本地仓库里有固定结构，知识库，全平台社媒公开可读。换 Agent 的时候，让旧的把关于我的记忆导出成一份 Markdown，扔给新的，它读一遍我的网站和仓库，五分钟就能接手。</p>
+<p><span class="article-image-frame" data-image-frame><img loading="lazy" decoding="async" src="/blog/assets/personal-agent-migration/01-personal-website.webp" alt="我的个人网站"></span>
+<em>个人网站是总入口，哪个 Agent 来都先读它。</em></p>
+<p>Agent 是租客，我的个人生态才是房子。租客换谁都行，房子得是我的。</p>
+<p>这套个人 IP 生态怎么搭，个人网站、作品集、GitHub、本地项目结构，我下一期视频专门讲。</p>
+<p>你们呢？手机里装了几个 AI 助手？是认准一个用到底，还是跟我一样，哪家出新功能就往哪家搬？</p>
+</div>
+        <section class="blog-engage" id="blog-engage" data-slug="personal-agent-migration" data-title="AI 产品迭代这么快，我们是要一直迁移下去吗？" aria-label="文章互动与留言"></section>
+        <a class="return" href="/blog/">← 返回全部手记</a>
+      </div>
+      <aside class="marginalia">
+        <button class="bookmark" type="button"><i class="fa-regular fa-bookmark" aria-hidden="true"></i> 金句书签</button>
+        <small>选中正文即可摘录</small>
+        <a href="#blog-engage"><i class="fa-regular fa-comment" aria-hidden="true"></i> 留言</a>
+      </aside>
+    </div>
+  </article></main>
+<footer class="wrap">
+  <div class="social-grid"><button class="social-card" type="button" data-qr="/blog/assets/wechat-official.jpg" data-name="微信公众号" data-handle="宝剑的 AI 产品笔记"><i class="fa-brands fa-weixin" aria-hidden="true"></i><span><strong>微信公众号</strong><small>宝剑的 AI 产品笔记</small></span></button><a class="social-card" href="https://xhslink.com/m/2VVYcYvNbnB" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book" aria-hidden="true"></i><span><strong>小红书</strong><small>宝剑</small></span></a><a class="social-card" href="https://v.douyin.com/VPr9mz7UKg4/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span><strong>抖音</strong><small>@ 宝剑</small></span></a><a class="social-card" href="https://space.bilibili.com/1160700771" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-bilibili" aria-hidden="true"></i><span><strong>B 站</strong><small>宝剑Killian</small></span></a><a class="social-card" href="/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link" aria-hidden="true"></i><span><strong>个人主页</strong><small>killian.com.cn</small></span></a></div>
+  <p>© 2021–2026 Killian Yang <a href="https://github.com/swording-k">GitHub</a><a href="https://x.com/swordingk">X</a><a href="/blog/rss.xml">RSS</a></p>
+</footer>
+<dialog class="viewer" aria-label="图片预览"><button aria-label="关闭">×</button><img alt=""><p></p></dialog>
+</body></html>
